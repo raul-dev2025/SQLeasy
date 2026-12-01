@@ -22,7 +22,12 @@ def find_existing_client_id(cursor, client_params):
 
   if len(matched_ids) > 1:
     raise ValueError(
-      f"Se esperaban {LONGITUD_TUPLA_ALTA} elementos en la tupla y se recibieron {len(tupla)}."
+      f"Multiple matching clients found for name={client_name!r} or "
+      f"email={client_email!r}: matching ids={matched_ids}."
+    )
+
+  return matched_ids[0]  
+
       )
   
   params_cliente = tuple(tupla[:INDICE_CORTE_ALTA])
