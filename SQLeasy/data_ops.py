@@ -120,6 +120,11 @@ def prepare_mailing_tuples():
   a los resultados y los guarda directamente en el archivo pymes.py 
   dentro de la carpeta Tuplas.
   """
+  from cli_app import persist_tuples
+  
+  filepath = "SQLeasy/Tuplas/pymes.py"
+  results = start_query(sql_strings.simple)
+
 
   persist_tuples(cleaned_tuples, filepath)
 
