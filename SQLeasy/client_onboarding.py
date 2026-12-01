@@ -33,6 +33,15 @@ def prepare_onboarding_data(record):
   Extracts and validates a 14-element tuple and splits it into the
   corresponding parameters for `clients` (10) and `alta_cliente` (4).
   """
+  if (
+      isinstance(record, (list, tuple))
+      and len(record) == 1
+      and isinstance(record[0], (list, tuple))
+  ):
+      record_tuple = record[0]
+  else:
+      record_tuple = record
+
       )
   
   params_cliente = tuple(tupla[:INDICE_CORTE_ALTA])
