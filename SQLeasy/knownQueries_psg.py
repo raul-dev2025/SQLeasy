@@ -30,12 +30,14 @@ vault = '.hatch'
 # PANDAS COLUMNS
 p_columnus = ['id', 'name', 'address', 'industry', 'location', 'postal_code', 'email', 'notes', 'telephone', 'created', 'client_type', 'status']
 
+p_mailing = ['name', 'email']
 ################################################
 ################### QUERIES ###################
 ################################################
 
 # Default query. LIBRERÍA: query_simple_queries
 q1 = simple_queries.default_query
+simple = simple_queries.mailig_list
 
 # SHOW DATABASES
 show = simple_queries.user_databases
