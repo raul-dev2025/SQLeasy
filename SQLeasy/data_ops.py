@@ -29,7 +29,7 @@ def start_query(default=sql_strings.simple):
     by omision.
   """
   if db_session.active_connection is None:
-    print(sql_strings.connection_failed)
+    print(sql_strings.fail_con)
     return
   
   results = FreeCC.read_query(db_session.active_connection, default)
