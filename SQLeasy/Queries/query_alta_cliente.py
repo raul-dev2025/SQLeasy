@@ -27,3 +27,9 @@ insert_client_onboarding = """
     VALUES (%s, %s, %s, %s, CURRENT_TIMESTAMP, %s)
     RETURNING id;
 """
+
+existing_client = """
+    SELECT id
+    FROM clients
+    WHERE name = %s OR email = %s;
+"""
