@@ -42,6 +42,9 @@ def prepare_onboarding_data(record):
   else:
       record_tuple = record
 
+  if not isinstance(record_tuple, (list, tuple)):
+      raise ValueError("Input record must be a 14-element tuple or list.")
+
       )
   
   params_cliente = tuple(tupla[:INDICE_CORTE_ALTA])
