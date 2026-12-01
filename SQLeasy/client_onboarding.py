@@ -54,6 +54,11 @@ def prepare_onboarding_data(record):
   onboarding_params = tuple(record_tuple[ONBOARDING_SPLIT_INDEX:])
   return client_params, onboarding_params
 
+def insert_client(cursor, client_params):
+  """
+  Inserts a new client into `clients` using `query_client` and returns
+  the generated `client_id`.
+  """
     """
     Formaliza el alta de un cliente (nuevo o existente) y registra la entrada
     en alta_cliente dentro de una misma transacción.
