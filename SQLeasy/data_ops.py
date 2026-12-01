@@ -1,7 +1,7 @@
 import pandas as pd
 import FreeCC_psg as FreeCC, display_initiator_psg as display_initiator
 import knownQueries_psg as sql_strings
-import db_session
+import db_session, os
 
 def createTable(default=sql_strings.create_table):
   """
