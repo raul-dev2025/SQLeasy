@@ -72,11 +72,15 @@ def insert_client_onboarding_record(cursor, client_id, onboarding_params):
   """
   params = (client_id, *tuple(onboarding_params))
   cursor.execute(onboarding_query.insert_client_onboarding, params)
+  row = cursor.fetchone()
+  if not row:
+      raise RuntimeError("No `id` was returned when inserting the client onboarding record.")
+  return row[0]
 
 def register_client_onboarding(connection, record):
     """
-    Formaliza el alta de un cliente (nuevo o existente) y registra la entrada
-    en alta_cliente dentro de una misma transacción.
+    Registers a new or existing client and records the service onboarding entry
+    in `alta_cliente` within a single atomic transaction.
     """
     cursor = connection.cursor()
     last_sql = None
