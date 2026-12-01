@@ -4,6 +4,12 @@ default_query = """
     FROM clients
 """
 
+# Mailing list
+mailig_list = """
+    SELECT name, email
+    FROM clients
+"""
+
 databases = """
     SELECT datname
     FROM pg_database
