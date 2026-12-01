@@ -99,18 +99,14 @@ def register_client_onboarding(connection, record):
                 raise ValueError(f"No client found with id={existing_client_id}.")
             resolved_client_id = client_row[0]
         else:
-            last_sql = query_client
-            last_params = parametros_cliente
-            cursor.execute(last_sql, last_params)
-            resolved_client_id = cursor.fetchone()[0]
+            last_sql = onboarding_query.query_client
+            last_params = client_params
+            resolved_client_id = insert_client(cursor, last_params)
 
-        last_sql = insert_client_onboarding
-        last_params = (
-            resolved_client_id,
-            datos_alta["tipo_servicio"],
-            datos_alta["referencia"],
-            datos_alta.get("estado", "activo"),
-            datos_alta.get("observaciones"),
+        last_sql = onboarding_query.insert_client_onboarding
+        last_params = (resolved_client_id, *tuple(onboarding_params))
+        onboarding_id = insert_client_onboarding_record(
+            cursor, resolved_client_id, onboarding_params
         )
         cursor.execute(last_sql, last_params)
         alta_id = cursor.fetchone()[0]
