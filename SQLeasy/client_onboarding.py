@@ -108,8 +108,6 @@ def register_client_onboarding(connection, record):
         onboarding_id = insert_client_onboarding_record(
             cursor, resolved_client_id, onboarding_params
         )
-        cursor.execute(last_sql, last_params)
-        alta_id = cursor.fetchone()[0]
 
         connection.commit()
         return {
