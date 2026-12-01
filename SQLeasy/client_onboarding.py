@@ -59,6 +59,9 @@ def insert_client(cursor, client_params):
   Inserts a new client into `clients` using `query_client` and returns
   the generated `client_id`.
   """
+  cursor.execute(onboarding_query.query_client, client_params)
+  row = cursor.fetchone()
+
     """
     Formaliza el alta de un cliente (nuevo o existente) y registra la entrada
     en alta_cliente dentro de una misma transacción.
