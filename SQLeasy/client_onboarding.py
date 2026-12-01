@@ -82,6 +82,7 @@ def register_client_onboarding(connection, record):
     Registers a new or existing client and records the service onboarding entry
     in `alta_cliente` within a single atomic transaction.
     """
+    client_params, onboarding_params = prepare_onboarding_data(record)
     cursor = connection.cursor()
     last_sql = None
     last_params = None
