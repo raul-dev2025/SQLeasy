@@ -1,8 +1,8 @@
 from pg_errors import handle_pg_error
 import query_alta_cliente as onboarding_query
 
-LONGITUD_TUPLA_ALTA = 14
-INDICE_CORTE_ALTA = 10
+ONBOARDING_TUPLE_LENGTH = 14
+ONBOARDING_SPLIT_INDEX = 10
 
 def preparar_datos_de_alta(registro):
   """
