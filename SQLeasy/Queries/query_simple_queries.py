@@ -43,13 +43,13 @@ filtering = """
 """
 # SHOW DATABASES
 sel_scheme = """
-SELECT scheme_name
-FROM information_scheme.schemetab;
+    SELECT scheme_name
+    FROM information_scheme.schemetab;
 """
 # CURRENT DATABASE
 # It will not show anythng if a database it's not chosen before.
 currentDb = """
-SELECT DATABASE();
+    SELECT DATABASE();
 """
 # SHOW TABLES
 # It will not show anythng if a database it's not chosen before.
@@ -60,13 +60,13 @@ show_tables = """
 """
 
 show_table = """
-SELECT column_name, data_type
-FROM information_schema.columns
-WHERE table_name = 'clients';
+    SELECT column_name, data_type
+    FROM information_schema.columns
+    WHERE table_name = 'clients';
 """
 
 # query JOIN
-q5 = """
+join_table = """
     SELECT course.course_id, course.course_name, course.course_language, client.client_name, client.client_address
     FROM course
     JOIN client
@@ -74,10 +74,7 @@ q5 = """
     WHERE course.in_school = FALSE;
 """
 
-q6 = """
-    SELECT id, name, status FROM clients;
-"""
-
+# Normaliza los campos vacíos con un marcador
 pendientes = """
     SELECT
       id,
@@ -104,4 +101,3 @@ pendientes = """
       OR LOWER(TRIM(notes)) = 'pendiente'
       OR LOWER(TRIM(telephone)) = 'pendiente'
 """
-
