@@ -65,6 +65,13 @@ def insert_client(cursor, client_params):
       raise RuntimeError("No `id` was returned when inserting the client.")
   return row[0]
 
+def insert_client_onboarding_record(cursor, client_id, onboarding_params):
+  """
+  Inserts the service onboarding record into `alta_cliente` using
+  `insert_client_onboarding` and returns the generated `alta_id`.
+  """
+
+def register_client_onboarding(connection, record):
     """
     Formaliza el alta de un cliente (nuevo o existente) y registra la entrada
     en alta_cliente dentro de una misma transacción.
