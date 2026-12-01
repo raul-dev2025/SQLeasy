@@ -124,8 +124,7 @@ def register_client_onboarding(connection, record):
             val=last_params,
             rollback=True,
         )
-        raise RuntimeError(f"Error en el alta de cliente -> {diagnostico}") from e
+        raise RuntimeError(f"Client onboarding failed -> {diagnostics}") from exc
 
     finally:
         cursor.close()
-
