@@ -28,6 +28,11 @@ def find_existing_client_id(cursor, client_params):
 
   return matched_ids[0]  
 
+def prepare_onboarding_data(record):
+  """
+  Extracts and validates a 14-element tuple and splits it into the
+  corresponding parameters for `clients` (10) and `alta_cliente` (4).
+  """
       )
   
   params_cliente = tuple(tupla[:INDICE_CORTE_ALTA])
