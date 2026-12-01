@@ -61,6 +61,9 @@ def insert_client(cursor, client_params):
   """
   cursor.execute(onboarding_query.query_client, client_params)
   row = cursor.fetchone()
+  if not row:
+      raise RuntimeError("No `id` was returned when inserting the client.")
+  return row[0]
 
     """
     Formaliza el alta de un cliente (nuevo o existente) y registra la entrada
