@@ -49,10 +49,6 @@ def prepare_onboarding_data(record):
       raise ValueError(
           f"Expected {ONBOARDING_TUPLE_LENGTH} elements in tuple, got {len(record_tuple)}."
       )
-  
-  params_cliente = tuple(tupla[:INDICE_CORTE_ALTA])
-  params_alta = tuple(tupla[INDICE_CORTE_ALTA:])
-  return params_cliente, params_alta
 
 def registrar_alta_cliente(connection, datos_cliente, datos_alta, client_id=None):
     """
