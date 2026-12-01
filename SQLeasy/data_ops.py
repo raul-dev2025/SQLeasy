@@ -21,7 +21,7 @@ def deleteTable(default=sql_strings.delete_table):
   """
   db_session.run_with_connection(FreeCC.execute_query, default)
 
-def start_query(default=sql_strings.show):
+def start_query(default=sql_strings.simple):
   """
   Starts a new query on the server side.
 
