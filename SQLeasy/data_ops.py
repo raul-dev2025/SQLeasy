@@ -113,3 +113,13 @@ def dump_html(default=sql_strings.simple):
     a_file.write(html)
 
   display_initiator.dump_html_styled('dump.html')
+
+def prepare_mailing_tuples():
+  """
+  Llama a start_query para obtener los registros, da formato de tuplas 
+  a los resultados y los guarda directamente en el archivo pymes.py 
+  dentro de la carpeta Tuplas.
+  """
+
+  persist_tuples(cleaned_tuples, filepath)
+
