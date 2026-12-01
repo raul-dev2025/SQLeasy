@@ -13,13 +13,12 @@ def find_existing_client_id(cursor, client_params):
   client_name = client_params[0]
   client_email = client_params[5]
 
-  if isinstance(registro, (list, tuple)) and len(registro) == 1 and isinstance(registro[0], (list, tuple)):
-    tupla = registro[0]
-  else:
-    tupla = registro
-  
-  if not isinstance(tupla, (list, tuple)):
-    raise ValueError("El registro de entrada debe ser una tupla o lista de 14 elementos.")
+  cursor.execute(onboarding_query.existing_client, (client_name, client_email))
+  matched_rows = cursor.fetchall()
+  matched_ids = [row[0] for row in matched_rows]
+
+  if not matched_ids:
+    return None
 
   if len(tupla) != LONGITUD_TUPLA_ALTA:
     raise ValueError(
