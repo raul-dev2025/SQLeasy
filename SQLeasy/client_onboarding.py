@@ -7,8 +7,8 @@ ONBOARDING_SPLIT_INDEX = 10
 
 def find_existing_client_id(cursor, client_params):
   """
-  Extrae y valida una tupla de 14 elementos y la divide en los parámetros
-  correspondientes a `clients` (10) y `alta_cliente` (4).
+  Searches `clients` by `name` or `email` from `client_params` and resolves
+  whether the client is new (`None`), uniquely matched (`int`), or ambiguous.
   """
 
   if isinstance(registro, (list, tuple)) and len(registro) == 1 and isinstance(registro[0], (list, tuple)):
