@@ -10,6 +10,8 @@ def find_existing_client_id(cursor, client_params):
   Searches `clients` by `name` or `email` from `client_params` and resolves
   whether the client is new (`None`), uniquely matched (`int`), or ambiguous.
   """
+  client_name = client_params[0]
+  client_email = client_params[5]
 
   if isinstance(registro, (list, tuple)) and len(registro) == 1 and isinstance(registro[0], (list, tuple)):
     tupla = registro[0]
