@@ -90,9 +90,9 @@ def register_client_onboarding(connection, record):
     try:
         existing_client_id = find_existing_client_id(cursor, client_params)
 
-        if client_id is not None:
-            last_sql = update_client
-            last_params = (*parametros_cliente, client_id)
+        if existing_client_id is not None:
+            last_sql = onboarding_query.update_client
+            last_params = (*client_params, existing_client_id)
             cursor.execute(last_sql, last_params)
             fila_cliente = cursor.fetchone()
             if not fila_cliente:
