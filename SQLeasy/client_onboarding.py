@@ -50,7 +50,10 @@ def prepare_onboarding_data(record):
           f"Expected {ONBOARDING_TUPLE_LENGTH} elements in tuple, got {len(record_tuple)}."
       )
 
-def registrar_alta_cliente(connection, datos_cliente, datos_alta, client_id=None):
+  client_params = tuple(record_tuple[:ONBOARDING_SPLIT_INDEX])
+  onboarding_params = tuple(record_tuple[ONBOARDING_SPLIT_INDEX:])
+  return client_params, onboarding_params
+
     """
     Formaliza el alta de un cliente (nuevo o existente) y registra la entrada
     en alta_cliente dentro de una misma transacción.
