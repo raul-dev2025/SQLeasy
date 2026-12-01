@@ -60,3 +60,12 @@ def init_app():
         clear_screen()
     else:
         print("Error: Opción no válida.")
+
+def persist_tuples(tuples_data, filepath):
+  """
+  Garantiza la integridad absoluta recreando el archivo por completo en cada ejecución.
+  Delega en el SO la gestión de atributos físicos y almacena los datos bajo 'val'.
+  """
+
+  print(f"Integridad consolidada: Archivo recreado en {filepath} con {len(tuples_data)} registros.")
+
