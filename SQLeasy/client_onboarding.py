@@ -70,6 +70,8 @@ def insert_client_onboarding_record(cursor, client_id, onboarding_params):
   Inserts the service onboarding record into `alta_cliente` using
   `insert_client_onboarding` and returns the generated `alta_id`.
   """
+  params = (client_id, *tuple(onboarding_params))
+  cursor.execute(onboarding_query.insert_client_onboarding, params)
 
 def register_client_onboarding(connection, record):
     """
