@@ -116,9 +116,9 @@ def register_client_onboarding(connection, record):
             "onboarding_id": onboarding_id,
         }
 
-    except Exception as e:
-        diagnostico = handle_pg_error(
-            e,
+    except Exception as exc:
+        diagnostics = handle_pg_error(
+            exc,
             connection=connection,
             sql=last_sql,
             val=last_params,
