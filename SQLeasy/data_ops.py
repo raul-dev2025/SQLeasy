@@ -125,6 +125,10 @@ def prepare_mailing_tuples():
   filepath = "SQLeasy/Tuplas/pymes.py"
   results = start_query(sql_strings.simple)
 
+  if not results:
+    print("No se encontraron registros.")
+    return
+  
 
   persist_tuples(cleaned_tuples, filepath)
 
