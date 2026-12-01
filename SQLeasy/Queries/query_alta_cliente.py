@@ -6,20 +6,20 @@ query_client = """
 """
 
 update_client = """
-UPDATE clients
-SET
-    name = %s,
-    address = %s,
-    industry = %s,
-    location = %s,
-    postal_code = %s,
-    email = %s,
-    notes = %s,
-    telephone = %s,
-    client_type = %s,
-    status = %s
-WHERE id = %s
-RETURNING id;
+    UPDATE clients
+    SET
+        name = %s,
+        address = %s,
+        industry = %s,
+        location = %s,
+        postal_code = %s,
+        email = %s,
+        notes = %s,
+        telephone = %s,
+        client_type = %s,
+        status = %s
+    WHERE id = %s
+    RETURNING id;
 """
 
 insert_client_onboarding = """
