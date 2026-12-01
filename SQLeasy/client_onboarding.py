@@ -113,7 +113,7 @@ def register_client_onboarding(connection, record):
         return {
             "success": True,
             "client_id": resolved_client_id,
-            "alta_id": alta_id,
+            "onboarding_id": onboarding_id,
         }
 
     except Exception as e:
