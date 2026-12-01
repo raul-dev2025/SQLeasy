@@ -20,7 +20,7 @@ def find_existing_client_id(cursor, client_params):
   if not matched_ids:
     return None
 
-  if len(tupla) != LONGITUD_TUPLA_ALTA:
+  if len(matched_ids) > 1:
     raise ValueError(
       f"Se esperaban {LONGITUD_TUPLA_ALTA} elementos en la tupla y se recibieron {len(tupla)}."
       )
