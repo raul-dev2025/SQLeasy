@@ -1,5 +1,5 @@
 from pg_errors import handle_pg_error
-from query_alta_cliente import query_client, update_client, insert_client_onboarding
+import query_alta_cliente as onboarding_query
 
 LONGITUD_TUPLA_ALTA = 14
 INDICE_CORTE_ALTA = 10
