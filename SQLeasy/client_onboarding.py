@@ -4,7 +4,8 @@ import query_alta_cliente as onboarding_query
 ONBOARDING_TUPLE_LENGTH = 14
 ONBOARDING_SPLIT_INDEX = 10
 
-def preparar_datos_de_alta(registro):
+
+def find_existing_client_id(cursor, client_params):
   """
   Extrae y valida una tupla de 14 elementos y la divide en los parámetros
   correspondientes a `clients` (10) y `alta_cliente` (4).
