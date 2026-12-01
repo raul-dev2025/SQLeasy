@@ -85,7 +85,7 @@ def modify_many_table():
             sql_strings.insert_multiple,
             sql_strings.val)
 
-def dump_html(default=sql_strings.q1):
+def dump_html(default=sql_strings.simple):
   '''
   Specific to the Pandas library. Default's Pandas method requires a list of
   lists, as starting point to build the data frame(our database query). So
