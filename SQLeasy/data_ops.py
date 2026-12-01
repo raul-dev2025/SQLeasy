@@ -129,6 +129,12 @@ def prepare_mailing_tuples():
     print("No se encontraron registros.")
     return
   
+  cleaned_tuples = []
+  for row in results:
+    name, email = row[0], row[1]
+
+    if email is not None:
+      cleaned_tuples.append((name, email))
 
   persist_tuples(cleaned_tuples, filepath)
 
