@@ -66,6 +66,13 @@ def persist_tuples(tuples_data, filepath):
   Garantiza la integridad absoluta recreando el archivo por completo en cada ejecución.
   Delega en el SO la gestión de atributos físicos y almacena los datos bajo 'val'.
   """
+  os.makedirs(os.path.dirname(filepath), exist_ok=True)
+
+  with open(filepath, mode="w", encoding="utf-8") as f:
+    f.write("val = (\n")
+    for name, email in tuples_data:
+      f.write(f"   ({repr(name)}, {repr(email)}),\n")
+    f.write(")\n")
 
   print(f"Integridad consolidada: Archivo recreado en {filepath} con {len(tuples_data)} registros.")
 
