@@ -94,10 +94,10 @@ def register_client_onboarding(connection, record):
             last_sql = onboarding_query.update_client
             last_params = (*client_params, existing_client_id)
             cursor.execute(last_sql, last_params)
-            fila_cliente = cursor.fetchone()
-            if not fila_cliente:
-                raise ValueError(f"No existe un cliente con id={client_id}")
-            resolved_client_id = fila_cliente[0]
+            client_row = cursor.fetchone()
+            if not client_row:
+                raise ValueError(f"No client found with id={existing_client_id}.")
+            resolved_client_id = client_row[0]
         else:
             last_sql = query_client
             last_params = parametros_cliente
