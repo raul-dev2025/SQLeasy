@@ -95,7 +95,7 @@ def dump_html(default=sql_strings.simple):
   directly into a "dump.html" file.
   '''
   if db_session.active_connection is None:
-    print(sql_strings.connection_failed)
+    print(sql_strings.fail_con)
     return
 
   results = FreeCC.read_query(db_session.active_connection, default)
