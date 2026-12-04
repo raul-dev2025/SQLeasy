@@ -55,6 +55,8 @@ def _extract_val_items(content: str):
   except (SyntaxError,  ValueError):
     pass
 
+  return [line.strip() for line in content.splitlines() if line.strip()]
+
 def clear_residual_tuples(filepath):
   """
   Checks `filepath` for residual `val` data, previews up to the first three
