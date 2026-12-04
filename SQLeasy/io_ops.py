@@ -54,3 +54,9 @@ def write_onboarding_template(filepath ,template_dict=None):
   content = f"{header}\n{dict_block}\n" if header else f"{dict_block}\n"
   target_path.write_text(content, encoding="utf-8")
   return target_path
+def read_onboarding_dict(filepath):
+  target_path = Path(filepath)
+  content = target_path.read_text(encoding="utf-8")
+
+  raise ValueError(f"Assignment to 'val' not found in {target_path}.")
+
