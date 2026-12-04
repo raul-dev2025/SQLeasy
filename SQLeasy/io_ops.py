@@ -49,6 +49,9 @@ def clear_residual_tuples(filepath):
   if not target_path.exists():
     persist_tuples((), target_path)
     return True
+
+  content = target_path.read_text(encoding="utf-8")
+  normalized = content.strip()
 def write_onboarding_template(filepath ,template_dict=None):
   target_path = Path(filepath)
   header = sql_strings.onboarding.strip()
