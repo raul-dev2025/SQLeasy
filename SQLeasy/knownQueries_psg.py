@@ -103,7 +103,8 @@ msg_map = {
     'selectDb': messages_queries.selectDb,
     'wrongDb': messages_queries.wrongDb,
     'fail_con': messages_queries.connection_failed,
-    'typeName': messages_queries.typeName
+    'typeName': messages_queries.typeName,
+    'onboarding': messages_queries.onboarding_template_header
 }
 
 for key, value in msg_map.items():
