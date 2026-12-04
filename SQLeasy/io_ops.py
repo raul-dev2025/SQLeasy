@@ -52,6 +52,9 @@ def _extract_val_items(content: str):
             if isinstance(value, (list, tuple)):
               return list(value)
             return [value]
+  except (SyntaxError,  ValueError):
+    pass
+
 def clear_residual_tuples(filepath):
   """
   Checks `filepath` for residual `val` data, previews up to the first three
