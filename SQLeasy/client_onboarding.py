@@ -29,6 +29,17 @@ ONBOARDING_TEMPLATE_KEYS = (
     "observaciones",
 )
 
+def build_onboarding_template():
+  """
+  Builds and returns the onboarding template string with empty fields
+  and lightweight help comments from `query_messages`.
+  """
+  lines =  [sql_strings.onboarding.strip(), "{"]
+  for key in ONBOARDING_TEMPLATE_KEYS:
+    lines.append(f'    "{key}": "",')
+  lines.append("}")
+  return "\n".join(lines) + "\n"
+
 
 def find_existing_client_id(cursor, client_params):
   """
