@@ -67,6 +67,12 @@ def clear_residual_tuples(filepath):
   remaining = len(items) - 3
   if remaining > 0:
     print(f"... y {remaining} elementos más en la lista.")
+
+  confirm = input("¿Desea limpiar el contenido [s/N]?").strip().lower()
+  if CONFIRM_PATTERN.fullmatch(confirm):
+    persist_tuples((), target_path)
+    return True
+
 def write_onboarding_template(filepath ,template_dict=None):
   target_path = Path(filepath)
   header = sql_strings.onboarding.strip()
