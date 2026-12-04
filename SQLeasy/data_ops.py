@@ -21,7 +21,7 @@ def deleteTable(default=sql_strings.delete_table):
   """
   db_session.run_with_connection(FreeCC.execute_query, default)
 
-def start_query(default=sql_strings.simple):
+def start_query(default=sql_strings.q1):
   """
   Starts a new query on the server side.
 
@@ -137,4 +137,3 @@ def prepare_mailing_tuples():
       cleaned_tuples.append((name, email))
 
   persist_tuples(cleaned_tuples, filepath)
-
