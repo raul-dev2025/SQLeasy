@@ -49,6 +49,11 @@ def run_client_onboarding(filepath, db_conn=None):
       parsed = singup.parse_onboarding_input(raw_data)
       normalized = singup.normalize_onboarding_data(parsed)
       return singup.register_client_onboarding(db_conn, normalized)
+    except (SyntaxError, ValueError, TypeError) as exc:
+      print(f"Error en los datos del archivo: {exc}")
+      retry = (
+        input("¿Desea volver a editar el archivo? [s/N]: ").strip().lower()
+      )
 
 def init_app():
   """
