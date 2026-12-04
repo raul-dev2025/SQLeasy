@@ -54,3 +54,10 @@ wrongDb = """
 typeName = """
 \tWrite the DataBase name:
 """
+
+onboarding_template_header = """
+# CP 5 digitos ej. 05020 - Email y notas generales
+# Telefono sin espacios, puntos ni guiones - Tipo ref: pyme (autonomo, gran_empresa, ong o libre)
+# tipo_servicio - factura, pedido, iguala, bolsa horas...
+# referencia, número del documento
+"""
