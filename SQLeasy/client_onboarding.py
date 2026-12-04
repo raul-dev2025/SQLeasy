@@ -232,7 +232,7 @@ def register_client_onboarding(connection, record):
               onboarding_query, "insert_client", onboarding_query.query_client
             )
             last_params = client_params
-            resolved_client_id = insert_client(cursor, last_params)
+            resolved_client_id = insert_client(cursor, client_params)
 
         last_sql = onboarding_query.insert_client_onboarding
         last_params = (resolved_client_id, *tuple(onboarding_params))
