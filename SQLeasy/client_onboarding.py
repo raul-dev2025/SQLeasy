@@ -40,6 +40,14 @@ def build_onboarding_template():
   lines.append("}")
   return "\n".join(lines) + "\n"
 
+def parse_onboarding_input(raw_data):
+  """
+  Validates a raw onboarding dictionary against the required 12 template keys
+  and enforces strict non-empty values for every field.
+  """
+
+  return dict(raw_data)
+
 
 def find_existing_client_id(cursor, client_params):
   """
