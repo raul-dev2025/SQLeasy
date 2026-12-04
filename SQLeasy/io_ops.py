@@ -63,6 +63,10 @@ def clear_residual_tuples(filepath):
   print(f"\nContenido residual detectado en {target_path}:")
   for item in items[:3]:
     print(f"  - {item}")
+
+  remaining = len(items) - 3
+  if remaining > 0:
+    print(f"... y {remaining} elementos más en la lista.")
 def write_onboarding_template(filepath ,template_dict=None):
   target_path = Path(filepath)
   header = sql_strings.onboarding.strip()
