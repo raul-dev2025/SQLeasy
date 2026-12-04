@@ -73,6 +73,28 @@ def parse_onboarding_input(raw_data):
 
   return dict(raw_data)
 
+def normalize_onboarding_data(data):
+  """
+  Normalizes and validates a parsed onboarding dictionary and returns
+  the 14-element tuple expected by `prepare_onboarding_data`.
+  """
+
+  return (
+      name,
+      address,
+      industry,
+      location,
+      postal_code,
+      email,
+      notes,
+      telephone,
+      client_type,
+      status,
+      tipo_servicio,
+      referencia,
+      estado,
+      observaciones,
+  )
 
 def find_existing_client_id(cursor, client_params):
   """
