@@ -7,3 +7,11 @@ from pathlib import Path
 import knownQueries_psg as sql_strings
 import client_onboarding as singup
 
+def persist_tuples(tuples_data, filepath):
+  """
+  Recreates the target Python module defining ``val``, writing ``val = ()`` when
+  ``tuples_data`` is empty or serializing arbitrary tuple/sequence records.
+  """
+  target_path = Path(filepath)
+  target_path.parent.mkdir(parents=True, exist_ok=True)
+
