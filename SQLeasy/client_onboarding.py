@@ -97,6 +97,9 @@ def normalize_onboarding_data(data):
 
   notes = str(data["notes"]).strip()
 
+  cleaned_phone = PHONE_SEPARATOR_RE.sub(" ", str(data["telephone"]).strip())
+  telephone = MULTI_SPACE_RE.sub(" ", cleaned_phone).strip()
+  phone_digits = [part for part in telephone.split(" ") if part]
   client_type = str(data["client_type"]).strip().lower()
   status = True
 
