@@ -97,6 +97,9 @@ def normalize_onboarding_data(data):
 
   notes = str(data["notes"]).strip()
 
+  client_type = str(data["client_type"]).strip().lower()
+  status = True
+
   tipo_servicio = str(data["tipo_servicio"]).strip()
   referencia = str(data["referencia"]).strip()
   estado = str(data.get("estado", "activo")).strip().lower()
