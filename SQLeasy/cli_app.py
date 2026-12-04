@@ -34,6 +34,9 @@ def run_client_onboarding(filepath, db_conn=None):
   generating the template, opening the editor, safely
   reading the dictionary, and registering the client.
   """
+  print(f"Preparando plantilla de alta en {filepath}")
+  io_ops.write_onboarding_template(filepath)
+
 def init_app():
   """
   1. Print the formatted message in columns.
