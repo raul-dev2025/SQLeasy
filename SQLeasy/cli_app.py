@@ -3,9 +3,10 @@
 # Distributed under the terms of the MIT License.
 # See LICENSE file in the project root for full license information.
 import os
-import display_initiator_psg as display_initiator
-import knownQueries_psg as sql_strings
-import db_session, db_admin, data_ops, data_filters
+import display_initiator_psg as display_initiator, knownQueries_psg as sql_strings
+import client_onboarding as singup
+import db_session, io_ops, data_ops
+
 
 def prompt_user():
   """
