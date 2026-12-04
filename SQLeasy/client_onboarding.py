@@ -89,6 +89,12 @@ def normalize_onboarding_data(data):
       f"Field 'postal_code' must be a 5-digit string, got {postal_code!r}."
     )
 
+  email = str(data["email"]).strip().lower()
+  if not EMAIL_RE.match(email):
+    raise ValueError(
+      f"Field 'email' has an invalid format: {email!r}."
+    )
+
 
   return (
       name,
