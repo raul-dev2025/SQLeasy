@@ -64,6 +64,12 @@ def parse_onboarding_input(raw_data):
       f"Onboarding input keys mismatch ({', '.join(details)})."
     )
 
+  for key in ONBOARDING_TEMPLATE_KEYS:
+    value = raw_data[key]
+    if value is None:
+      raise ValueError(f"Field {key!r} cannot be None.")
+    if isinstance(value, str) and not value.strip():
+      raise ValueError(f"Field {key!r} cannot be Empty.")
 
   return dict(raw_data)
 
