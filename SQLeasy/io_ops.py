@@ -37,6 +37,11 @@ def persist_tuples(tuples_data, filepath):
         f" {len(records)} registros."
   )
 
+def _extract_val_items(content: str):
+  """
+  Extracts items assigned to `val` using AST when possible, falling back to
+  non-empty stripped lines if the file content is not a literal sequence assignment.
+  """
 def clear_residual_tuples(filepath):
   """
   Checks `filepath` for residual `val` data, previews up to the first three
