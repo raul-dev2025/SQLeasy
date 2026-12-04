@@ -246,7 +246,9 @@ def register_client_onboarding(connection, record):
             "client_id": resolved_client_id,
             "onboarding_id": onboarding_id,
         }
-
+    except ValueError:
+      connection.rollback()
+      raise
     except Exception as exc:
         diagnostics = handle_pg_error(
             exc,
