@@ -59,6 +59,10 @@ def clear_residual_tuples(filepath):
   items = _extract_val_items(content)
   if not items:
     return True
+
+  print(f"\nContenido residual detectado en {target_path}:")
+  for item in items[:3]:
+    print(f"  - {item}")
 def write_onboarding_template(filepath ,template_dict=None):
   target_path = Path(filepath)
   header = sql_strings.onboarding.strip()
