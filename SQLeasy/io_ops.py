@@ -44,5 +44,12 @@ def write_onboarding_template(filepath ,template_dict=None):
   if template_dict is None:
     entries = "\n".join(f'   "{key}": "",' for key in singup.ONBOARDING_TEMPLATE_KEYS)
     dict_block = f"val = {{\n{entries}\n}}"
+  else:
+    entries = "\n".join(
+      f'   "{key}": {repr(template_dict.get(key, ""))},'
+      for key in singup.ONBOARDING_TEMPLATE_KEYS
+    )
+    dict_block = f"val = {{\n{entries}\n}}"
+  
   target_path.write_text(content, encoding="utf-8")
   return target_path
