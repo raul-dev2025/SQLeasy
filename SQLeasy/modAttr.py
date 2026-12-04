@@ -12,4 +12,5 @@
 12 data_ops.dump_html()
 13 data_ops.modify_table()
 14 data_ops.prepare_mailing_tuples()
+15 launch_client_onboarding()
 0 data_filters.check_dummy_duplicates()
