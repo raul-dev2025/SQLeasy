@@ -37,6 +37,14 @@ def run_client_onboarding(filepath, db_conn=None):
   print(f"Preparando plantilla de alta en {filepath}")
   io_ops.write_onboarding_template(filepath)
 
+  while True:
+    print(f"Abriendo {filepath} en el editor...")
+    rc = io_ops.open_in_editor(filepath)
+    if rc != 0:
+      print(f"El editor finalizó con código {rc}. Alta cancelada.")
+      return False
+
+
 def init_app():
   """
   1. Print the formatted message in columns.
