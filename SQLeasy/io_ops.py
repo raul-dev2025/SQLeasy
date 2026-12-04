@@ -46,6 +46,9 @@ def clear_residual_tuples(filepath):
   CONFIRM_PATTERN = re.compile(r"^(s|sí|si|y|yes)$", re.IGNORECASE)
   target_path = Path(filepath)
 
+  if not target_path.exists():
+    persist_tuples((), target_path)
+    return True
 def write_onboarding_template(filepath ,template_dict=None):
   target_path = Path(filepath)
   header = sql_strings.onboarding.strip()
