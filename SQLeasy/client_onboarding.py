@@ -45,6 +45,10 @@ def parse_onboarding_input(raw_data):
   Validates a raw onboarding dictionary against the required 12 template keys
   and enforces strict non-empty values for every field.
   """
+  if not isinstance(raw_data, dict):
+    raise ValueError(
+      f"Onboarding input must be a dict, got {type(raw_data).__name__},"
+    )
   expected_keys = set (ONBOARDING_TEMPLATE_KEYS)
   actual_keys = set(raw_data.keys())
 
