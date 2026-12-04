@@ -56,7 +56,8 @@ create_db = db_queries.create_db
 delete_db = db_queries.delete_db
 
 # CREATE TABLE
-create_table = table_queries.create_table
+# create_table = table_queries.create_table
+create_table = dbClients.create_client_onboarding
 
 # DELETE TABLE
 delete_table = table_queries.delete_table
