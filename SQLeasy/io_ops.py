@@ -58,5 +58,7 @@ def read_onboarding_dict(filepath):
   target_path = Path(filepath)
   content = target_path.read_text(encoding="utf-8")
 
+  tree = ast.parse(content, filename=str(target_path))
+  
   raise ValueError(f"Assignment to 'val' not found in {target_path}.")
 
