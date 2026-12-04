@@ -113,6 +113,13 @@ def write_onboarding_template(filepath ,template_dict=None):
   content = f"{header}\n{dict_block}\n" if header else f"{dict_block}\n"
   target_path.write_text(content, encoding="utf-8")
   return target_path
+
+def open_in_editor(filepath):
+  target_path = Path(filepath)
+  editor = os.environ.get("EDITOR") or "vi"
+  result = subprocess.run([editor, str(target_path)], check=False)
+  return result.returncode
+
 def read_onboarding_dict(filepath):
   target_path = Path(filepath)
   content = target_path.read_text(encoding="utf-8")
