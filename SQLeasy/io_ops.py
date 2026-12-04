@@ -59,6 +59,17 @@ def read_onboarding_dict(filepath):
   content = target_path.read_text(encoding="utf-8")
 
   tree = ast.parse(content, filename=str(target_path))
-  
+  for node in tree.body:
+    if isinstance(node, ast.Assign):
+      for target in node.targets:
+        if isinstance(target, ast.Name) and target.id == "val":
+          value = ast.literal_eval(node.value)
+          if not isinstance(value, dict):
+            raise ValueError(
+              f"Expected 'val' to be a dict in {target_path}, got"
+              f" {type(value).__name__}."
+            )
+          return value
+
   raise ValueError(f"Assignment to 'val' not found in {target_path}.")
 
