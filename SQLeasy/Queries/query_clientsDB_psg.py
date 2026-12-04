@@ -31,6 +31,7 @@ create_clients_table = """
       status BOOLEAN NOT NULL DEFAULT FALSE
     );
 """
+
 # one to many: one product to many clients!
 # If you want to know which product belongs to which provaider
 # you must start a query aginst the provaiderDB. So product_sku_num

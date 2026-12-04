@@ -6,9 +6,9 @@
 # This query belongs to a table with an "AUTO_INCREMENT" inndex value; remember
 # to left 'NULL' the '_id' field.
 populate_table = """
-INSERT INTO dummy_table VALUES
-(NULL, 'Atolon Inc.', 'Address street, 42', 'Rollos de pelicula', 'metrajes a encargo', '666666666', '0'),
-(NULL, 'Telas asfalticas NG.', 'Address boulevard, 21', 'Obra publica', 'hoyos/hundimientos', '666000000', '1');
+    INSERT INTO dummy_table VALUES
+    (NULL, 'Atolon Inc.', 'Address street, 42', 'Rollos de pelicula', 'metrajes a encargo', '666666666', '0'),
+    (NULL, 'Telas asfalticas NG.', 'Address boulevard, 21', 'Obra publica', 'hoyos/hundimientos', '666000000', '1');
 """
 
 # To push Python data structures(lists of tuples) into a database.
@@ -63,34 +63,34 @@ delete_multiple = """
 # DATE FOMAT: YYYY-MM-DD hh:mm:ss, or simply refer to now() to match with the actual date.
 # POSTAL CODE: This fileld can't start with Zero(0). It's a problem.
 insert_clients_table = """
-( NULL, 'correcaminos', 'addr', 'indust', 'loc', '08000', 'mail@str', 'notes', 600600600, now(), 1);
+    ( NULL, 'correcaminos', 'addr', 'indust', 'loc', '08000', 'mail@str', 'notes', 600600600, now(), 1);
 """
 # format CURRENT_TIMESTAMP: returns current date and time; YYYY-MM-DD hh:mm:ss.
 insert_products = """
-( NULL, 'name', '123AA89-99z', 'description', 1.99, 20, 16, 200.42, NULL, 1)
+    ( NULL, 'name', '123AA89-99z', 'description', 1.99, 20, 16, 200.42, NULL, 1)
 """
 
 insert_services = """
-(NULL, 'name', 12345AA-ff3R, 'description', 17.42, 20, 16, 200.42, 0)
+    (NULL, 'name', 12345AA-ff3R, 'description', 17.42, 20, 16, 200.42, 0)
 """
 
 insert_offers = """
-(NULL, 10, 'name', 'description', 17.42, 25, 16, 200.17, 1)
+    (NULL, 10, 'name', 'description', 17.42, 25, 16, 200.17, 1)
 """
 
 insert_budgets = """
-(NULL, 10, 'name', 'description', 17.42, 20, 16, 200.42, 0)
+    (NULL, 10, 'name', 'description', 17.42, 20, 16, 200.42, 0)
 """
 
 insert_bills = """
-(NULL, 10, 'name', 'description', 17.42, 20, 16, 200.42, 1)
+    (NULL, 10, 'name', 'description', 17.42, 20, 16, 200.42, 1)
 """
 
 insert_orders = """
-(NULL, 10, 'name', 'description', 17.42, 20, 16, 200.42, 1)
+    (NULL, 10, 'name', 'description', 17.42, 20, 16, 200.42, 1)
 """
 
 insert_dn = """
-(NULL, 10, 'name', 'description', 17.42, 20, 16, 200.42, 1)
+    (NULL, 10, 'name', 'description', 17.42, 20, 16, 200.42, 1)
 """
 
