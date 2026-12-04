@@ -48,6 +48,8 @@ def parse_onboarding_input(raw_data):
   expected_keys = set (ONBOARDING_TEMPLATE_KEYS)
   actual_keys = set(raw_data.keys())
 
+  missing_keys = sorted(expected_keys -actual_keys)
+  extra_keys = sorted(actual_keys - expected_keys)
 
 
   return dict(raw_data)
