@@ -44,6 +44,11 @@ def run_client_onboarding(filepath, db_conn=None):
       print(f"El editor finalizó con código {rc}. Alta cancelada.")
       return False
 
+    try:
+      raw_data = io_ops.read_onboarding_dict(filepath)
+      parsed = singup.parse_onboarding_input(raw_data)
+      normalized = singup.normalize_onboarding_data(parsed)
+      return singup.register_client_onboarding(db_conn, normalized)
 
 def init_app():
   """
