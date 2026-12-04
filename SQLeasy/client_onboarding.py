@@ -176,7 +176,7 @@ def prepare_onboarding_data(record):
 
   if len(record_tuple) != ONBOARDING_TUPLE_LENGTH:
       raise ValueError(
-          f"Expected {ONBOARDING_TUPLE_LENGTH} elements in tuple, got {len(record_tuple)}."
+          f"Expected {ONBOARDING_TUPLE_LENGTH} elements in record, got {len(record_tuple)}."
       )
 
   client_params = tuple(record_tuple[:ONBOARDING_SPLIT_INDEX])
