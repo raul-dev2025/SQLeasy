@@ -14,6 +14,21 @@ EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 PHONE_SEPARATOR_RE = re.compile(r"[.\-]+")
 MULTI_SPACE_RE = re.compile(r"\s+")
 
+ONBOARDING_TEMPLATE_KEYS = (
+    "name",
+    "address",
+    "industry",
+    "location",
+    "postal_code",
+    "email",
+    "notes",
+    "telephone",
+    "client_type",
+    "tipo_servicio",
+    "referencia",
+    "observaciones",
+)
+
 
 def find_existing_client_id(cursor, client_params):
   """
