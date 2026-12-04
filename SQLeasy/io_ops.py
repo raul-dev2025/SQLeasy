@@ -73,6 +73,9 @@ def clear_residual_tuples(filepath):
     persist_tuples((), target_path)
     return True
 
+  print("Limpieza cancelada: se conserva el contenido actual.")
+  return False
+
 def write_onboarding_template(filepath ,template_dict=None):
   target_path = Path(filepath)
   header = sql_strings.onboarding.strip()
