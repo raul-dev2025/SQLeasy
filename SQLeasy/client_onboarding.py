@@ -4,7 +4,8 @@
 # See LICENSE file in the project root for full license information.
 import re
 from pg_errors import handle_pg_error
-import query_alta_cliente as onboarding_query
+from Queries import query_alta_cliente as onboarding_query
+import knownQueries_psg as sql_strings
 
 ONBOARDING_TUPLE_LENGTH = 14
 ONBOARDING_SPLIT_INDEX = 10
