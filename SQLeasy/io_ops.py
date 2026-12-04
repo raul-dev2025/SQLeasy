@@ -51,5 +51,6 @@ def write_onboarding_template(filepath ,template_dict=None):
     )
     dict_block = f"val = {{\n{entries}\n}}"
   
+  content = f"{header}\n{dict_block}\n" if header else f"{dict_block}\n"
   target_path.write_text(content, encoding="utf-8")
   return target_path
