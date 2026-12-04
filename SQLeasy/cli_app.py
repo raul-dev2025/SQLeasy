@@ -27,6 +27,10 @@ def clear_screen():
   """
   os.system('cls' if os.name == 'nt' else 'clear')
 
+def launch_client_onboarding():
+  onboarding_filepath = filepath = "SQLeasy/Tuplas/pymes.py"
+  db_conn = db_session.active_connection
+  return run_client_onboarding(onboarding_filepath, db_conn)
 
 def run_client_onboarding(filepath, db_conn=None):
   """
