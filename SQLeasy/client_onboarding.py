@@ -100,6 +100,10 @@ def normalize_onboarding_data(data):
   cleaned_phone = PHONE_SEPARATOR_RE.sub(" ", str(data["telephone"]).strip())
   telephone = MULTI_SPACE_RE.sub(" ", cleaned_phone).strip()
   phone_digits = [part for part in telephone.split(" ") if part]
+  if not phone_digits or not all(part.isdigit() for part in phone_digits):
+    raise ValueError(
+      f"Field 'telephone' must contain valid digits, got {data['telephone']!r}."
+    )
   client_type = str(data["client_type"]).strip().lower()
   status = True
 
