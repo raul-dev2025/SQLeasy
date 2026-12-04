@@ -15,3 +15,5 @@ def persist_tuples(tuples_data, filepath):
   target_path = Path(filepath)
   target_path.parent.mkdir(parents=True, exist_ok=True)
 
+  records = list(tuples_data) if tuples_data else []
+
