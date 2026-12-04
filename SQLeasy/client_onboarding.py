@@ -83,6 +83,12 @@ def normalize_onboarding_data(data):
   industry = str(data["industry"]).strip().lower()
   location = str(data["location"]).strip().lower()
 
+  postal_code = str(data["postal_code"]).strip()
+  if not POSTAL_CODE_RE.match(postal_code):
+    raise ValueError(
+      f"Field 'postal_code' must be a 5-digit string, got {postal_code!r}."
+    )
+
 
   return (
       name,
