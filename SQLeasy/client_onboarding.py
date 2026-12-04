@@ -9,6 +9,10 @@ import knownQueries_psg as sql_strings
 
 ONBOARDING_TUPLE_LENGTH = 14
 ONBOARDING_SPLIT_INDEX = 10
+POSTAL_CODE_RE = re.compile(r"^\d{5}$")
+EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+PHONE_SEPARATOR_RE = re.compile(r"[.\-]+")
+MULTI_SPACE_RE = re.compile(r"\s+")
 
 
 def find_existing_client_id(cursor, client_params):
