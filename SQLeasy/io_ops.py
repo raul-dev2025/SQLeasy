@@ -27,6 +27,10 @@ def persist_tuples(tuples_data, filepath):
           tuple(item) if isinstance(item, list) else (item,)
         )
         formatted_items = ", ".join(repr(value) for value in row_tuple)
+        if len(row_tuple) == 1:
+          f.write(f"   ({formatted_items},),\n")
+        else:
+          f.write(f"   ({formatted_items}),\n")
       f.write(")\n")
 
   print(f"Integridad consolidada: Archivo recreado en {target_path} con" 
