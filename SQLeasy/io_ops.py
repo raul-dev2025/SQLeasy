@@ -55,6 +55,10 @@ def clear_residual_tuples(filepath):
 
   if not normalized or normalized == "val = ()":
     return True
+
+  items = _extract_val_items(content)
+  if not items:
+    return True
 def write_onboarding_template(filepath ,template_dict=None):
   target_path = Path(filepath)
   header = sql_strings.onboarding.strip()
