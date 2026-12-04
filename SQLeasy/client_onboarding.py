@@ -78,6 +78,11 @@ def normalize_onboarding_data(data):
   Normalizes and validates a parsed onboarding dictionary and returns
   the 14-element tuple expected by `prepare_onboarding_data`.
   """
+  name = str(data["name"]).strip()
+  address = str(data["address"]).strip()
+  industry = str(data["industry"]).strip().lower()
+  location = str(data["location"]).strip().lower()
+
 
   return (
       name,
