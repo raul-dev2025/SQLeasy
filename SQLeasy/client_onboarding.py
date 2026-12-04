@@ -54,6 +54,15 @@ def parse_onboarding_input(raw_data):
 
   missing_keys = sorted(expected_keys -actual_keys)
   extra_keys = sorted(actual_keys - expected_keys)
+  if missing_keys or extra_keys:
+    details = []
+    if missing_keys:
+      details.append(f"missing={missing_keys}")
+    if extra_keys:
+      details.append(f"unexpected={extra_keys}")
+    raise ValueError(
+      f"Onboarding input keys mismatch ({', '.join(details)})."
+    )
 
 
   return dict(raw_data)
