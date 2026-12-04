@@ -37,3 +37,6 @@ def persist_tuples(tuples_data, filepath):
         f" {len(records)} registros."
   )
 
+def write_onboarding_template(filepath ,template_dict=None):
+  target_path.write_text(content, encoding="utf-8")
+  return target_path
