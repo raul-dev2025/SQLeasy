@@ -54,6 +54,9 @@ def run_client_onboarding(filepath, db_conn=None):
       retry = (
         input("¿Desea volver a editar el archivo? [s/N]: ").strip().lower()
       )
+      if retry != "s":
+        print("Alta cancelada.")
+        return False
 
 def init_app():
   """
