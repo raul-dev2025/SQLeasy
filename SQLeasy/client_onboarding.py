@@ -95,6 +95,12 @@ def normalize_onboarding_data(data):
       f"Field 'email' has an invalid format: {email!r}."
     )
 
+  notes = str(data["notes"]).strip()
+
+  tipo_servicio = str(data["tipo_servicio"]).strip()
+  referencia = str(data["referencia"]).strip()
+  estado = str(data.get("estado", "activo")).strip().lower()
+  observaciones = str(data["observaciones"]).strip()
 
   return (
       name,
