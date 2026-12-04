@@ -42,6 +42,16 @@ def _extract_val_items(content: str):
   Extracts items assigned to `val` using AST when possible, falling back to
   non-empty stripped lines if the file content is not a literal sequence assignment.
   """
+  try:
+    tree = ast.parse(content)
+    for node in tree.body:
+      if isinstance(node, ast.Assign):
+        for target in node.targets:
+          if isinstance(target, ast.Name) and target.id == "val":
+            value = ast.literal_eval(node.value)
+            if isinstance(value, (list, tuple)):
+              return list(value)
+            return [value]
 def clear_residual_tuples(filepath):
   """
   Checks `filepath` for residual `val` data, previews up to the first three
