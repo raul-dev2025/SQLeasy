@@ -228,7 +228,9 @@ def register_client_onboarding(connection, record):
                 raise ValueError(f"No client found with id={existing_client_id}.")
             resolved_client_id = client_row[0]
         else:
-            last_sql = onboarding_query.query_client
+            last_sql = getattr(
+              onboarding_query, "insert_client", onboarding_query.query_client
+            )
             last_params = client_params
             resolved_client_id = insert_client(cursor, last_params)
 
