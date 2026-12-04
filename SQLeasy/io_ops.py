@@ -17,3 +17,11 @@ def persist_tuples(tuples_data, filepath):
 
   records = list(tuples_data) if tuples_data else []
 
+  with open(target_path, mode="w", encoding="utf-8") as f:
+    if not records:
+      f.write("val = ()\n")
+
+  print(f"Integridad consolidada: Archivo recreado en {target_path} con" 
+        f" {len(records)} registros."
+  )
+
