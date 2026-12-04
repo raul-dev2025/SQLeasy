@@ -43,6 +43,9 @@ def clear_residual_tuples(filepath):
   entries plus any remaining count, asks for confirmation, and resets to
   `val = ()` via `persist_tuples` if confirmed.
   """
+  CONFIRM_PATTERN = re.compile(r"^(s|sí|si|y|yes)$", re.IGNORECASE)
+  target_path = Path(filepath)
+
 def write_onboarding_template(filepath ,template_dict=None):
   target_path = Path(filepath)
   header = sql_strings.onboarding.strip()
