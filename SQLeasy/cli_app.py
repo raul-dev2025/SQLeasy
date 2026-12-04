@@ -27,6 +27,13 @@ def clear_screen():
   """
   os.system('cls' if os.name == 'nt' else 'clear')
 
+
+def run_client_onboarding(filepath, db_conn=None):
+  """
+  Run the interactive client onboarding workflow by
+  generating the template, opening the editor, safely
+  reading the dictionary, and registering the client.
+  """
 def init_app():
   """
   1. Print the formatted message in columns.
