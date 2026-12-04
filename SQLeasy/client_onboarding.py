@@ -104,6 +104,11 @@ def normalize_onboarding_data(data):
     raise ValueError(
       f"Field 'telephone' must contain valid digits, got {data['telephone']!r}."
     )
+  if len(telephone) > 20:
+    raise ValueError(
+      f"Field 'telephone' exceeds 20 characters ({len(telephone)})."
+    )
+
   client_type = str(data["client_type"]).strip().lower()
   status = True
 
