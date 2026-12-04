@@ -37,6 +37,12 @@ def persist_tuples(tuples_data, filepath):
         f" {len(records)} registros."
   )
 
+def clear_residual_tuples(filepath):
+  """
+  Checks `filepath` for residual `val` data, previews up to the first three
+  entries plus any remaining count, asks for confirmation, and resets to
+  `val = ()` via `persist_tuples` if confirmed.
+  """
 def write_onboarding_template(filepath ,template_dict=None):
   target_path = Path(filepath)
   header = sql_strings.onboarding.strip()
