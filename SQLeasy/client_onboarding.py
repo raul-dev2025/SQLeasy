@@ -45,6 +45,10 @@ def parse_onboarding_input(raw_data):
   Validates a raw onboarding dictionary against the required 12 template keys
   and enforces strict non-empty values for every field.
   """
+  expected_keys = set (ONBOARDING_TEMPLATE_KEYS)
+  actual_keys = set(raw_data.keys())
+
+
 
   return dict(raw_data)
 
