@@ -22,6 +22,10 @@ def persist_tuples(tuples_data, filepath):
       f.write("val = ()\n")
     else:
       f.write("val = (\n")
+      for item in records:
+        row_tuple = item if isinstance(item, tuple) else (
+          tuple(item) if isinstance(item, list) else (item,)
+        )
       f.write(")\n")
 
   print(f"Integridad consolidada: Archivo recreado en {target_path} con" 
