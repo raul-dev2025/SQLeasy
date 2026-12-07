@@ -101,3 +101,10 @@ pendientes = """
       OR LOWER(TRIM(notes)) = 'pendiente'
       OR LOWER(TRIM(telephone)) = 'pendiente'
 """
+
+# Consulta un único registro
+single_client = """
+    SELECT *
+    FROM clients
+    WHERE name = 'Tal Mengano DeFulanito'
+"""

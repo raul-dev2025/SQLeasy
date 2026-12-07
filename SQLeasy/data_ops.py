@@ -104,7 +104,7 @@ def dump_html(default=sql_strings.simple):
     result = list(result)
     a_list.append(result)
 
-  columns = sql_strings.p_mailing
+  columns = sql_strings.p_columnus
   df = pd.DataFrame(a_list, columns=columns)
   print(df)
 
