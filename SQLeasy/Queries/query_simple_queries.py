@@ -108,3 +108,9 @@ single_client = """
     FROM clients
     WHERE name = 'Tal Mengano DeFulanito'
 """
+
+# PANDAS COLUMNS
+p_columnus = ['id', 'name', 'address', 'industry', 'location', 'postal_code', 'email', 'notes', 'telephone', 'created', 'client_type', 'status']
+
+# Campos para la consulta de emails
+p_mailing = ['name', 'email']
