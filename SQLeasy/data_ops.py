@@ -138,7 +138,7 @@ def modify_many_table(user_query=None):
   db_session.run_with_connection(FreeCC.execute_list_query,
             user_query, sql_strings.val)
 
-def dump_html(default=sql_strings.simple):
+def dump_html(user_query=None):
   '''
   Specific to the Pandas library. Default's Pandas method requires a list of
   lists, as starting point to build the data frame(our database query). So
@@ -147,11 +147,16 @@ def dump_html(default=sql_strings.simple):
   This implementation is a "all-or-nothing" method, that writes the table
   directly into a "dump.html" file.
   '''
+  user_query = _resolve_query(user_query)
+
+  if user_query is None:
+    return
+
   if db_session.active_connection is None:
     print(sql_strings.fail_con)
     return
 
-  results = FreeCC.read_query(db_session.active_connection, default)
+  results = FreeCC.read_query(db_session.active_connection, user_query)
   a_list = []
   for result in results:
     result = list(result)
