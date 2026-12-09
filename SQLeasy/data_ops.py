@@ -18,6 +18,13 @@ def _resolve_query(user_query=None):
 
   return user_query
 
+def _resolve_p_list(query, rows):
+  """
+  Descripción corta de la función.
+  """
+
+  return list[str]
+
   """
   This method creates a table. As usual wrap the query fn() inside
   a python function-documentation block.
