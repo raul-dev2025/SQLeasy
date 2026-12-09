@@ -122,5 +122,13 @@ def select_query_from_library(target_attr=None):
       print("Debe indicar el nombre de la librería o su alias.")
       continue
 
+    module = getattr(sql_strings, lib_name, None)
+    if module is None:
+      try:
+        module = importlib.import_module(f"Queries.{lib_name}")
+      except ModuleNotFoundError:
+        print(f"No se encontró la librería '{lib_name}' en knownQueries ni en Queries.")
+        continue
+
       return query_value
 
