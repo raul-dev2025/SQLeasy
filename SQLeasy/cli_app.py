@@ -110,5 +110,9 @@ def select_query_from_library(target_attr=None):
   prev_lib = sql_strings.mem_st.get("library")
   prev_query = sql_strings.mem_st.get("query")
 
+  while True:
+    lib_prompt = f"Librería [{prev_lib}] (o 'q' para cancelar): " if prev_lib else "Librería (o 'q' para cancelar): "
+    lib_input = input(lib_prompt).strip()
+
       return query_value
 
