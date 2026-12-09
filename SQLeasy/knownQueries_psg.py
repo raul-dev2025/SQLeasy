@@ -33,10 +33,6 @@ file = 'birdOfFire.txt'
 # VAULT
 vault = '.hatch'
 
-# PANDAS COLUMNS
-p_columnus = ['id', 'name', 'address', 'industry', 'location', 'postal_code', 'email', 'notes', 'telephone', 'created', 'client_type', 'status']
-
-p_mailing = ['name', 'email']
 ################################################
 ################### QUERIES ###################
 ################################################
@@ -88,6 +84,12 @@ fix_entry = fix_and_bugs.fix_id
 
 # LIBRERÍA: Tuplas
 val = myTuple.val
+
+# PANDAS COLUMNS
+p_columnus = simple_queries.p_columnus
+
+# Campos para la consulta de emails
+p_mailing = simple_queries.p_mailing
 
 # Filters LIBRARY: Filters
 repeated_names = names.name_matching
