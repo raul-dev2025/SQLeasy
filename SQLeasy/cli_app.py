@@ -150,5 +150,8 @@ def select_query_from_library(target_attr=None):
       sql_strings.mem_st["library"] = lib_name
       sql_strings.mem_st["query"] = query_name
 
+      if target_attr:
+        setattr(sql_strings, target_attr, query_value)
+
       return query_value
 
