@@ -114,5 +114,8 @@ def select_query_from_library(target_attr=None):
     lib_prompt = f"Librería [{prev_lib}] (o 'q' para cancelar): " if prev_lib else "Librería (o 'q' para cancelar): "
     lib_input = input(lib_prompt).strip()
 
+    if lib_input.lower() in ("q", "cancel"):
+      return None
+
       return query_value
 
