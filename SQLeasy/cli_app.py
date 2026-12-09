@@ -107,5 +107,8 @@ def select_query_from_library(target_attr=None):
   dynamically, reusing previous session selections when available
   and updating in-memory state.
   """
+  prev_lib = sql_strings.mem_st.get("library")
+  prev_query = sql_strings.mem_st.get("query")
+
       return query_value
 
