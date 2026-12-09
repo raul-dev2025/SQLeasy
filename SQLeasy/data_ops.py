@@ -25,13 +25,14 @@ def _resolve_p_list(query, rows):
 
   return list[str]
 
+def createTable(user_query=None):
   """
   This method creates a table. As usual wrap the query fn() inside
   a python function-documentation block.
 
-  :param default: not implemented yet.
+  :param user_query: dimamically initialized value.
   """
-  db_session.run_with_connection(FreeCC.execute_query, default)
+  user_query = _resolve_query(user_query)
 
 def deleteTable(default=sql_strings.delete_table):
   """
