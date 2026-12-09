@@ -14,10 +14,12 @@ from Queries import query_clientsDB_psg as dbClients
 from Tuplas import pymes as myTuple
 from Filters import filter_clients_table as names
 
-
 # This File is a map of known queries. To add new ones, just define a new variable
 # and place there your query as a simple string. At the same time, could be
 # used as a configuration file.
+
+# Dictionary for the memory state
+mem_st = {"library": None, "query": None}
 
 ################################################
 ################### DEFAULTS ###################
