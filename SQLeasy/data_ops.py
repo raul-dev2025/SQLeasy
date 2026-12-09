@@ -12,6 +12,9 @@ def _resolve_query(user_query=None):
     from cli_app import select_query_from_library
     user_query = select_query_from_library()
 
+  if user_query is None:
+    print("Consulta cancelada.")
+    return
 
   return user_query
 
