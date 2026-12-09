@@ -120,13 +120,19 @@ def modify_table(user_query=None):
 
   db_session.run_with_connection(FreeCC.execute_query, user_query)
 
+def modify_many_table(user_query=None):
+  """
+  A function wrapper. It calls execute_list_query().
+  The function takes an extra argument; ``val``. It is a Python's object
+  structure, a list of tuples. As usual wrap the query fn() inside a python
+  function-documentation block and left the object untouched.
 
-def modify_many_table():
-    """
-    A function wrapper. It calls execute_list_query().
-    The function takes an extra argument; ``val``. It is a Python's object
-    structure, a list of tuples. As usual wrap the query fn() inside a python
-    function-documentation block and left the object untouched.
+  :param user_query: dimamically initialized value.
+  """
+  user_query = _resolve_query(user_query)
+
+  if user_query is None:
+    return
 
     :param default: not implemented yet.
     """
