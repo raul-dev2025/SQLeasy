@@ -117,5 +117,10 @@ def select_query_from_library(target_attr=None):
     if lib_input.lower() in ("q", "cancel"):
       return None
 
+    lib_name = lib_input or prev_lib
+    if not lib_name:
+      print("Debe indicar el nombre de la librería o su alias.")
+      continue
+
       return query_value
 
