@@ -17,6 +17,10 @@ You can do the following actions:
                 q. Exit                    0. Check duplicate records
 """
 
+print_query = """
+                q. Exit                    p. Print last query
+"""
+
 chosedB = """
     Create a new database by entering a name
     'q' or empty to cancel.
