@@ -53,18 +53,19 @@ def deleteTable(user_query=None):
 
   db_session.run_with_connection(FreeCC.execute_query, user_query)
 
-def start_query(default=sql_strings.q1):
+def start_query(user_query=None):
   """
   Starts a new query on the server side.
 
-  :param default: default query. Positional, implicit named, called
-    by omision.
+  :param user_query: dimamically initialized value.
   """
+  user_query = _resolve_query(user_query)
+
   if db_session.active_connection is None:
     print(sql_strings.fail_con)
     return
   
-  results = FreeCC.read_query(db_session.active_connection, default)
+  results = FreeCC.read_query(db_session.active_connection, user_query)
   for result in results:
     print(result)
 
