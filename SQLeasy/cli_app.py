@@ -136,5 +136,11 @@ def select_query_from_library(target_attr=None):
 
       if query_input.lower() in ("q", "cancel"):
         return None
+
+      query_name = query_input or prev_query
+      if not query_name:
+        print("Debes indicar el nombre de la variable de consulta.")
+        continue
+
       return query_value
 
