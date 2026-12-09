@@ -2,7 +2,7 @@
 # Copyright (c) 2026 Raúl Vílchez Ruiz <raulmicrosistemas@gmail.com>
 # Distributed under the terms of the MIT License.
 # See LICENSE file in the project root for full license information.
-import os
+import os, importlib
 import display_initiator_psg as display_initiator, knownQueries_psg as sql_strings
 import client_onboarding as singup
 import db_session, io_ops, data_ops
