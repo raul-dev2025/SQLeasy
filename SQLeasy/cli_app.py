@@ -130,5 +130,7 @@ def select_query_from_library(target_attr=None):
         print(f"No se encontró la librería '{lib_name}' en knownQueries ni en Queries.")
         continue
 
+    while True:
+      query_prompt = f"Consulta [{prev_query}] (o 'q' para cancelar): " if prev_query else "Consulta (o 'q' para cancelar): "
       return query_value
 
