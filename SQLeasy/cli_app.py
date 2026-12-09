@@ -132,5 +132,7 @@ def select_query_from_library(target_attr=None):
 
     while True:
       query_prompt = f"Consulta [{prev_query}] (o 'q' para cancelar): " if prev_query else "Consulta (o 'q' para cancelar): "
+      query_input = input(query_prompt).strip()
+
       return query_value
 
