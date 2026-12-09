@@ -34,7 +34,11 @@ def createTable(user_query=None):
   """
   user_query = _resolve_query(user_query)
 
-def deleteTable(default=sql_strings.delete_table):
+  if user_query is None:
+    return
+
+  db_session.run_with_connection(FreeCC.execute_query, user_query)
+
   """
   This method deletes a table. As usual wrap the query fn() inside
   a python function-documentation block.
