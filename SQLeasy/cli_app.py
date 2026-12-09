@@ -101,3 +101,11 @@ def init_app():
     else:
         print("Error: Opción no válida.")
 
+def select_query_from_library(target_attr=None):
+  """
+  Prompt the user to select a query library and query variable
+  dynamically, reusing previous session selections when available
+  and updating in-memory state.
+  """
+      return query_value
+
