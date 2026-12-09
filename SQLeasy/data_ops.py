@@ -3,7 +3,14 @@ import FreeCC_psg as FreeCC, display_initiator_psg as display_initiator
 import knownQueries_psg as sql_strings
 import db_session, os
 
-def createTable(default=sql_strings.create_table):
+
+def _resolve_query(user_query=None):
+  """
+  Descripción corta de la función.
+  """
+
+  return user_query
+
   """
   This method creates a table. As usual wrap the query fn() inside
   a python function-documentation block.
