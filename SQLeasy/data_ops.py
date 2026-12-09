@@ -71,7 +71,7 @@ def start_query(user_query=None):
 
   return results
 
-def insert_into_table():
+def insert_into_table(user_query=None):
   """
   Insert into table <table name>. It takes no arguments;
   just remember to not overlap the index on automatic fields
@@ -84,7 +84,7 @@ def insert_into_table():
   The query saved as python string, is the main entry point.
   Use that to adjust the task.
   """
-  db_session.run_with_connection(FreeCC.execute_query, sql_strings.insert_multiple)
+  user_query = _resolve_query(user_query)
 
 def delete_from_table():
   """
