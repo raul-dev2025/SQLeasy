@@ -142,10 +142,13 @@ def select_query_from_library(target_attr=None):
         print("Debes indicar el nombre de la variable de consulta.")
         continue
 
-      query_value = getattr(module, query_name, None)        
+      query_value = getattr(module, query_name, None)
       if query_value is None:
         print(f"No existe la consulta '{query_name}' en '{lib_name}'.")
         continue
+
+      sql_strings.mem_st["library"] = lib_name
+      sql_strings.mem_st["query"] = query_name
 
       return query_value
 
