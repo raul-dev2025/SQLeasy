@@ -86,7 +86,11 @@ def insert_into_table(user_query=None):
   """
   user_query = _resolve_query(user_query)
 
-def delete_from_table():
+  if user_query is None:
+    return
+
+  db_session.run_with_connection(FreeCC.execute_query, user_query)
+
   """
   Deletes records from a table. As usual wrap the query fn()
   inside a python function-documentation block.
