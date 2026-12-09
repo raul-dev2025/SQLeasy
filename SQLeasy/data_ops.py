@@ -134,11 +134,9 @@ def modify_many_table(user_query=None):
   if user_query is None:
     return
 
-    :param default: not implemented yet.
-    """
-    db_session.run_with_connection(FreeCC.execute_list_query,
-            sql_strings.insert_multiple,
-            sql_strings.val)
+  print(f"Serán insertados los datos de la consulta: {user_query}")
+  db_session.run_with_connection(FreeCC.execute_list_query,
+            user_query, sql_strings.val)
 
 def dump_html(default=sql_strings.simple):
   '''
