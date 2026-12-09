@@ -105,16 +105,21 @@ def delete_from_table(user_query=None):
 
   db_session.run_with_connection(FreeCC.execute_query, user_query)
 
+def modify_table(user_query=None):
+  """
+  A function wrapper. It calls execute_query() wich takes two arguments.
+  In fact, you can use this method to execute any query. As usual wrap the
+  query fn() inside a python function-documentation block.
 
-def modify_table():
-    """
-    A function wrapper. It calls execute_query() wich takes two arguments.
-    In fact, you can use this method to execute any query. As usual wrap the
-    query fn() inside a python function-documentation block.
+  :param user_query: dimamically initialized value.
+  """
+  user_query = _resolve_query(user_query)
 
-    :param default: not implemented yet.
-    """
-    db_session.run_with_connection(FreeCC.execute_query, sql_strings.orders_alter)
+  if user_query is None:
+    return
+
+  db_session.run_with_connection(FreeCC.execute_query, user_query)
+
 
 def modify_many_table():
     """
