@@ -30,3 +30,18 @@ def _extract_table_name(query):
   table_part = raw_target.split(".")[-1].strip('"')
   return table_part or None
 
+def _fetch_table_column_name(table_name):
+  """Fetch column names for a table in positional order."""
+  if not table_name or not isinstance(table_name, str):
+    return None
+
+  try:
+    rows = FreeCC.read_query(db_session.active_connection, (table_name,))
+  except Exception:
+    return None
+
+  if not rows:
+    return None
+
+  columns = [row[0] for row in rows if row]
+  return columns or None
