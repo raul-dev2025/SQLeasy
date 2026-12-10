@@ -137,7 +137,7 @@ def modify_many_table(user_query=None):
   db_session.run_with_connection(FreeCC.execute_list_query,
             user_query, sql_strings.val)
 
-def dump_html(user_query=None):
+def dump_html(user_query=None, p_list=None):
   '''
   Specific to the Pandas library. Default's Pandas method requires a list of
   lists, as starting point to build the data frame(our database query). So
@@ -161,8 +161,7 @@ def dump_html(user_query=None):
     result = list(result)
     a_list.append(result)
 
-  columns = sql_strings.p_columnus
-  df = pd.DataFrame(a_list, columns=columns)
+  df = pd.DataFrame(a_list, columns=p_list)
   print(df)
 
   with open('dump.html', mode="w", encoding="utf-8") as a_file:
