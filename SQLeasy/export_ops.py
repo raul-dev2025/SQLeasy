@@ -45,3 +45,17 @@ def _fetch_table_column_name(table_name):
 
   columns = [row[0] for row in rows if row]
   return columns or None
+def _set_last_query(query, rows):
+  """Store or clear the last valid read query state in session memory."""
+  if not rows:    
+    sql_strings.mem_st["last_query"] = None
+    return None
+
+  p_list = _resolve_p_list(query, rows)
+  last_query = {
+    "sql": query,
+    "rows": rows,
+    "p_list": p_list,
+  }
+  sql_strings.mem_st["last_query"] = last_query
+  return last_query
