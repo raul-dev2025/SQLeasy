@@ -45,6 +45,31 @@ def _fetch_table_column_name(table_name):
 
   columns = [row[0] for row in rows if row]
   return columns or None
+
+def _resolve_p_list(query, rows):
+  """
+  Resolve and validate pandas column names for supported queries.
+  """
+  if not rows:
+    return None
+
+  if not query or not isinstance(query, str):
+    return None
+
+  explicit_columns = _extract_column_names(query)
+  if explicit_columns and len(explicit_columns) == len(rows[0]):
+    return explicit_columns
+
+  table_name = _extract_table_name(query)
+  if not table_name:
+    return None
+
+  columns = _fetch_table_column_name(table_name)
+  if not columns or len(columns) != len(rows[0]):
+    return None
+
+  return columns
+
 def _set_last_query(query, rows):
   """Store or clear the last valid read query state in session memory."""
   if not rows:    
