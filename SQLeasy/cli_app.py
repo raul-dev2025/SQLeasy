@@ -155,4 +155,3 @@ def select_query_from_library(target_attr=None):
         setattr(sql_strings, target_attr, query_value)
 
       return query_value
-
