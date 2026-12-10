@@ -125,6 +125,21 @@ def _set_last_query(query, rows):
 
 
 
+def _handle_continue_or_export(last_query, export_fn):
+  """
+  Continue on Enter or trigger HTML export when the user presses p.
+  """
+  if not last_query or not last_query.get("rows"):
+    input("Presione Enter par continuar...")
+    return
+
+  choice = input("Presiona 'p' para exportar a HTML o Enter para continuar...").strip().lower()
+  if choice == "p":
+    export_fn(last_query.get("sql"), last_query.get("p_list"))
+
+
+
+
 def register_query_results(query, rows):
   """
   Register query results in session state for optional export.
