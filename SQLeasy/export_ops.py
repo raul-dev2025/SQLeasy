@@ -135,7 +135,6 @@ def _handle_continue_or_export(last_query, export_fn):
 
 
 
-
 def register_query_results(query, rows):
   """
   Register query results in session state for optional export.
