@@ -120,3 +120,13 @@ def _set_last_query(query, rows):
   }
   sql_strings.mem_st["last_query"] = last_query
   return last_query
+
+
+
+
+
+def register_query_results(query, rows):
+  """
+  Register query results in session state for optional export.
+  """
+  return _set_last_query(query, rows)
