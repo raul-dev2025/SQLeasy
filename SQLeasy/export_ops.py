@@ -68,6 +68,20 @@ def _extract_column_names(query):
   if re.search(r"\s+as\s+", select_clause, flags=re.IGNORECASE):
     return None
 
+  raw_columns = [part.strip() for part in select_clause.split(",")]
+  columns = []
+  for col in raw_columns:
+    if not col:
+      return None
+    cleaned = col.strip('"')
+    if not re.match(r"^[a-zA-Z_][a-zA-Z0-9_]*$", cleaned):
+      return None
+    columns.append(cleaned)
+
+  return columns or None
+
+
+
 def _resolve_p_list(query, rows):
   """
   Resolve and validate pandas column names for supported queries.
