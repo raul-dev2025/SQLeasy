@@ -5,7 +5,7 @@
 import os, importlib
 import display_initiator_psg as display_initiator, knownQueries_psg as sql_strings
 import client_onboarding as singup
-import db_session, io_ops, data_ops
+import db_session, io_ops, data_ops, export_ops
 
 
 def prompt_user():
@@ -96,7 +96,8 @@ def init_app():
     if fn in options:
         clear_screen()
         exec(options[fn])
-        input("\nPresiona Enter para continuar...")
+        last_query = sql_strings.mem_st.get("last_query")
+        export_ops._handle_continue_or_export(last_query, data_ops.dump_html)
         clear_screen()
     else:
         print("Error: Opción no válida.")
