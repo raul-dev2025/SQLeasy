@@ -52,6 +52,7 @@ def start_query(user_query=None):
 
   :param user_query: dimamically initialized value.
   """
+  from export_ops import register_query_results
   user_query = _resolve_query(user_query)
 
   if db_session.active_connection is None:
@@ -59,9 +60,14 @@ def start_query(user_query=None):
     return
   
   results = FreeCC.read_query(db_session.active_connection, user_query)
+  
+  if results is None:
+    return
+  
   for result in results:
     print(result)
 
+  register_query_results(user_query, results)
   return results
 
 def insert_into_table(user_query=None):
