@@ -80,8 +80,6 @@ def _extract_column_names(query):
 
   return columns or None
 
-
-
 def _resolve_p_list(query, rows):
   """
   Resolve and validate pandas column names for supported queries.
