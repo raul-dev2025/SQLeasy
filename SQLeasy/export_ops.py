@@ -121,8 +121,6 @@ def _set_last_query(query, rows):
 
 
 
-
-
 def _handle_continue_or_export(last_query, export_fn):
   """
   Continue on Enter or trigger HTML export when the user presses p.
