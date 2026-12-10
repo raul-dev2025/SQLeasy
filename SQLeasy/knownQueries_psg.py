@@ -20,6 +20,7 @@ from Filters import filter_clients_table as names
 
 # Dictionary for the memory state
 mem_st = {"library": None, "query": None}
+table_fields = simple_queries.schema_query
 
 ################################################
 ################### DEFAULTS ###################
@@ -44,9 +45,6 @@ simple = simple_queries.single_client
 # SHOW DATABASES
 show = simple_queries.user_databases
 
-# DATA BASES' NAMES
-# dbNames = ['customers_db', 'dummy_db', 'postgres', 'information_schema', 'pg_catalog']
-
 # CREATE DATABASE
 create_db = db_queries.create_db
 
@@ -54,7 +52,6 @@ create_db = db_queries.create_db
 delete_db = db_queries.delete_db
 
 # CREATE TABLE
-# create_table = table_queries.create_table
 create_table = dbClients.create_client_onboarding
 
 # DELETE TABLE
@@ -65,7 +62,6 @@ delete_multiple_tables = table_queries.delete_multiple_tables
 
 # ALTER TABLES
 alter_table = alter_queries.table_alters
-orders_alter = alter_queries.orders_alters
 
 # Populate tables. LIBRERÍA: query_insert_delete_data
 p_table = insert_queries.populate_table
