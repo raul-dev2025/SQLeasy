@@ -46,6 +46,10 @@ def _fetch_table_column_name(table_name):
   columns = [row[0] for row in rows if row]
   return columns or None
 
+def _extract_column_names(query):
+  """
+  Extract simple explicit column names from a SELECT ... FROM query.
+  """
 def _resolve_p_list(query, rows):
   """
   Resolve and validate pandas column names for supported queries.
