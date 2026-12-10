@@ -50,6 +50,24 @@ def _extract_column_names(query):
   """
   Extract simple explicit column names from a SELECT ... FROM query.
   """
+  if not query or not isinstance(query, str):
+    return None
+
+  normalized = " ".join(query.strip().split())
+  match = re.match(r"^select\s+(.+?)\s+from\s+.+$", normalized, flags=re.IGNORECASE)
+  if not match:
+    return None
+
+  select_clause = match.group(1).strip()
+  if not select_clause or select_clause == "*":
+    return None
+
+  if any(token in select_clause for token in ("(", ")", "+", "-", "/", "*")):
+    return None
+
+  if re.search(r"\s+as\s+", select_clause, flags=re.IGNORECASE):
+    return None
+
 def _resolve_p_list(query, rows):
   """
   Resolve and validate pandas column names for supported queries.
