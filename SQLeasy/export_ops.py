@@ -84,6 +84,14 @@ def _extract_qualified_wildcard_target(query):
   if re.search(r"\bjoin\b", lowered):
     return None
 
+  match = re.match(
+    r"^select\s+([a-zA-Z_][a-zA-Z0-9_]*)\.\*\s+from\s+(.+?)(?:\s+(?:where|group\s+by|order\s+by|limit)\b.*)?$",
+    normalized,
+    flags=re.IGNORECASE,
+  )
+  if not match:
+    return None
+
 def _extract_column_names(query):
   """
   Extract simple explicit column names from a SELECT ... FROM query.
