@@ -50,6 +50,9 @@ def _expand_wildcard_columns(connection, table_name):
   """
   Expand SELECT * column names from schema metadata for a single table.
   """
+  if connection is None or not table_name or not isinstance(table_name, str):
+    return None
+
   return extracted_fields or None
 
 def _extract_column_names(query):
