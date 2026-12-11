@@ -113,6 +113,9 @@ def _extract_qualified_wildcard_target(query):
   if not table_name:
     return None
 
+  table_lower = table_name.lower()
+  alias_lower = raw_alias.strip('"').lower() if raw_alias else None
+
 def _extract_column_names(query):
   """
   Extract simple explicit column names from a SELECT ... FROM query.
