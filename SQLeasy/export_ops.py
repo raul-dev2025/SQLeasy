@@ -123,7 +123,8 @@ def _resolve_p_list(query, rows):
   if not table_name:
     return None
 
-  columns = _fetch_table_column_name(table_name)
+  connection = db_session.active_connection
+  columns = _expand_wildcard_columns(connection, table_name)
   if not columns or len(columns) != len(rows[0]):
     return None
 
