@@ -59,7 +59,11 @@ def _expand_wildcard_columns(connection, table_name):
 
   safe_literal = cleaned_table.replace("'", "''")
   schema_query = sql_strings.get_fields.replace("%s", f"'{safe_literal}'", 1)
-  
+
+  try:
+    results = FreeCC.read_query(connection, schema_query)
+  except Exception:
+    return None
   return extracted_fields or None
 
 def _extract_column_names(query):
