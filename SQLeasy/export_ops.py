@@ -170,11 +170,13 @@ def _resolve_p_list(query, rows):
     return explicit_columns
 
   table_name = _extract_table_name(query)
-  if not table_name:
+  target_table = table_name or _extract_qualified_wildcard_target(query)
+  if not target_table:
     return None
 
   connection = db_session.active_connection
-  columns = _expand_wildcard_columns(connection, table_name)
+  columns = _expand_wildcard_columns(connection, target_table)
+
   if not columns or len(columns) != len(rows[0]):
     return None
 
