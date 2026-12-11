@@ -78,6 +78,9 @@ def _extract_qualified_wildcard_target(query):
   if not query or not isinstance(query, str):
     return None
 
+  normalized = " ".join(query.strip().split())
+  lowered = normalized.lower()
+
 def _extract_column_names(query):
   """
   Extract simple explicit column names from a SELECT ... FROM query.
