@@ -18,6 +18,8 @@ You can do the following actions:
 """
 
 print_query = """
+Active database: {active_db}
+
                 q. Exit                    p. Print last query
 """
 
