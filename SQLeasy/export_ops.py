@@ -159,8 +159,6 @@ def _handle_continue_or_export(last_query, export_fn):
   if choice == "p":
     export_fn(last_query.get("sql"), last_query.get("p_list"))
 
-
-
 def register_query_results(query, rows):
   """
   Register query results in session state for optional export.
