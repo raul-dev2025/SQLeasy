@@ -11,14 +11,14 @@ def _extract_table_name(query):
   if not query or not isinstance(query, str):
     return None
 
-  nomrmalized = " ".join(query.strip().lower().split())
+  normalized = " ".join(query.strip().lower().split())
 
-  if " join " in f" {nomrmalized} ":
+  if " join " in f" {normalized} ":
     return None
 
   match = re.match(
     r"^select\s+\*\s+from\s+([a-zA-Z0-9_.\"]+)(?:\s+(?:where|group\s+by|order\s+by|limit)\b.*)?$",
-    nomrmalized,
+    normalized,
   )
   if not match:
     return None
