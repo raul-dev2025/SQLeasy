@@ -4,14 +4,15 @@ default_query = """
     FROM clients
 """
 
-mailing_list = """
+# Single mail
+single_mail = """
     SELECT name, email
     FROM clients
     WHERE name = 'Tal Mengano DeFulanito'
 """
 
 # Mailing list
-mailing_list0 = """
+mailing_list = """
     SELECT name, email
     FROM clients
 """
@@ -114,12 +115,6 @@ single_client = """
     FROM clients
     WHERE name = 'Tal Mengano DeFulanito'
 """
-
-# PANDAS COLUMNS -- PARA BORRAR 
-p_columnus = ['id', 'name', 'address', 'industry', 'location', 'postal_code', 'email', 'notes', 'telephone', 'created', 'client_type', 'status']
-
-# Campos para la consulta de emails -- PARA BORRAR 
-p_mailing = ['name', 'email']
 
 # 
 schema_query = """
