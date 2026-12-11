@@ -53,6 +53,10 @@ def _expand_wildcard_columns(connection, table_name):
   if connection is None or not table_name or not isinstance(table_name, str):
     return None
 
+  cleaned_table = table_name.strip()
+  if not re.match(r"^[a-zA-Z_][a-zA-Z0-9_]*$", cleaned_table):
+    return None
+
   return extracted_fields or None
 
 def _extract_column_names(query):
