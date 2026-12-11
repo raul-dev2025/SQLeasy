@@ -145,8 +145,6 @@ def _set_last_query(query, rows):
   sql_strings.mem_st["last_query"] = last_query
   return last_query
 
-
-
 def _handle_continue_or_export(last_query, export_fn):
   """
   Continue on Enter or trigger HTML export when the user presses p.
