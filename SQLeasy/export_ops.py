@@ -71,6 +71,10 @@ def _expand_wildcard_columns(connection, table_name):
   extracted_fields = [row[0] for row in results if row]
   return extracted_fields or None
 
+def _extract_qualified_wildcard_target(query):
+  """
+  Resolve the real table name for a single-table `prefix.*` SELECT query.
+  """
 def _extract_column_names(query):
   """
   Extract simple explicit column names from a SELECT ... FROM query.
