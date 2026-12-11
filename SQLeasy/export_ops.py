@@ -109,6 +109,10 @@ def _extract_qualified_wildcard_target(query):
   raw_table = from_match.group(1)
   raw_alias = from_match.group(2)
 
+  table_name = raw_table.split(".")[-1].strip('"')
+  if not table_name:
+    return None
+
 def _extract_column_names(query):
   """
   Extract simple explicit column names from a SELECT ... FROM query.
