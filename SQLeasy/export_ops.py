@@ -92,6 +92,9 @@ def _extract_qualified_wildcard_target(query):
   if not match:
     return None
 
+  prefix = match.group(1).strip().lower()
+  from_clause = match.group(2).strip().rstrip(";").strip()
+
 def _extract_column_names(query):
   """
   Extract simple explicit column names from a SELECT ... FROM query.
