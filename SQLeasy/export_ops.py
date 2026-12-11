@@ -153,7 +153,9 @@ def _handle_continue_or_export(last_query, export_fn):
     input("\nPresione Enter para continuar...\n")
     return
 
-  choice = input("Presiona 'p' para exportar a HTML o Enter para continuar...").strip().lower()
+  active_db_label = db_session.get_active_db_label(db_session.active_connection)
+  print(sql_strings.printing.format(active_db=active_db_label))
+  choice = input(">>> ").strip().lower()
   if choice == "p":
     export_fn(last_query.get("sql"), last_query.get("p_list"))
 
