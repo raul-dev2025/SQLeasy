@@ -20,7 +20,9 @@ from Filters import filter_clients_table as names
 
 # Dictionary for the memory state
 mem_st = {"library": None, "query": None}
-table_fields = simple_queries.schema_query
+
+# Query to get the table's fields
+get_fields = simple_queries.schema_query
 
 ################################################
 ################### DEFAULTS ###################
@@ -39,7 +41,6 @@ vault = '.hatch'
 ################################################
 
 # Default query. LIBRERÍA: query_simple_queries
-q1 = simple_queries.single_client
 simple = simple_queries.single_client
 
 # SHOW DATABASES
@@ -80,12 +81,6 @@ fix_entry = fix_and_bugs.fix_id
 
 # LIBRERÍA: Tuplas
 val = myTuple.val
-
-# PANDAS COLUMNS
-p_columnus = simple_queries.p_columnus
-
-# Campos para la consulta de emails
-p_mailing = simple_queries.p_mailing
 
 # Filters LIBRARY: Filters
 repeated_names = names.name_matching
