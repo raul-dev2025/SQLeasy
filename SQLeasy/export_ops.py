@@ -57,6 +57,9 @@ def _expand_wildcard_columns(connection, table_name):
   if not re.match(r"^[a-zA-Z_][a-zA-Z0-9_]*$", cleaned_table):
     return None
 
+  safe_literal = cleaned_table.replace("'", "''")
+  schema_query = sql_strings.get_fields.replace("%s", f"'{safe_literal}'", 1)
+  
   return extracted_fields or None
 
 def _extract_column_names(query):
