@@ -116,7 +116,14 @@ single_client = """
     WHERE name = 'Tal Mengano DeFulanito'
 """
 
-# 
+# Qualified wildcard on a single table with alias
+qualified_clients = """
+    SELECT c.*
+    FROM clients c
+    ORDER BY c.email
+"""
+
+# Consulta los campor de tabla contra la db
 schema_query = """
     SELECT column_name
     FROM information_schema.columns
