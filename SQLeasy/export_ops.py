@@ -64,6 +64,11 @@ def _expand_wildcard_columns(connection, table_name):
     results = FreeCC.read_query(connection, schema_query)
   except Exception:
     return None
+
+  if not results:
+    return None
+
+  extracted_fields = [row[0] for row in results if row]
   return extracted_fields or None
 
 def _extract_column_names(query):
