@@ -46,6 +46,12 @@ def _fetch_table_column_name(table_name):
   columns = [row[0] for row in rows if row]
   return columns or None
 
+def _expand_wildcard_columns(connection, table_name):
+  """
+  Expand SELECT * column names from schema metadata for a single table.
+  """
+  return extracted_fields or None
+
 def _extract_column_names(query):
   """
   Extract simple explicit column names from a SELECT ... FROM query.
