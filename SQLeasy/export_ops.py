@@ -150,6 +150,11 @@ def _extract_column_names(query):
 
   return resolved
 
+def _resolve_projection_name(expr):
+  """
+  Resolve the output column name for a single SELECT projection item.
+  """
+  if not expr or not isinstance(expr, str):
     return None
 
   if re.search(r"\s+as\s+", select_clause, flags=re.IGNORECASE):
