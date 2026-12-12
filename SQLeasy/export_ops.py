@@ -157,7 +157,8 @@ def _resolve_projection_name(expr):
   if not expr or not isinstance(expr, str):
     return None
 
-  if re.search(r"\s+as\s+", select_clause, flags=re.IGNORECASE):
+  cleaned = " ".join(expr.strip().split())
+  if not cleaned or "*" in cleaned:
     return None
 
   raw_columns = [part.strip() for part in select_clause.split(",")]
