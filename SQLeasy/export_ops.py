@@ -169,7 +169,9 @@ def _resolve_projection_name(expr):
   if alias_match:
     return alias_match.group(1)
 
-  return columns or None
+  if "(" in cleaned or ")" in cleaned or " " in cleaned:
+    return None
+
 
 def _resolve_p_list(query, rows):
   """
