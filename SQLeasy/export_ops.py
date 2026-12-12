@@ -176,6 +176,11 @@ def _resolve_projection_name(expr):
     r'^(?:"?[a-zA-Z_][a-zA-Z0-9_]*"?\.)?"?([a-zA-Z_][a-zA-Z0-9_]*)"?$',
     cleaned,
   )
+  if col_match:
+    return col_match.group(1)
+
+  return None
+
 
 def _resolve_p_list(query, rows):
   """
