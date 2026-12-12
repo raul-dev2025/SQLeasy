@@ -213,6 +213,10 @@ def _split_projection_items(select_clause):
   if depth != 0:
     return None
 
+  last_part = "".join(current).strip()
+  if not last_part:
+    return None
+
   return items
 
 def _resolve_p_list(query, rows):
