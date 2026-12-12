@@ -196,6 +196,11 @@ def _split_projection_items(select_clause):
     if char == "(":
       depth += 1
       current.append(char)
+    elif char == ")":
+      depth -= 1
+      if depth < 0:
+        return None
+      current.append(char)
   return items
 
 def _resolve_p_list(query, rows):
