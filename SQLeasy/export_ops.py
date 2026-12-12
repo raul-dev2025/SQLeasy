@@ -129,7 +129,11 @@ def _extract_column_names(query):
     return None
 
   normalized = " ".join(query.strip().split())
-  match = re.match(r"^select\s+(.+?)\s+from\s+.+$", normalized, flags=re.IGNORECASE)
+  match = re.match(
+    r"^select\s+(.+?)\s+from\b",
+    normalized, 
+    flags=re.IGNORECASE
+  )
   if not match:
     return None
 
