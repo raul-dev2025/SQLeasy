@@ -188,6 +188,10 @@ def _split_projection_items(select_clause):
   if not select_clause or not isinstance(select_clause, str):
     return None
 
+  items = []
+  current = []
+  depth = 0
+
   return items
 
 def _resolve_p_list(query, rows):
