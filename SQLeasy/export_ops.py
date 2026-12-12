@@ -137,8 +137,8 @@ def _extract_column_names(query):
   if not match:
     return None
 
-  select_clause = match.group(1).strip()
-  if not select_clause or select_clause == "*":
+  raw_items = _split_projection_items(match.group(1))
+  if not raw_items:
     return None
 
   if any(token in select_clause for token in ("(", ")", "+", "-", "/", "*")):
