@@ -217,6 +217,7 @@ def _split_projection_items(select_clause):
   if not last_part:
     return None
 
+  items.append(last_part)
   return items
 
 def _resolve_p_list(query, rows):
