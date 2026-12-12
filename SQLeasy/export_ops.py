@@ -210,6 +210,9 @@ def _split_projection_items(select_clause):
     else:
       current.append(char)
 
+  if depth != 0:
+    return None
+
   return items
 
 def _resolve_p_list(query, rows):
