@@ -172,6 +172,10 @@ def _resolve_projection_name(expr):
   if "(" in cleaned or ")" in cleaned or " " in cleaned:
     return None
 
+  col_match = re.match(
+    r'^(?:"?[a-zA-Z_][a-zA-Z0-9_]*"?\.)?"?([a-zA-Z_][a-zA-Z0-9_]*)"?$',
+    cleaned,
+  )
 
 def _resolve_p_list(query, rows):
   """
