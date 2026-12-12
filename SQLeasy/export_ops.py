@@ -161,15 +161,13 @@ def _resolve_projection_name(expr):
   if not cleaned or "*" in cleaned:
     return None
 
-  raw_columns = [part.strip() for part in select_clause.split(",")]
-  columns = []
-  for col in raw_columns:
-    if not col:
-      return None
-    cleaned = col.strip('"')
-    if not re.match(r"^[a-zA-Z_][a-zA-Z0-9_]*$", cleaned):
-      return None
-    columns.append(cleaned)
+  alias_match = re.search(
+    r'^(?:.+?)\s+as\s+"?([a-zA-Z_][a-zA-Z0-9_]*)"?$',
+    cleaned,
+    flags=re.IGNORECASE,
+  )
+  if alias_match:
+    return alias_match.group(1)
 
   return columns or None
 
