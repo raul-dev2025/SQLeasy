@@ -141,7 +141,15 @@ def _extract_column_names(query):
   if not raw_items:
     return None
 
-  if any(token in select_clause for token in ("(", ")", "+", "-", "/", "*")):
+  resolved = []
+  for item in raw_items:
+    name = _resolve_projection_name(item)
+    if not name:
+      return None
+    resolved.append(name)
+
+  return resolved
+
     return None
 
   if re.search(r"\s+as\s+", select_clause, flags=re.IGNORECASE):
