@@ -181,6 +181,14 @@ def _resolve_projection_name(expr):
 
   return None
 
+def _split_projection_items(select_clause):
+  """
+  Split a SELECT projection list by top-level commas outside parentheses.
+  """
+  if not select_clause or not isinstance(select_clause, str):
+    return None
+
+  return items
 
 def _resolve_p_list(query, rows):
   """
