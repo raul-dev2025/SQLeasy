@@ -92,12 +92,13 @@ create_client_onboarding = """
     );
 """
 
-# Tabla de registro de INTERVENCIONES técnicas presenciales o remotas
+# Tabla de INTERVENCIONES vinculadas a clientes y contratos
 create_interventions_table = """
     CREATE TABLE intervenciones (
       id SERIAL PRIMARY KEY,
       client_id INT NOT NULL,
       contrato_cliente_id INT DEFAULT NULL,
+      num_documento VARCHAR(30) NOT NULL,
       tipo_actuacion VARCHAR(30) CHECK (tipo_actuacion IN ('presencial', 'remota')),
       fecha_intervencion TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
       descripcion TEXT NOT NULL,
