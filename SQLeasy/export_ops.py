@@ -299,6 +299,9 @@ def _extract_joined_tables(query):
   """
   Extract main FROM table and JOINed tables with optional aliases.
   """
+  if not query or not isinstance(query, str):
+    return None
+
 
 def _resolve_p_list(query, rows):
   """
