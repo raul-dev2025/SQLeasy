@@ -34,7 +34,10 @@ create_table = """
 
 # DELETE TABLE
 delete_table = """
-    DROP TABLE dummy_table
+    DROP TABLE IF EXISTS 
+      dummy1,
+      dummy2,
+      dummy3;
 """
 
 # DELETE MULTIPLE TABLES
