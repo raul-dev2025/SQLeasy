@@ -147,58 +147,58 @@ create_emergencies_table = """
 
 # Tabla HUB DE CLIENTE central para asociar cualquier tipo de servicio/contrato al cliente
 client_hub_query = """
-    WITH movimientos AS (
-    SELECT client_id, 'ofertas' AS tipo_documento, offer_name AS documento, offer_last_update AS fecha
-    FROM offers
-    WHERE client_id = $1 AND offer_last_update >= CURRENT_TIMESTAMP - INTERVAL '3 months'
+    WITH params AS (
+        SELECT 69::int AS client_id
+    ),
+    movimientos AS (
+        SELECT o.client_id, 'ofertas' AS tipo_documento, o.num_documento AS documento, o.offer_last_update AS fecha
+        FROM offers o
+        CROSS JOIN params p
+        WHERE o.client_id = p.client_id AND o.offer_last_update >= CURRENT_TIMESTAMP - INTERVAL '3 months'
 
-    UNION ALL
+        UNION ALL
 
-    SELECT client_id, 'presupuestos' AS tipo_documento, budget_name AS documento, offer_last_update AS fecha
-    FROM budgets
-    WHERE client_id = $1 AND offer_last_update >= CURRENT_TIMESTAMP - INTERVAL '3 months'
+        SELECT a.client_id, 'alta_cliente' AS tipo_documento, a.num_documento AS documento, a.fecha_alta AS fecha
+        FROM alta_cliente a
+        CROSS JOIN params p
+        WHERE a.client_id = p.client_id AND a.fecha_alta >= CURRENT_TIMESTAMP - INTERVAL '3 months'
 
-    UNION ALL
+        UNION ALL
 
-    SELECT client_id, 'pedidos' AS tipo_documento, order_name AS documento, offer_last_update AS fecha
-    FROM orders
-    WHERE client_id = $1 AND offer_last_update >= CURRENT_TIMESTAMP - INTERVAL '3 months'
+        SELECT ig.client_id, 'igualas' AS tipo_documento, ig.num_documento AS documento, ig.fecha_inicio AS fecha
+        FROM iguala ig
+        CROSS JOIN params p
+        WHERE ig.client_id = p.client_id AND ig.fecha_inicio >= CURRENT_TIMESTAMP - INTERVAL '3 months'
 
-    UNION ALL
+        UNION ALL
 
-    SELECT client_id, 'albaranes' AS tipo_documento, delivery_note_name AS documento, offer_last_update AS fecha
-    FROM delivery_notes
-    WHERE client_id = $1 AND offer_last_update >= CURRENT_TIMESTAMP - INTERVAL '3 months'
+        SELECT b.client_id, 'bolsa_horas' AS tipo_documento, b.num_documento AS documento, b.fecha_actualizacion AS fecha
+        FROM bolsa_horas b
+        CROSS JOIN params p
+        WHERE b.client_id = p.client_id AND b.fecha_actualizacion >= CURRENT_TIMESTAMP - INTERVAL '3 months'
 
-    UNION ALL
+        UNION ALL
 
-    SELECT client_id, 'facturas' AS tipo_documento, bill_name AS documento, offer_last_update AS fecha
-    FROM bills
-    WHERE client_id = $1 AND offer_last_update >= CURRENT_TIMESTAMP - INTERVAL '3 months'
+        SELECT i.client_id, 'intervenciones' AS tipo_documento, i.num_documento AS documento, i.fecha_intervencion AS fecha
+        FROM intervenciones i
+        CROSS JOIN params p
+        WHERE i.client_id = p.client_id AND i.fecha_intervencion >= CURRENT_TIMESTAMP - INTERVAL '3 months'
 
-    UNION ALL
+        UNION ALL
 
-    SELECT client_id, 'igualas' AS tipo_documento, referencia AS documento, fecha_inicio AS fecha
-    FROM iguala
-    WHERE client_id = $1 AND fecha_inicio >= CURRENT_TIMESTAMP - INTERVAL '3 months'
-
-    UNION ALL
-
-    SELECT client_id, 'bolsa_horas' AS tipo_documento, referencia AS documento, fecha_inicio AS fecha
-    FROM bolsa_horas
-    WHERE client_id = $1 AND fecha_inicio >= CURRENT_TIMESTAMP - INTERVAL '3 months'
-
-    UNION ALL
-
-    SELECT client_id, 'intervenciones' AS tipo_documento, referencia AS documento, fecha_intervencion AS fecha
-    FROM intervenciones
-    WHERE client_id = $1 AND fecha_intervencion >= CURRENT_TIMESTAMP - INTERVAL '3 months'
-
-    UNION ALL
-
-    SELECT client_id, 'urgencias' AS tipo_documento, referencia AS documento, fecha_aviso AS fecha
-    FROM urgencias
-    WHERE client_id = $1 AND fecha_aviso >= CURRENT_TIMESTAMP - INTERVAL '3 months'
+        SELECT u.client_id, 'urgencias' AS tipo_documento, u.num_documento AS documento, u.fecha_aviso AS fecha
+        FROM urgencias u
+        CROSS JOIN params p
+        WHERE u.client_id = p.client_id AND u.fecha_aviso >= CURRENT_TIMESTAMP - INTERVAL '3 months'
+    ),
+    saldo_bolsas AS (
+        SELECT
+            b.client_id,
+            SUM(b.horas_compradas - COALESCE(b.horas_consumidas, 0)) AS horas_restantes
+        FROM bolsa_horas b
+        CROSS JOIN params p
+        WHERE b.client_id = p.client_id
+        GROUP BY b.client_id
     )
     SELECT
     c.id AS client_id,
