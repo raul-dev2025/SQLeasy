@@ -142,6 +142,14 @@ def _extract_final_select_projection(normalized):
   while i < n:
     ch = normalized[i]
 
+    if ch == "'":
+      if in_quotes and i + 1 < n and normalized[i + 1] == "'":
+        i += 2
+        continue
+      in_quotes = not in_quotes
+      i += 1
+      continue
+
 
 def _extract_column_names(query):
   """
