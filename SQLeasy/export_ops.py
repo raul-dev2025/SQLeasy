@@ -382,6 +382,9 @@ def _expand_join_wildcard_columns(query, connection, target=None):
   """
   Expand wildcard columns ('*' or 'alias.*') across tables in a JOIN query.
   """
+  if connection is None:
+    return None
+
 
   return expanded_columns or None
 
