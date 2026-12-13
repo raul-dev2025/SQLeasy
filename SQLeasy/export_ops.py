@@ -125,6 +125,9 @@ def _extract_final_select_projection(normalized):
   """
   PENDIENTE DE REFACTORIZAR. Dividir la función en bloques mas manejables!
   """
+  if not normalized or not isinstance(normalized, str):
+    return None
+
 
 def _extract_column_names(query):
   """
