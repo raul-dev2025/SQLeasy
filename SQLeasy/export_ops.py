@@ -186,6 +186,10 @@ def _extract_final_select_projection(normalized):
         return proj or None
     return None
 
+  for word, _, end, tok_depth in tokens:
+    if word == "select" and tok_depth == 0:
+      last_select_end = end
+
 
 def _extract_column_names(query):
   """
