@@ -132,6 +132,11 @@ def _extract_final_select_projection(normalized):
   if not lowered.startswith(("select ", "with ")):
     return None
 
+  depth = 0
+  in_quotes = False
+  last_select_end = None
+  tokens = []
+
 
 def _extract_column_names(query):
   """
