@@ -355,6 +355,10 @@ def _extract_joined_tables(query):
       if re.match(r"^[a-zA-Z_][a-zA-Z0-9_]*$", cand) and cand.lower() not in stop_tokens:
         alias = cand
 
+    tables.append({"table": table_name, "alias": alias})
+
+  return tables if tables else None
+
 
 def _resolve_p_list(query, rows):
   """
