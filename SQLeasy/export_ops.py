@@ -154,6 +154,15 @@ def _extract_final_select_projection(normalized):
       i += 1
       continue
 
+    if ch == "(":
+      depth += 1
+      i += 1
+      continue
+    if ch == ")":
+      depth = max(0, depth - 1)
+      i += 1
+      continue
+
 
 def _extract_column_names(query):
   """
