@@ -212,7 +212,7 @@ def _extract_column_names(query):
   if not projection:
     return None
 
-  raw_items = _split_projection_items(match.group(1))
+  raw_items = _split_projection_items(projection)
   if not raw_items:
     return None
 
