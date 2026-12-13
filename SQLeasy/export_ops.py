@@ -318,6 +318,22 @@ def _extract_joined_tables(query):
     flags=re.IGNORECASE,
   )
 
+  stop_tokens = {
+    "on",
+    "using",
+    "where",
+    "group",
+    "order",
+    "limit",
+    "inner",
+    "left",
+    "right",
+    "full",
+    "outer",
+    "join",
+  }
+  tables = []
+
 
 def _resolve_p_list(query, rows):
   """
