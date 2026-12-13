@@ -1,19 +1,3 @@
-# 1. Place an import for this file, i.e: import Queries.name
-#    Remember, Python uses selectors to access vars and funcs.
-#         <name.name> correct
-#         <name/name> wrong!
-# 2. Connection could be reused -it should be a delay to resset any valid one,
-#    but it's needed to add a new call for each query, i.e:
-#    connection = my_awesomeConn_fn()
-#    fn_name(connection, sql_var)
-#    fn_name(connection, sql_var)
-#    ...
-# 3. The easiest thing is to avoid innecessary imports, and just use the configuration
-#    file. Remember to flush all extra calls from code, to keep it clean.
-
-# client_id, client_name, client_address, client_industry, client_location,
-# client_postal_code, client_email, client_notes, client_telephone,
-# client_created, client_status
 # Tabla principal de CLIENTES y datos de contacto
 create_clients_table = """
     CREATE TABLE clients(
@@ -32,10 +16,6 @@ create_clients_table = """
     );
 """
 
-# one to many: one product to many clients!
-# If you want to know which product belongs to which provaider
-# you must start a query aginst the provaiderDB. So product_sku_num
-# is the key here.
 # Tabla del catálogo de PRODUCTOS
 create_products_table = """
     CREATE TABLE products(
