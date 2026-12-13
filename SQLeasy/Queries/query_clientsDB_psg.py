@@ -48,11 +48,6 @@ create_services_table = """
     );
 """
 
-# When it's needed to relate some table, that is; to reference
-# a table field from an external table, the column name that
-# recives the 'foreign key' IT MUST EXIST, before stablish
-# the cross reference. In this case it's wanted to reference
-# the client table, so it is added a client field on each table.
 # Tabla de OFERTAS comerciales vinculadas a clientes
 create_offers_table = """
     CREATE TABLE offers(
