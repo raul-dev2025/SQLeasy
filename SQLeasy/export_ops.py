@@ -363,6 +363,10 @@ def _resolve_wildcard_tables(query, target=None):
   """
   Resolve real table names for '*' or 'alias.*' using _extract_joined_tables.
   """
+  tables = _extract_joined_tables(query)
+  if not tables:
+    return None
+
 
 def _resolve_p_list(query, rows):
   """
