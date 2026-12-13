@@ -302,6 +302,15 @@ def _extract_joined_tables(query):
   if not query or not isinstance(query, str):
     return None
 
+  normalized = " ".join(query.strip().split())
+  from_match = re.search(
+    r"\bfrom\s+(.+?)(?:\bwhere\b|\bgroup\s+by\b|\border\s+by\b|\blimit\b|$)",
+    normalized,
+    flags=re.IGNORECASE,
+  )
+  if not from_match:
+    return None
+
 
 def _resolve_p_list(query, rows):
   """
