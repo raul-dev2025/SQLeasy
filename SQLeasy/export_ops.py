@@ -150,6 +150,10 @@ def _extract_final_select_projection(normalized):
       i += 1
       continue
 
+    if in_quotes:
+      i += 1
+      continue
+
 
 def _extract_column_names(query):
   """
