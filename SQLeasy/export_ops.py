@@ -295,6 +295,11 @@ def _split_projection_items(select_clause):
   items.append(last_part)
   return items
 
+def _extract_joined_tables(query):
+  """
+  Extract main FROM table and JOINed tables with optional aliases.
+  """
+
 def _resolve_p_list(query, rows):
   """
   Resolve and validate pandas column names for supported queries.
