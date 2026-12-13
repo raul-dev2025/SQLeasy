@@ -201,14 +201,19 @@ client_hub_query = """
         GROUP BY b.client_id
     )
     SELECT
-    c.id AS client_id,
-    c.nombre AS cliente,
-    'ultimos_3_meses' AS trimestre,
-    m.tipo_documento,
-    MAX(m.fecha) AS ultima_fecha,
-    STRING_AGG(DISTINCT m.documento, ', ' ORDER BY m.documento) AS documentos
+        c.id AS client_id,
+        c.name AS cliente,
+        'ultimos_3_meses' AS trimestre,
+        m.tipo_documento,
+        MAX(m.fecha) AS ultima_fecha,
+        STRING_AGG(DISTINCT m.documento, ', ' ORDER BY m.documento) AS documentos,
+        CASE
+            WHEN m.tipo_documento = 'bolsa_horas' THEN sb.horas_restantes
+            ELSE NULL
+        END AS horas_restantes
     FROM movimientos m
     JOIN clients c ON c.id = m.client_id
-    GROUP BY c.id, c.nombre, m.tipo_documento
+    LEFT JOIN saldo_bolsas sb ON sb.client_id = c.id
+    GROUP BY c.id, c.name, m.tipo_documento, sb.horas_restantes
     ORDER BY m.tipo_documento;
 """
