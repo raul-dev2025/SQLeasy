@@ -25,7 +25,7 @@ ONBOARDING_TEMPLATE_KEYS = (
     "telephone",
     "client_type",
     "tipo_servicio",
-    "referencia",
+    "num_documento",
     "observaciones",
 )
 
@@ -113,7 +113,7 @@ def normalize_onboarding_data(data):
   status = True
 
   tipo_servicio = str(data["tipo_servicio"]).strip()
-  referencia = str(data["referencia"]).strip()
+  num_documento = str(data["num_documento"]).strip()
   estado = str(data.get("estado", "activo")).strip().lower()
   observaciones = str(data["observaciones"]).strip()
 
@@ -129,7 +129,7 @@ def normalize_onboarding_data(data):
       client_type,
       status,
       tipo_servicio,
-      referencia,
+      num_documento,
       estado,
       observaciones,
   )
