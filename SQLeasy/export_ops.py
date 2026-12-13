@@ -415,6 +415,12 @@ def _resolve_p_list(query, rows):
   connection = db_session.active_connection
   normalized = " ".join(query.strip().split())
 
+  if re.search(r"\bjoin\b", normalized, flags=re.IGNORECASE):
+    join_match = re.match(
+      r"^select\s+(?:([a-zA-Z_][a-zA-Z0-9_]*)\.)?\*\s+from\b",
+      normalized,
+      flags=re.IGNORECASE,
+    )
 
   if not columns or len(columns) != len(rows[0]):
     return None
