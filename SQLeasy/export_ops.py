@@ -424,6 +424,12 @@ def _resolve_p_list(query, rows):
     if not join_match:
       return None
 
+    wildcard_target = join_match.group(1)
+    columns = _expand_join_wildcard_columns(
+      query,
+      connection,
+      target=wildcard_target,
+    )
 
   if not columns or len(columns) != len(rows[0]):
     return None
