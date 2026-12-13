@@ -385,6 +385,10 @@ def _expand_join_wildcard_columns(query, connection, target=None):
   if connection is None:
     return None
 
+  table_names = _resolve_wildcard_tables(query, target=target)
+  if not table_names:
+    return None
+
 
   return expanded_columns or None
 
