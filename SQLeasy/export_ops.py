@@ -121,6 +121,11 @@ def _extract_qualified_wildcard_target(query):
 
   return table_name if prefix == table_lower else None
 
+def _extract_final_select_projection(normalized):
+  """
+  PENDIENTE DE REFACTORIZAR. Dividir la función en bloques mas manejables!
+  """
+
 def _extract_column_names(query):
   """
   Extract simple explicit column names from a SELECT ... FROM query.
