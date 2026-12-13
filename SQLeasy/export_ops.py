@@ -173,6 +173,19 @@ def _extract_final_select_projection(normalized):
 
     i += 1
 
+  if lowered.startswith("select "):
+    for word, start, end, tok_depth in tokens:
+      if word == "select" and tok_depth == 0 and start == 0:
+        last_select_end = end
+        break
+    if last_select_end is None:
+      return None
+    for word, start, _, tok_depth in tokens:
+      if word == "from" and tok_depth == 0 and start > last_select_end:
+        proj = normalized[last_select_end:start].strip()
+        return proj or None
+    return None
+
 
 def _extract_column_names(query):
   """
