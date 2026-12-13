@@ -378,6 +378,12 @@ def _resolve_wildcard_tables(query, target=None):
 
   return [entry["table"] for entry in tables]
 
+def _expand_join_wildcard_columns(query, connection, target=None):
+  """
+  Expand wildcard columns ('*' or 'alias.*') across tables in a JOIN query.
+  """
+
+  return expanded_columns or None
 
 def _resolve_p_list(query, rows):
   """
