@@ -311,6 +311,13 @@ def _extract_joined_tables(query):
   if not from_match:
     return None
 
+  chain = from_match.group(1).strip()
+  clauses = re.split(
+    r"\s+(?:(?:inner|left|right|full)(?:\s+outer)?\s+)?join\s+",
+    chain,
+    flags=re.IGNORECASE,
+  )
+
 
 def _resolve_p_list(query, rows):
   """
