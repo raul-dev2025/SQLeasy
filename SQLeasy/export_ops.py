@@ -367,6 +367,15 @@ def _resolve_wildcard_tables(query, target=None):
   if not tables:
     return None
 
+  if target:
+    clean_target = target.strip().strip('"').lower()
+    for entry in tables:
+      alias = (entry.get("alias") or "").lower()
+      table_name = (entry.get("table") or "").lower()
+      if clean_target == alias or clean_target == table_name:
+        return[entry["table"]]
+    return None
+
 
 def _resolve_p_list(query, rows):
   """
