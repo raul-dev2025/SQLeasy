@@ -190,6 +190,9 @@ def _extract_final_select_projection(normalized):
     if word == "select" and tok_depth == 0:
       last_select_end = end
 
+  if last_select_end is None:
+    return None
+
 
 def _extract_column_names(query):
   """
