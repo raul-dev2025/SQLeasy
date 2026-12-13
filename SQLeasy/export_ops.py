@@ -376,6 +376,8 @@ def _resolve_wildcard_tables(query, target=None):
         return[entry["table"]]
     return None
 
+  return [entry["table"] for entry in tables]
+
 
 def _resolve_p_list(query, rows):
   """
