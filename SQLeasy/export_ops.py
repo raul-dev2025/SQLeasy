@@ -389,6 +389,12 @@ def _expand_join_wildcard_columns(query, connection, target=None):
   if not table_names:
     return None
 
+  expanded_columns = []
+  for table_name in table_names:
+    table_columns = _expand_wildcard_columns(connection, table_name)
+    if not table_columns:
+      return None
+    expanded_columns.extend(table_columns)
 
   return expanded_columns or None
 
