@@ -67,10 +67,10 @@ create_hourly_pool_table = """
     CREATE TABLE bolsa_horas (
       id SERIAL PRIMARY KEY,
       client_id INT NOT NULL,
+      num_documento VARCHAR(30) NOT NULL,
       tipo_bolsa INT NOT NULL CHECK (tipo_bolsa IN (10, 25, 50, 100)),
       horas_compradas NUMERIC(6,2) NOT NULL,
       horas_consumidas NUMERIC(6,2) DEFAULT 0.00,
-      horas_restantes NUMERIC(6,2) GENERATED ALWAYS AS (horas_compradas - horas_consumidas) STORED,
       fecha_caducidad DATE NOT NULL,
       status BOOLEAN DEFAULT FALSE,
       fecha_actualizacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
