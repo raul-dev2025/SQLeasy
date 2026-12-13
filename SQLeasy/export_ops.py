@@ -421,6 +421,9 @@ def _resolve_p_list(query, rows):
       normalized,
       flags=re.IGNORECASE,
     )
+    if not join_match:
+      return None
+
 
   if not columns or len(columns) != len(rows[0]):
     return None
