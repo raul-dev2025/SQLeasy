@@ -137,6 +137,11 @@ def _extract_final_select_projection(normalized):
   last_select_end = None
   tokens = []
 
+  i = 0
+  n = len(normalized)
+  while i < n:
+    ch = normalized[i]
+
 
 def _extract_column_names(query):
   """
