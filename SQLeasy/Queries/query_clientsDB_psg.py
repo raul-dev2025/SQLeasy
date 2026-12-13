@@ -111,19 +111,19 @@ create_interventions_table = """
     );
 """
 
-# Tabla de contratos de IGUALA y condiciones periódicas
-create_maintenance_contract_table = """
+# Tabla de IGUALAS / contratos recurrentes de soporte
+create_retainer_table = """
     CREATE TABLE iguala (
       id SERIAL PRIMARY KEY,
       client_id INT NOT NULL,
-      modalidad VARCHAR(30) NOT NULL CHECK (modalidad IN ('programada', 'indefinida')),
-      bloque_contratado VARCHAR(30) NOT NULL CHECK (bloque_contratado IN ('base_2h', 'estandar_5h', 'avanzado_10h')),
-      horas_incluidas NUMERIC(5,2) NOT NULL,
-      tarifa_mensual NUMERIC(10,2) NOT NULL,
+      num_documento VARCHAR(30) NOT NULL,
+      modalidad VARCHAR(30) NOT NULL CHECK (modalidad IN ('mensual', 'trimestral', 'anual')),
       fecha_inicio DATE NOT NULL,
-      fecha_fin DATE,
-      status BOOLEAN DEFAULT FALSE,
-      observaciones TEXT,
+      fecha_fin DATE DEFAULT NULL,
+      horas_incluidas NUMERIC(6,2) NOT NULL,
+      horas_consumidas_periodo NUMERIC(6,2) DEFAULT 0.00,
+      status BOOLEAN DEFAULT TRUE,
+      fecha_actualizacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
       FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE CASCADE
     );
 """
