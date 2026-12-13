@@ -133,6 +133,7 @@ create_emergencies_table = """
     CREATE TABLE urgencias (
       id SERIAL PRIMARY KEY,
       client_id INT NOT NULL,
+      num_documento VARCHAR(30) NOT NULL,
       intervencion_id INT DEFAULT NULL,
       fecha_aviso TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
       nivel_prioridad VARCHAR(20) CHECK (nivel_prioridad IN ('Alta', 'Critica', 'Urgente')),
