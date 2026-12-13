@@ -57,6 +57,7 @@ create_offers_table = """
       resumen VARCHAR(120) NOT NULL,
       importe_total DECIMAL(10,2),
       offer_last_update TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      status VARCHAR(20) NOT NULL DEFAULT 'pendiente' CHECK (status IN ('pendiente', 'entregada', 'aceptada', 'rechazada')),
       FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE SET NULL
     );
 """
