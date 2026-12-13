@@ -413,7 +413,8 @@ def _resolve_p_list(query, rows):
     return explicit_columns
 
   connection = db_session.active_connection
-  columns = _expand_wildcard_columns(connection, target_table)
+  normalized = " ".join(query.strip().split())
+
 
   if not columns or len(columns) != len(rows[0]):
     return None
