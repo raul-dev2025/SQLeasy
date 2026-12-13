@@ -345,6 +345,16 @@ def _extract_joined_tables(query):
     if not re.match(r"^[a-zA-Z_][a-zA-Z0-9_]*$", table_name):
       return None
 
+    alias = None
+    if len(tokens) >= 3 and tokens[1].lower() == "as":
+      cand = tokens[2].strip('"')
+      if re.match(r"^[a-zA-Z_][a-zA-Z0-9_]*$", cand) and cand.lower() not in stop_tokens:
+        alias = cand
+    elif len(tokens) >= 2:
+      cand = tokens[1].strip('"')
+      if re.match(r"^[a-zA-Z_][a-zA-Z0-9_]*$", cand) and cand.lower() not in stop_tokens:
+        alias = cand
+
 
 def _resolve_p_list(query, rows):
   """
