@@ -128,6 +128,10 @@ def _extract_final_select_projection(normalized):
   if not normalized or not isinstance(normalized, str):
     return None
 
+  lowered = normalized.lower()
+  if not lowered.startswith(("select ", "with ")):
+    return None
+
 
 def _extract_column_names(query):
   """
