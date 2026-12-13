@@ -334,6 +334,12 @@ def _extract_joined_tables(query):
   }
   tables = []
 
+  for raw_clause in clauses:
+    clause = re.split(r"\s+(?:on|using)\b", raw_clause.strip(), maxsplit=1, flags=re.IGNORECASE)[0]
+    tokens = clause.strip().split()
+    if not tokens:
+      return None
+
 
 def _resolve_p_list(query, rows):
   """
