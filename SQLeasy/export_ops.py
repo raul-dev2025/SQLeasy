@@ -163,6 +163,16 @@ def _extract_final_select_projection(normalized):
       i += 1
       continue
 
+    if ch.isalpha() or ch == "_":
+      start = i
+      while i < n and (normalized[i].isalnum() or normalized[i] == "_"):
+        i += 1
+      word = normalized[start:i].lower()
+      tokens.append((word, start, i, depth))
+      continue
+
+    i += 1
+
 
 def _extract_column_names(query):
   """
