@@ -53,12 +53,9 @@ create_offers_table = """
     CREATE TABLE offers(
       id SERIAL PRIMARY KEY,
       client_id INT DEFAULT NULL,
-      offer_name VARCHAR(40) NOT NULL,
-      offer_description VARCHAR(60) NOT NULL,
-      offer_price decimal,
-      offer_discount INT,
-      offer_tax INT,
-      offer_pvp decimal,
+      num_documento VARCHAR(30) NOT NULL,
+      resumen VARCHAR(120) NOT NULL,
+      importe_total DECIMAL(10,2),
       offer_last_update TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
       status BOOLEAN NOT NULL DEFAULT FALSE,
       FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE SET NULL
