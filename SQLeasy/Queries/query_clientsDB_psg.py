@@ -83,8 +83,8 @@ create_client_onboarding = """
     CREATE TABLE alta_cliente (
     id SERIAL PRIMARY KEY,
     client_id INT NOT NULL,
+    num_documento VARCHAR(60) NOT NULL,
     tipo_servicio VARCHAR(30) NOT NULL,
-    referencia VARCHAR(60) NOT NULL,
     estado VARCHAR(20) DEFAULT 'activo' CHECK (estado IN ('activo', 'pausado', 'finalizado', 'renovado')),
     fecha_alta TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     observaciones TEXT,
