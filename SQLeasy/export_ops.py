@@ -340,6 +340,11 @@ def _extract_joined_tables(query):
     if not tokens:
       return None
 
+    table_raw = tokens[0].strip('"')
+    table_name = table_raw.split(".")[-1] if "." in table_raw else table_raw
+    if not re.match(r"^[a-zA-Z_][a-zA-Z0-9_]*$", table_name):
+      return None
+
 
 def _resolve_p_list(query, rows):
   """
