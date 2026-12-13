@@ -1,7 +1,7 @@
 # DEFAULT QUERY
-default_query = """
+all_registers = """
     SELECT *
-    FROM clients
+    FROM alta_cliente
 """
 
 # Single mail
@@ -69,7 +69,7 @@ show_tables = """
 show_table = """
     SELECT column_name, data_type
     FROM information_schema.columns
-    WHERE table_name = 'clients';
+    WHERE table_name = 'iguala';
 """
 
 # query JOIN
@@ -130,4 +130,19 @@ schema_query = """
     WHERE table_schema = 'public'
       AND table_name = %s
     ORDER BY ordinal_position
+"""
+
+saldo_horas = """
+  SELECT
+      b.client_id,
+      b.num_documento,
+      b.tipo_bolsa,
+      b.horas_compradas,
+      COALESCE(b.horas_consumidas, 0) AS horas_consumidas,
+      b.horas_compradas - COALESCE(b.horas_consumidas, 0) AS horas_restantes,
+      b.fecha_caducidad,
+      b.status
+  FROM bolsa_horas b
+  WHERE b.client_id = $1
+  ORDER BY b.fecha_caducidad DESC, b.id DESC;
 """
