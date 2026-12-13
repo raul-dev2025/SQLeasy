@@ -208,12 +208,8 @@ def _extract_column_names(query):
     return None
 
   normalized = " ".join(query.strip().split())
-  match = re.match(
-    r"^select\s+(.+?)\s+from\b",
-    normalized, 
-    flags=re.IGNORECASE
-  )
-  if not match:
+  projection = _extract_final_select_projection(normalized)
+  if not projection:
     return None
 
   raw_items = _split_projection_items(match.group(1))
