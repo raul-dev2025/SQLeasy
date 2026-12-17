@@ -99,6 +99,8 @@ def _format_data_error(err, sql=None, val=None):
         f"{row_label} - column '{item['column']}': length {item['length']} > max {item['max_length']}"
     )
 
+  joined_details = "\n".join(details)
+  return f"DataError length overflow:\n{joined_details}\nOriginal error: {base_msg}"
             
 def handle_pg_error(err, connection=None, sql=None, val=None, rollback=True):
   """Handle psycopg2 exceptions centrally and return a clear diagnostic message.
