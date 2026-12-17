@@ -85,6 +85,11 @@ def _format_data_error(err, sql=None, val=None):
   max_length = _extract_max_length(base_msg)
   overflow = _find_length_overflow(sql, val, max_length) if max_length is not None else []
 
+  if not overflow:
+    if max_length is not None:
+      return f"DataError (max length {max_length})\nOriginal error: {base_msg}"
+    return base_msg
+
             
 def handle_pg_error(err, connection=None, sql=None, val=None, rollback=True):
   """Handle psycopg2 exceptions centrally and return a clear diagnostic message.
