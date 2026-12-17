@@ -25,3 +25,5 @@ def id_resolution(connection):
   if connection is None:
     raise RuntimeError("No hay conexión a la BD activa.")
 
+  results = FreeCC.read_query(connection, sql_strings.check_name, (normalized_name,))
+
