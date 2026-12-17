@@ -90,6 +90,15 @@ def _format_data_error(err, sql=None, val=None):
       return f"DataError (max length {max_length})\nOriginal error: {base_msg}"
     return base_msg
 
+  details = []
+  for item in overflow:
+    row_label = f"row {item['row']}"
+    if item.get("name"):
+      row_label += f" [name='{item['name']}']"
+    details.append(
+        f"{row_label} - column '{item['column']}': length {item['length']} > max {item['max_length']}"
+    )
+
             
 def handle_pg_error(err, connection=None, sql=None, val=None, rollback=True):
   """Handle psycopg2 exceptions centrally and return a clear diagnostic message.
