@@ -32,6 +32,18 @@ def launch_client_onboarding():
   db_conn = db_session.active_connection
   return run_client_onboarding(onboarding_filepath, db_conn)
 
+def run_client_offboarding(args, db_conn=None):
+  """
+  por implementar
+  """
+
+
+
+
+
+
+
+
 def run_client_onboarding(filepath, db_conn=None):
   """
   Run the interactive client onboarding workflow by
