@@ -19,3 +19,6 @@ def id_resolution(connection):
   if not isinstance(name, str) or not name.strip():
     raise ValueError("El nombre no puede estar vacio")
 
+  normalized_name = name.strip()
+  connection = db_session.active_connection
+
