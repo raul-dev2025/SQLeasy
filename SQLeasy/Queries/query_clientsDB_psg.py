@@ -217,3 +217,17 @@ client_hub_query = """
     GROUP BY c.id, c.name, m.tipo_documento, sb.horas_restantes
     ORDER BY m.tipo_documento;
 """
+
+# BAJA CLIENTE
+create_client_offboarding = """
+    CREATE TABLE baja_cliente (
+      id SERIAL PRIMARY KEY,
+      client_id INT NOT NULL,
+      num_documento VARCHAR(60) NOT NULL,
+      fecha TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      motivo VARCHAR(120) NOT NULL,
+      cuotas_pendiente NUMERIC(10, 2) NOT NULL DEFAULT 0.00,
+      observaciones TEXT,
+      FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE RESTRICT
+    );
+"""
