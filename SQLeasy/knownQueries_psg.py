@@ -12,7 +12,7 @@ from Queries import query_messages as messages_queries
 from Queries import query_fix_psg as fix_and_bugs
 from Queries import query_clientsDB_psg as dbClients
 from Tuplas import pymes as myTuple
-from Filters import filter_clients_table as names
+from Filters import filter_clients_table as filters
 
 # This File is a map of known queries. To add new ones, just define a new variable
 # and place there your query as a simple string. At the same time, could be
@@ -83,7 +83,7 @@ fix_entry = fix_and_bugs.fix_id
 val = myTuple.val
 
 # Filters LIBRARY: Filters
-repeated_names = names.name_matching
+repeated_names = filters.name_matching
 
 ################################################
 ############### APPLICATION MESAGES ############
