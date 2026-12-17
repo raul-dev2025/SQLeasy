@@ -129,7 +129,7 @@ def execute_query(connection, query):
       cursor.close()
 
 ## READING DATA
-def read_query(connection, query):
+def read_query(connection, query, params=None):
   '''
   Read only function, to interface the database. It differs slightly from
   execute_query() function, with the fetchall() method.
@@ -146,7 +146,10 @@ def read_query(connection, query):
   result = None
   try:
     cursor = connection.cursor()
-    cursor.execute(query)
+    if params is None:
+      cursor.execute(query)
+    else:
+      cursor.execute(query, params)
     result = cursor.fetchall()    
   except Error as err:
     print(handle_pg_error(err, connection=connection, sql=query, rollback=True))
