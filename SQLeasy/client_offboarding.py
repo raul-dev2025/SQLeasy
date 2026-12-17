@@ -27,3 +27,6 @@ def id_resolution(connection):
 
   results = FreeCC.read_query(connection, sql_strings.check_name, (normalized_name,))
 
+  if not results:
+    raise ValueError(f"No se encontró ningun cliente con nombre {normalized_name}")
+
