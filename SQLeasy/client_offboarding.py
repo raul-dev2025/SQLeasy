@@ -30,3 +30,10 @@ def id_resolution(connection):
   if not results:
     raise ValueError(f"No se encontró ningun cliente con nombre {normalized_name}")
 
+  matched_ids = [row[0] for row in results if row]
+  if len(matched_ids) > 1:
+    raise ValueError(
+      f"Se encontraron multiples clientes para {normalized_name!r}: "
+      f"ids={matched_ids}."
+    )
+
