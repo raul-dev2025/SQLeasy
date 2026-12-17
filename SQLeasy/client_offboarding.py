@@ -37,3 +37,8 @@ def id_resolution(connection):
       f"ids={matched_ids}."
     )
 
+  return matched_ids[0]
+
+
+
+
