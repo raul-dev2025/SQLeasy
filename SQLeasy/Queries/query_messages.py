@@ -17,6 +17,12 @@ You can do the following actions:
                 q. Exit                    0. Check duplicate records
 """
 
+print_query = """
+Active database: {active_db}
+
+                q. Exit                    p. Print last query
+"""
+
 chosedB = """
     Create a new database by entering a name
     'q' or empty to cancel.
@@ -59,5 +65,5 @@ onboarding_template_header = """
 # CP 5 digitos ej. 05020 - Email y notas generales
 # Telefono sin espacios, puntos ni guiones - Tipo ref: pyme (autonomo, gran_empresa, ong o libre)
 # tipo_servicio - factura, pedido, iguala, bolsa horas...
-# referencia, número del documento
+# num_documento, número del documento
 """

@@ -23,7 +23,7 @@ update_client = """
 """
 
 insert_client_onboarding = """
-    INSERT INTO alta_cliente (client_id, tipo_servicio, referencia, estado, fecha_alta, observaciones)
+    INSERT INTO alta_cliente (client_id, tipo_servicio, num_documento, estado, fecha_alta, observaciones)
     VALUES (%s, %s, %s, %s, CURRENT_TIMESTAMP, %s)
     RETURNING id;
 """

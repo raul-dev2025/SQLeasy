@@ -2,10 +2,11 @@
 # Copyright (c) 2026 Raúl Vílchez Ruiz <raulmicrosistemas@gmail.com>
 # Distributed under the terms of the MIT License.
 # See LICENSE file in the project root for full license information.
-import os
+import os, importlib
 import display_initiator_psg as display_initiator, knownQueries_psg as sql_strings
 import client_onboarding as singup
-import db_session, io_ops, data_ops, data_filters
+import db_session, io_ops, data_ops, export_ops, data_filters
+
 
 def prompt_user():
   """
@@ -95,8 +96,62 @@ def init_app():
     if fn in options:
         clear_screen()
         exec(options[fn])
-        input("\nPresiona Enter para continuar...")
+        last_query = sql_strings.mem_st.get("last_query")
+        export_ops._handle_continue_or_export(last_query, data_ops.dump_html)
         clear_screen()
     else:
         print("Error: Opción no válida.")
 
+def select_query_from_library(target_attr=None):
+  """
+  Prompt the user to select a query library and query variable
+  dynamically, reusing previous session selections when available
+  and updating in-memory state.
+  """
+  prev_lib = sql_strings.mem_st.get("library")
+  prev_query = sql_strings.mem_st.get("query")
+
+  while True:
+    lib_prompt = f"Librería [{prev_lib}] (o 'q' para cancelar): " if prev_lib else "Librería (o 'q' para cancelar): "
+    lib_input = input(lib_prompt).strip()
+
+    if lib_input.lower() in ("q", "cancel"):
+      return None
+
+    lib_name = lib_input or prev_lib
+    if not lib_name:
+      print("Debe indicar el nombre de la librería o su alias.")
+      continue
+
+    module = getattr(sql_strings, lib_name, None)
+    if module is None:
+      try:
+        module = importlib.import_module(f"Queries.{lib_name}")
+      except ModuleNotFoundError:
+        print(f"No se encontró la librería '{lib_name}' en knownQueries ni en Queries.")
+        continue
+
+    while True:
+      query_prompt = f"Consulta [{prev_query}] (o 'q' para cancelar): " if prev_query else "Consulta (o 'q' para cancelar): "
+      query_input = input(query_prompt).strip()
+
+      if query_input.lower() in ("q", "cancel"):
+        return None
+
+      query_name = query_input or prev_query
+      if not query_name:
+        print("Debes indicar el nombre de la variable de consulta.")
+        continue
+
+      query_value = getattr(module, query_name, None)
+      if query_value is None:
+        print(f"No existe la consulta '{query_name}' en '{lib_name}'.")
+        continue
+
+      sql_strings.mem_st["library"] = lib_name
+      sql_strings.mem_st["query"] = query_name
+
+      if target_attr:
+        setattr(sql_strings, target_attr, query_value)
+
+      return query_value

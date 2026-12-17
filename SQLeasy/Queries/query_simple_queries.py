@@ -1,11 +1,18 @@
 # DEFAULT QUERY
-default_query = """
+all_registers = """
     SELECT *
+    FROM alta_cliente
+"""
+
+# Single mail
+single_mail = """
+    SELECT name, email
     FROM clients
+    WHERE name = 'Tal Mengano DeFulanito'
 """
 
 # Mailing list
-mailig_list = """
+mailing_list = """
     SELECT name, email
     FROM clients
 """
@@ -62,7 +69,7 @@ show_tables = """
 show_table = """
     SELECT column_name, data_type
     FROM information_schema.columns
-    WHERE table_name = 'clients';
+    WHERE table_name = 'iguala';
 """
 
 # query JOIN
@@ -107,4 +114,35 @@ single_client = """
     SELECT *
     FROM clients
     WHERE name = 'Tal Mengano DeFulanito'
+"""
+
+# Qualified wildcard on a single table with alias
+qualified_clients = """
+    SELECT c.*
+    FROM clients c
+    ORDER BY c.email
+"""
+
+# Consulta los campor de tabla contra la db
+schema_query = """
+    SELECT column_name
+    FROM information_schema.columns
+    WHERE table_schema = 'public'
+      AND table_name = %s
+    ORDER BY ordinal_position
+"""
+
+saldo_horas = """
+  SELECT
+      b.client_id,
+      b.num_documento,
+      b.tipo_bolsa,
+      b.horas_compradas,
+      COALESCE(b.horas_consumidas, 0) AS horas_consumidas,
+      b.horas_compradas - COALESCE(b.horas_consumidas, 0) AS horas_restantes,
+      b.fecha_caducidad,
+      b.status
+  FROM bolsa_horas b
+  WHERE b.client_id = $1
+  ORDER BY b.fecha_caducidad DESC, b.id DESC;
 """

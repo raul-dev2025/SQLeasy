@@ -9,3 +9,10 @@ BACKUP DATABASE name
 TO DISK = 'D:\buckups\testDB.bak'
 WITH DIFFERENTIAL;
 """
+
+# Backup de tabla
+table_backup = """
+  CREATE TABLE dummy_backup
+    AS SELECT *
+    FROM dummy
+"""

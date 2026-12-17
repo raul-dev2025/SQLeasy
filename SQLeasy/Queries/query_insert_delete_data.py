@@ -1,9 +1,8 @@
-# This is the place where new queries should be implemented. Define a unique
-# identifier variable, then copy/paste the function to the configuration
-# file.
+# -*- coding: utf-8 -*-
+# Copyright (c) 2026 Raúl Vílchez Ruiz <raulmicrosistemas@gmail.com>
+# Distributed under the terms of the MIT License.
+# See LICENSE file in the project root for full license information.
 
-# POPULATE TABLES
-# This query belongs to a table with an "AUTO_INCREMENT" inndex value; remember
 # to left 'NULL' the '_id' field.
 populate_table = """
     INSERT INTO dummy_table VALUES
@@ -11,8 +10,6 @@ populate_table = """
     (NULL, 'Telas asfalticas NG.', 'Address boulevard, 21', 'Obra publica', 'hoyos/hundimientos', '666000000', '1');
 """
 
-# To push Python data structures(lists of tuples) into a database.
-# This construction, isolates the values from the usual query:
 # The Query:
 insert_multiple_queries = """
   INSERT INTO clients (name, address, industry, location, postal_code, email, notes, telephone, created, client_type, status)
@@ -25,28 +22,11 @@ insert_multiple_dummy = """
 """
 
 # DELETE DATA
-# When an entire row is deleted from a table, the other index will not be
-# affected; but the table will remain with a no-contiguous list of numbered
-# indexes.
 delete_registry = """
-    DELETE FROM dummy_table
-    WHERE dummy_id = 1;
+    DELETE FROM clients
+    WHERE id = 68;
 """
 
-# to delete multiple rows, write a line for each one.
-# This is not valid '1, 2, 37, 38, 39, 40, 41, 42, 43, 44'
-
-# As a general rule; to overwrite identifiers(whatever_id), is a bad idea.
-# Because you are rewriting history! Once a row is deleted, forget the entry.
-# SQL has 'methods' enough to not bother with that. Some people enter a
-# dummy_row, with a note reffering the deleted entry. Pff, innecessary!;
-# but in the worst situation, the dummy_row case it's acceptable.
-# Another aproach, is to dump the entire table, 'format' the new data,
-# and push the datum again. All information in a table it's precious, and
-# should be preserved; like a jump in a counter. Some DataBase administrators
-# goes crazy when some unexperienced user, decides to change the counter.
-# Counter strikes!
-# Do you know that all information in a DataBase it's accounted! it has
 # a similar concept as the repo(repository).
 delete_multiple = """
     DELETE FROM dummy_table WHERE dummy_id = 1;
@@ -54,14 +34,7 @@ delete_multiple = """
     DELETE FROM dummy_table WHERE dummy_id = 3;
 """
 
-################################################
-############### TABLE INSERTS ##################
-################################################
-# client_id, client_name, client_address, client_industry, client_location,
-# client_postal_code, client_email, client_notes, client_telephone,
-# client_created, client_status
-# DATE FOMAT: YYYY-MM-DD hh:mm:ss, or simply refer to now() to match with the actual date.
-# POSTAL CODE: This fileld can't start with Zero(0). It's a problem.
+# TABLE INSERTS 
 insert_clients_table = """
     ( NULL, 'correcaminos', 'addr', 'indust', 'loc', '08000', 'mail@str', 'notes', 600600600, now(), 1);
 """
@@ -78,19 +51,15 @@ insert_offers = """
     (NULL, 10, 'name', 'description', 17.42, 25, 16, 200.17, 1)
 """
 
-insert_budgets = """
-    (NULL, 10, 'name', 'description', 17.42, 20, 16, 200.42, 0)
+insert_bolsa_horas = """
+    INSERT INTO bolsa_horas (
+        client_id,
+        num_documento,
+        tipo_bolsa,
+        horas_compradas,
+        horas_consumidas,
+        fecha_caducidad,
+        status
+    )
+    VALUES (%s, %s, %s, %s, %s, %s, %s);
 """
-
-insert_bills = """
-    (NULL, 10, 'name', 'description', 17.42, 20, 16, 200.42, 1)
-"""
-
-insert_orders = """
-    (NULL, 10, 'name', 'description', 17.42, 20, 16, 200.42, 1)
-"""
-
-insert_dn = """
-    (NULL, 10, 'name', 'description', 17.42, 20, 16, 200.42, 1)
-"""
-

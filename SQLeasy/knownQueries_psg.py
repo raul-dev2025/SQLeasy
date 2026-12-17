@@ -14,10 +14,15 @@ from Queries import query_clientsDB_psg as dbClients
 from Tuplas import pymes as myTuple
 from Filters import filter_clients_table as names
 
-
 # This File is a map of known queries. To add new ones, just define a new variable
 # and place there your query as a simple string. At the same time, could be
 # used as a configuration file.
+
+# Dictionary for the memory state
+mem_st = {"library": None, "query": None}
+
+# Query to get the table's fields
+get_fields = simple_queries.schema_query
 
 ################################################
 ################### DEFAULTS ###################
@@ -31,23 +36,15 @@ file = 'birdOfFire.txt'
 # VAULT
 vault = '.hatch'
 
-# PANDAS COLUMNS
-p_columnus = ['id', 'name', 'address', 'industry', 'location', 'postal_code', 'email', 'notes', 'telephone', 'created', 'client_type', 'status']
-
-p_mailing = ['name', 'email']
 ################################################
 ################### QUERIES ###################
 ################################################
 
 # Default query. LIBRERÍA: query_simple_queries
-q1 = simple_queries.single_client
-simple = simple_queries.default_query
+simple = simple_queries.single_client
 
 # SHOW DATABASES
 show = simple_queries.user_databases
-
-# DATA BASES' NAMES
-# dbNames = ['customers_db', 'dummy_db', 'postgres', 'information_schema', 'pg_catalog']
 
 # CREATE DATABASE
 create_db = db_queries.create_db
@@ -56,7 +53,6 @@ create_db = db_queries.create_db
 delete_db = db_queries.delete_db
 
 # CREATE TABLE
-# create_table = table_queries.create_table
 create_table = dbClients.create_client_onboarding
 
 # DELETE TABLE
@@ -67,7 +63,6 @@ delete_multiple_tables = table_queries.delete_multiple_tables
 
 # ALTER TABLES
 alter_table = alter_queries.table_alters
-orders_alter = alter_queries.orders_alters
 
 # Populate tables. LIBRERÍA: query_insert_delete_data
 p_table = insert_queries.populate_table
@@ -104,7 +99,8 @@ msg_map = {
     'wrongDb': messages_queries.wrongDb,
     'fail_con': messages_queries.connection_failed,
     'typeName': messages_queries.typeName,
-    'onboarding': messages_queries.onboarding_template_header
+    'onboarding': messages_queries.onboarding_template_header,
+    'printing': messages_queries.print_query
 }
 
 for key, value in msg_map.items():
