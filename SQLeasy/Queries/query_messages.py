@@ -67,3 +67,32 @@ onboarding_template_header = """
 # tipo_servicio - factura, pedido, iguala, bolsa horas...
 # num_documento, número del documento
 """
+
+# mensajes para el proceso de baja de cliente
+client_not_found = """
+  No se ha encontrado ningún cliente que coincida
+  con {client}.
+"""
+
+generic_unknown = """
+  No se dispone de información o el registro
+  para {client} está vacío o no consta.
+"""
+
+process_completed = """
+  El proceso de baja para {client} se ha
+  completado correctamente.
+"""
+
+unexpected_error = """
+  Ha ocurrido un error inesperado al procesar la baja de {client}.
+"""
+
+offboarding_reason = """
+  Indica el motivo de la baja para {client}:
+"""
+
+offboarding_notes = """
+  Indica las observaciones para la baja de {client}
+    (o déjalo vacío si no aplica):
+"""
