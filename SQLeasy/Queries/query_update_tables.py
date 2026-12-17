@@ -25,3 +25,9 @@ update_addr = """
     SET address = 'the new value for address field, 42'
     WHERE dummy_id = 101;
 """
+
+update_status = """
+    UPDATE clients
+    SET status = FALSE
+    WHERE id = %s;
+"""
