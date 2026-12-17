@@ -81,46 +81,6 @@ def run_client_onboarding(filepath, db_conn=None):
         print("Alta cancelada.")
         return False
 
-def init_app():
-  """
-  1. Print the formatted message in columns.
-  2. Retrieve the options dictionary mapping numbers to functions.
-  3. Capture the user input option within a persistent loop.
-  """  
-  clear_screen()
-  print(sql_strings.init_app)
-  db_session.active_connection = db_session.connect_to_database()
-
-  if db_session.active_connection is None:
-    print(sql_strings.fail_con)
-    return
-
-  clear_screen()
-
-  while True:
-    active_db_label = db_session.get_active_db_label(db_session.active_connection)
-    print(sql_strings.message.format(active_db=active_db_label))
-    options = display_initiator.display_options()
-    fn = input('>>> ')
-
-    # Manejar la salida si el usuario pulsa 'q'
-    if fn.lower() == 'q':
-        print("Saliendo de SQLeasy...")
-        if db_session.active_connection:
-          db_session.active_connection.close()
-          db_session.active_connection = None
-        break
-
-    # Ejecutar la opción seleccionada si existe en el diccionario
-    if fn in options:
-        clear_screen()
-        exec(options[fn])
-        last_query = sql_strings.mem_st.get("last_query")
-        export_ops._handle_continue_or_export(last_query, data_ops.dump_html)
-        clear_screen()
-    else:
-        print("Error: Opción no válida.")
-
 def select_query_from_library(target_attr=None):
   """
   Prompt the user to select a query library and query variable
@@ -174,3 +134,44 @@ def select_query_from_library(target_attr=None):
         setattr(sql_strings, target_attr, query_value)
 
       return query_value
+
+def init_app():
+  """
+  1. Print the formatted message in columns.
+  2. Retrieve the options dictionary mapping numbers to functions.
+  3. Capture the user input option within a persistent loop.
+  """  
+  clear_screen()
+  print(sql_strings.init_app)
+  db_session.active_connection = db_session.connect_to_database()
+
+  if db_session.active_connection is None:
+    print(sql_strings.fail_con)
+    return
+
+  clear_screen()
+
+  while True:
+    active_db_label = db_session.get_active_db_label(db_session.active_connection)
+    print(sql_strings.message.format(active_db=active_db_label))
+    options = display_initiator.display_options()
+    fn = input('>>> ')
+
+    # Manejar la salida si el usuario pulsa 'q'
+    if fn.lower() == 'q':
+        print("Saliendo de SQLeasy...")
+        if db_session.active_connection:
+          db_session.active_connection.close()
+          db_session.active_connection = None
+        break
+
+    # Ejecutar la opción seleccionada si existe en el diccionario
+    if fn in options:
+        clear_screen()
+        exec(options[fn])
+        last_query = sql_strings.mem_st.get("last_query")
+        export_ops._handle_continue_or_export(last_query, data_ops.dump_html)
+        clear_screen()
+    else:
+        print("Error: Opción no válida.")
+
