@@ -13,3 +13,6 @@ def id_resolution(connection):
   """
   from cli_app import prompt_user
 
+  print("Introduzca el nombre del cliente, para iniciar el proceso de Baja:")
+  name = prompt_user()
+
