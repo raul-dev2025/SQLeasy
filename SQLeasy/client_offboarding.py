@@ -16,3 +16,6 @@ def id_resolution(connection):
   print("Introduzca el nombre del cliente, para iniciar el proceso de Baja:")
   name = prompt_user()
 
+  if not isinstance(name, str) or not name.strip():
+    raise ValueError("El nombre no puede estar vacio")
+
