@@ -5,3 +5,11 @@
 import db_session
 import knownQueries_psg as sql_strings, FreeCC_psg as FreeCC
 
+
+def id_resolution(connection):
+  """
+  Resolves a unique client `id` from `clients` by case-insensitive `name`.
+  Raises ValueError if the name is empty, not found, or ambiguous.
+  """
+  from cli_app import prompt_user
+
