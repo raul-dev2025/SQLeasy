@@ -7,8 +7,8 @@ table_alters = """
 """
 
 alt_size_type = """
-ALTER TABLE dummy_db.dummy_table
-CHANGE COLUMN dummy_industry dummy_industry VARCHAR(30) NULL DEFAULT NULL;
+  ALTER TABLE dummy_db.dummy_table
+  CHANGE COLUMN dummy_industry dummy_industry VARCHAR(30) NULL DEFAULT NULL;
 """
 
 # The initial value for AUTO_INCREMENT variable.
@@ -17,8 +17,8 @@ CHANGE COLUMN dummy_industry dummy_industry VARCHAR(30) NULL DEFAULT NULL;
 # greater value. If the last entry shows 42(index), it will start
 # from there==43.
 counter = """
-ALTER TABLE dummy_table
-AUTO_INCREMENT = 1;
+  ALTER TABLE dummy_table
+  AUTO_INCREMENT = 1;
 """
 
 # Key column 'clients' doesn't exist in table'
@@ -42,46 +42,30 @@ add_column = """
 # default could means 'default charset' and 'NULL' stands for collation; in
 # case to not be defined, results in NULL.
 move_column = """
-ALTER TABLE budgets
+  ALTER TABLE budgets
   CHANGE COLUMN col_name col_name INT NULL DEFAULT NULL AFTER last_column;
 """
 
 # Change the column name.
 rename_column = """
-  ALTER TABLE bills
+  ALTER TABLE dummy
   CHANGE COLUMN old_col new_col INT NULL DEFAULT NULL ;
 """
 
-bills_alters = """
-  ALTER TABLE bills
-  ADD FOREIGN KEY(client)
-  REFERENCES clients(client_id)
-  ON DELETE SET NULL;
-"""
-budgets_alters = """
-  ALTER TABLE budgets
-  ADD FOREIGN KEY(client)
-  REFERENCES clients(client_id)
-  ON DELETE SET NULL;
-"""
-delivery_notes_alters = """
-  ALTER TABLE delivery_notes
-  ADD FOREIGN KEY(client)
-  REFERENCES clients(client_id)
-  ON DELETE SET NULL;
-"""
 offers_alters = """
   ALTER TABLE offers
   ADD FOREIGN KEY(client)
   REFERENCES clients(client_id)
   ON DELETE SET NULL;
 """
+
 orders_alters = """
   ALTER TABLE orders
   ADD FOREIGN KEY(client)
   REFERENCES clients(client_id)
   ON DELETE SET NULL;
 """
+
 inter = """
-ALTER TABLE intervenciones RENAME COLUMN intervencion_id TO id;
+  ALTER TABLE intervenciones RENAME COLUMN intervencion_id TO id;
 """
