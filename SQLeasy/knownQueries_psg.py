@@ -41,7 +41,7 @@ p_mailing = ['name', 'email']
 
 # Default query. LIBRERÍA: query_simple_queries
 q1 = simple_queries.single_client
-simple = simple_queries.single_client
+simple = simple_queries.default_query
 
 # SHOW DATABASES
 show = simple_queries.user_databases
