@@ -42,3 +42,19 @@ def id_resolution(connection):
 
 
 
+def update_offboarding_from_id(client_id, connection):
+  """
+  Descripción corta de la función.
+  """
+
+  if db_session.active_connection is None:
+    print(sql_strings.fail_con)
+    return
+
+
+
+
+  return row[client_id]
+
+
+def do_transaction_query():
