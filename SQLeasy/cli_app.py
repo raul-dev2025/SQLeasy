@@ -32,6 +32,13 @@ def launch_client_onboarding():
   db_conn = db_session.active_connection
   return run_client_onboarding(onboarding_filepath, db_conn)
 
+
+
+def launch_client_offboarding():
+  offboarding_filepath = filepath = "SQLeasy/Tuplas/pymes.py"
+  db_conn = db_session.active_connection
+  return run_client_offboarding(db_conn)
+
 def run_client_offboarding(args, db_conn=None):
   """
   por implementar
