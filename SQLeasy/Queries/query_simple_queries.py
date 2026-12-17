@@ -1,7 +1,14 @@
 # DEFAULT QUERY
 all_registers = """
     SELECT *
-    FROM alta_cliente
+    FROM clients
+"""
+
+# Consulta un único registro
+single_client = """
+    SELECT *
+    FROM clients
+    WHERE name = 'Tal Mengano DeFulanito'
 """
 
 # Single mail
@@ -107,13 +114,6 @@ pendientes = """
       OR LOWER(TRIM(email)) = 'pendiente'
       OR LOWER(TRIM(notes)) = 'pendiente'
       OR LOWER(TRIM(telephone)) = 'pendiente'
-"""
-
-# Consulta un único registro
-single_client = """
-    SELECT *
-    FROM clients
-    WHERE name = 'Tal Mengano DeFulanito'
 """
 
 # Qualified wildcard on a single table with alias
