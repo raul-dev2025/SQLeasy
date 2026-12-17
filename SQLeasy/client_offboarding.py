@@ -22,3 +22,6 @@ def id_resolution(connection):
   normalized_name = name.strip()
   connection = db_session.active_connection
 
+  if connection is None:
+    raise RuntimeError("No hay conexión a la BD activa.")
+
