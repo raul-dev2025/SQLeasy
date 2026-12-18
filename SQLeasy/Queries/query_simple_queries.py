@@ -1,7 +1,7 @@
 # DEFAULT QUERY
 all_registers = """
     SELECT *
-    FROM clients_aux
+    FROM clients
 """
 
 # Consulta un único registro

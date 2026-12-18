@@ -15,7 +15,7 @@ alt_size_type = """
 # WARNING, Drop the table data before doing this action, otherwise
 # 'the re-indexing action' will start the counter bihind the last
 # greater value. If the last entry shows 42(index), it will start
-# from there==43.
+# from there; 43.
 counter = """
   ALTER TABLE dummy_table
   AUTO_INCREMENT = 1;
@@ -68,4 +68,48 @@ orders_alters = """
 
 inter = """
   ALTER TABLE intervenciones RENAME COLUMN intervencion_id TO id;
+"""
+
+rename_table = """
+ALTER TABLE public.clients_aux RENAME TO clients;
+"""
+
+# FK; Foreign Key
+# Related bind to a table
+restore_fks = """
+  BEGIN;
+  
+  ALTER TABLE public.offers
+    DROP CONSTRAINT offers_client_id_fkey,
+    ADD CONSTRAINT offers_client_id_fkey
+      FOREIGN KEY (client_id) REFERENCES public.clients (id);
+  
+  ALTER TABLE public.alta_cliente
+    DROP CONSTRAINT alta_cliente_client_id_fkey,
+    ADD CONSTRAINT alta_cliente_client_id_fkey
+      FOREIGN KEY (client_id) REFERENCES public.clients (id);
+  
+  ALTER TABLE public.intervenciones
+    DROP CONSTRAINT intervenciones_client_id_fkey,
+    ADD CONSTRAINT intervenciones_client_id_fkey
+      FOREIGN KEY (client_id) REFERENCES public.clients (id);
+  
+  ALTER TABLE public.iguala
+    DROP CONSTRAINT iguala_client_id_fkey,
+    ADD CONSTRAINT iguala_client_id_fkey
+      FOREIGN KEY (client_id) REFERENCES public.clients (id);
+  
+  ALTER TABLE public.urgencias
+    DROP CONSTRAINT urgencias_client_id_fkey,
+    ADD CONSTRAINT urgencias_client_id_fkey
+      FOREIGN KEY (client_id) REFERENCES public.clients (id);
+  
+  ALTER TABLE public.bolsa_horas
+    DROP CONSTRAINT bolsa_horas_client_id_fkey,
+    ADD CONSTRAINT bolsa_horas_client_id_fkey
+      FOREIGN KEY (client_id) REFERENCES public.clients (id);
+  
+  DROP TABLE public.borrar;
+  
+  COMMIT;
 """
