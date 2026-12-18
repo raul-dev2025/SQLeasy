@@ -32,19 +32,6 @@ def _extract_max_length(err):
 
   return None
 
-def _find_length_overflow(sql, val, max_length):
-  """Locate columns and rows whose string values exceed max_length in an INSERT statement.
-
-  Args:
-      sql: SQL INSERT statement string with explicit target columns.
-      val: A single row sequence or a sequence of row sequences passed as query parameters.
-      max_length: Maximum allowed character length for string values.
-  
-  Returns:
-      list[dict]: Dictionaries describing each overflow with keys 'column',
-          'row', 'length', and 'max_length'.
-   """
-  overflow = []
 
   if not sql or val is None or max_length is None:
     return overflow
