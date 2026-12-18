@@ -43,8 +43,8 @@ def _find_length_overflow(sql, val, max_length):
 
   columns = [col.strip().strip('"') for col in match.group(1).split(",")]
   name_idx = next(
-    (idx for idx, col in enumerate(columns) if col.lower() == "name"),
-    None,
+      (idx for idx, col in enumerate(columns) if col.lower() == "name"),
+      None,
   )
 
   if isinstance(val, (list, tuple)) and val and isinstance(val[0], (list, tuple)):
