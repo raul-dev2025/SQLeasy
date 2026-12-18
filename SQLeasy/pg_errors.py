@@ -78,18 +78,19 @@ def _format_data_error(err, sql=None, val=None):
       return f"DataError (max length {max_length})\nOriginal error: {base_msg}"
     return base_msg
 
-  details = []
-  for item in overflow:
-    row_label = f"row {item['row']}"
-    if item.get("name"):
-      row_label += f" [name='{item['name']}']"
-    details.append(
-        f"{row_label} - column '{item['column']}': length {item['length']} > max {item['max_length']}"
-    )
+  row_label = f"row {first['row']}"
+  if first.get("name"):
+    row_label += f" [name='{first['name']}']"
 
-  joined_details = "\n".join(details)
-  return f"DataError length overflow:\n{joined_details}\nOriginal error: {base_msg}"
-            
+  detail = (
+      f"{row_label} - column '{first['column']}': "
+      f"length {first['length']} > max {first['max_length']}"
+  )
+  return f"DataError length overflow:\n{detail}\nOriginal error: {base_msg}"
+
+
+
+
 def handle_pg_error(err, connection=None, sql=None, val=None, rollback=True):
   """Handle psycopg2 exceptions centrally and return a clear diagnostic message.
 
