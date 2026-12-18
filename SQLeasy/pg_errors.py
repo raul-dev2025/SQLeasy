@@ -35,11 +35,11 @@ def _extract_max_length(err):
 
 def _find_length_overflow(sql, val, max_length):
   if not sql or val is None or max_length is None:
-    return overflow
+    return None
 
   match = re.search(r"\bINSERT\s+INTO\s+\S+\s*\(([^)]+)\)", sql, re.IGNORECASE)
   if not match:
-    return overflow
+    return None
 
   columns = [col.strip().strip('"') for col in match.group(1).split(",")]
   name_idx = next(
