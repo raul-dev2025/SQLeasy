@@ -33,6 +33,7 @@ def _extract_max_length(err):
   return None
 
 
+def _find_length_overflow(sql, val, max_length):
   if not sql or val is None or max_length is None:
     return overflow
 
