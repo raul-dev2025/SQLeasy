@@ -1,7 +1,7 @@
 # DEFAULT QUERY
 all_registers = """
     SELECT *
-    FROM clients
+    FROM clients_aux
 """
 
 # Consulta un único registro
@@ -55,16 +55,19 @@ user_databases = """
 filtering = """
     SHOW DATABASES like 's%';
 """
+
 # SHOW DATABASES
 sel_scheme = """
     SELECT scheme_name
     FROM information_scheme.schemetab;
 """
+
 # CURRENT DATABASE
 # It will not show anythng if a database it's not chosen before.
 currentDb = """
     SELECT DATABASE();
 """
+
 # SHOW TABLES
 # It will not show anythng if a database it's not chosen before.
 show_tables = """
@@ -145,4 +148,9 @@ saldo_horas = """
   FROM bolsa_horas b
   WHERE b.client_id = $1
   ORDER BY b.fecha_caducidad DESC, b.id DESC;
+"""
+
+# Baliza
+debug_query = """
+  SELECT current_database(), current_schema(), current_setting('search_path'), inet_server_addr(), inet_server_port();
 """
