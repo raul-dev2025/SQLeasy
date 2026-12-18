@@ -35,12 +35,13 @@ create_table = """
 # DELETE TABLE
 delete_table = """
     DROP TABLE IF EXISTS 
-      dummy1,
-      dummy2,
-      dummy3;
+      clients_temp;
 """
 
 # DELETE MULTIPLE TABLES
 delete_multiple_tables = """
-    DROP TABLE bills, budgets, clients, delivery_notes, offers, orders, products, services;
+    DROP TABLE IF EXISTS 
+      dummy1,
+      dummy2,
+      dummy3;
 """
