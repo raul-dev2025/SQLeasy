@@ -188,7 +188,7 @@ def prepare_mailing_tuples(user_query=None):
   
   cleaned_tuples = []
   for row in results:
-    name, email = row[0], row[1]
+    name, email = row[1], row[6]
 
     if email is not None:
       cleaned_tuples.append((name, email))
