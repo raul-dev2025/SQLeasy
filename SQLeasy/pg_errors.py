@@ -58,13 +58,13 @@ def _find_length_overflow(sql, val, max_length):
     row_name = row[name_idx] if name_idx is not None and name_idx < len(row) else None
     for col_name, value in zip(columns, row):
       if isinstance(value, str) and len(value) > max_length:
-        overflow.append({
-          "column": col_name,
-          "row": row_idx,
-          "name": row_name,
-          "length": len(value),
-          "max_length": max_length,
-        })
+        return {
+            "column": col_name,
+            "row": row_idx,
+            "name": row_name,
+            "length": len(value),
+            "max_length": max_length,
+        }
 
   return overflow
 
