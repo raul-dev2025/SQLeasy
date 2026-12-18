@@ -49,10 +49,10 @@ def _find_length_overflow(sql, val, max_length):
 
   if isinstance(val, (list, tuple)) and val and isinstance(val[0], (list, tuple)):
     rows = val
-  elif isinstance(val,(list, tuple)):
+  elif isinstance(val, (list, tuple)):
     rows = [val]
   else:
-    return overflow
+    return None
 
   for row_idx, row in enumerate(rows, start=1):
     row_name = row[name_idx] if name_idx is not None and name_idx < len(row) else None
