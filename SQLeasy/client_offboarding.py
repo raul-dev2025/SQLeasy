@@ -38,13 +38,12 @@ def id_resolution(connection):
 
   return matched_ids[0]
 
-
-
-
 def update_offboarding_from_id(client_id, connection):
   """
   Descripción corta de la función.
   """
+  if connection is None:
+    raise RuntimeError("No hay conexión a la BD activa.")
 
   if db_session.active_connection is None:
     print(sql_strings.fail_con)
