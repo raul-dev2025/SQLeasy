@@ -96,7 +96,7 @@ def create_db_connection(host_name, user_name, user_pwd, dbName):
   return connection
 
 ####### SECTION define query execution function #######
-def execute_query(connection, query):
+def execute_query(connection, query, params=None):
   '''
   Function library; method cursor(). As usual, it is passed the connection
   method to the cursor() function libraryin python style, where everything
