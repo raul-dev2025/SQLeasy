@@ -51,6 +51,14 @@ def update_offboarding_from_id(client_id, connection):
   updated = FreeCC.execute_query(connection, sql_strings.api_status, (client_id,))
   return updated
 
+def do_transaction_query():
+  """
+  Ejecuta el caso base de baja desactivando el cliente en `clients`.
+  Delega el manejo de errores al llamador.
+  """
+  connection = db_session.active_connection
+  if connection is None:
+    raise RuntimeError("No hay conexión a la BD activa.")
 
 
   return row[client_id]
