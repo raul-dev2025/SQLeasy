@@ -4,7 +4,7 @@ import FreeCC_psg as FreeCC, knownQueries_psg as sql_strings
 active_connection = None
 
 
-def get_dbName(dbName=sql_strings.defaultdB):
+def get_dbName(dbName=None):
   """
   A function to set up the database name.
   Defaults to config file set up. Use this argument to config
@@ -129,7 +129,7 @@ def _get_active_db_name(conn):
 
   return None
 
-def get_active_db_label(connection, default_db=sql_strings.defaultdB):
+def get_active_db_label(connection, default_db=None):
   """
   Resolve the active database label for menu display.
   """
