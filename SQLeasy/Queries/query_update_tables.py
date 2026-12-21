@@ -14,9 +14,9 @@
 # TO UPDATE DATA
 # This is BAD PRACTICE.
 update_id = """
-    UPDATE client
-    SET id = 67
-    WHERE id = 69;
+    UPDATE alta_cliente
+    SET id = 1
+    WHERE id = 2;
 """
 
 # ok with that.
