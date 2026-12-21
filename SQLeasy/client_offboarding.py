@@ -60,8 +60,6 @@ def do_transaction_query():
   if connection is None:
     raise RuntimeError("No hay conexión a la BD activa.")
 
+  client_id = id_resolution(connection)
+  return update_offboarding_from_id(client_id, connection)
 
-  return row[client_id]
-
-
-def do_transaction_query():
