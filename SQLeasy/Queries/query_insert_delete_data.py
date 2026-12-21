@@ -23,8 +23,8 @@ insert_multiple_dummy = """
 
 # DELETE DATA
 delete_registry = """
-    DELETE FROM clients
-    WHERE id IN (298, 299, 300, 301, 302, 303)
+    DELETE FROM alta_cliente
+    WHERE id IN (1)
 """
 
 # a similar concept as the repo(repository).
