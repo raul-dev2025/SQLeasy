@@ -16,12 +16,11 @@ def id_resolution(connection):
   print("Introduzca el nombre del cliente, para iniciar el proceso de Baja:")
   name = prompt_user()
 
-  if not isinstance(name, str) or not name.strip():
+  normalized_name = name.strip() if isinstance(name, str) else ""
+
+  if not normalized_name:
     raise ValueError("El nombre no puede estar vacio")
-
-  normalized_name = name.strip()
-  connection = db_session.active_connection
-
+  
   if connection is None:
     raise RuntimeError("No hay conexión a la BD activa.")
 
