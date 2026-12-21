@@ -48,6 +48,8 @@ def update_offboarding_from_id(client_id, connection):
   if not isinstance(client_id, int) or isinstance(client_id, bool) or client_id <= 0:
     raise ValueError("El id de cliente debe ser un entero positivo.")
 
+  updated = FreeCC.execute_query(connection, sql_strings.api_status, (client_id,))
+  return updated
 
 
 
