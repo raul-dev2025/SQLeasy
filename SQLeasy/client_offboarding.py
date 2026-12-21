@@ -45,9 +45,8 @@ def update_offboarding_from_id(client_id, connection):
   if connection is None:
     raise RuntimeError("No hay conexión a la BD activa.")
 
-  if db_session.active_connection is None:
-    print(sql_strings.fail_con)
-    return
+  if not isinstance(client_id, int) or isinstance(client_id, bool) or client_id <= 0:
+    raise ValueError("El id de cliente debe ser un entero positivo.")
 
 
 
