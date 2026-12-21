@@ -11,6 +11,7 @@ from Queries import query_update_tables as update_queries
 from Queries import query_messages as messages_queries
 from Queries import query_fix_psg as fix_and_bugs
 from Queries import query_clientsDB_psg as dbClients
+from Queries import api_queries as drv_query
 from Tuplas import pymes as myTuple
 from Filters import filter_clients_table as filters
 
@@ -18,20 +19,23 @@ from Filters import filter_clients_table as filters
 # and place there your query as a simple string. At the same time, could be
 # used as a configuration file.
 
+################################################
+######### operaciones compuestas ###############
+################################################
+
 # Dictionary for the memory state
 mem_st = {"library": None, "query": None}
 
 # Query to get the table's fields
 get_fields = simple_queries.schema_query
 
-################################################
-################### DEFAULTS ###################
-################################################
-# DEFAULT DATA BASE
-defaultdB = 'None'
+# 
+get_id = drv_query.check_name
+api_status = drv_query.api_status
 
-# DEFAULT FILE
-file = 'birdOfFire.txt'
+################################################
+############## USER CONFIGURATION ##############
+################################################
 
 # VAULT
 vault = '.hatch'
