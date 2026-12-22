@@ -10,5 +10,6 @@
 10 data_ops.delete_from_table()
 11 data_ops.modify_many_table()
 12 data_ops.prepare_mailing_tuples()
-13 launch_client_onboarding()
+42 launch_client_onboarding()
+99 client_offboarding.launch_client_offboarding()
 0 data_filters.check_dummy_duplicates()
