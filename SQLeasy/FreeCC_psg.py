@@ -123,6 +123,7 @@ def execute_query(connection, query, params=None):
     else:
       cursor.execute(query, params)
     connection.commit()
+    result = cursor.rowcount
     print("Query successful")
   except Error as err:
     print(handle_pg_error(err, connection=connection, sql=query, rollback=True))
