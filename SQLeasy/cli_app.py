@@ -5,7 +5,7 @@
 import os, importlib
 import display_initiator_psg as display_initiator, knownQueries_psg as sql_strings
 import client_onboarding as singup
-import db_session, io_ops, data_ops, export_ops, data_filters
+import db_session, io_ops, data_ops, export_ops, data_filters, client_offboarding
 
 
 def prompt_user():
