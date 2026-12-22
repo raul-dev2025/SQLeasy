@@ -113,8 +113,7 @@ def execute_query(connection, query, params=None):
   to do things, and requires another function by their own.
   '''
   if connection is None:
-    print("Error: No active database connection.")
-    return
+    raise RuntimeError("No hay conexión activa a la BD.")
 
   cursor = None
   try:
