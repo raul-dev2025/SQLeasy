@@ -21,7 +21,7 @@ def id_resolution(connection):
   if connection is None:
     raise RuntimeError("No hay conexión a la BD activa.")
 
-  results = FreeCC.read_query(connection, sql_strings.check_name, (normalized_name,))
+  results = FreeCC.read_query(connection, sql_strings.get_id, (normalized_name,))
 
   if not results:
     raise ValueError(f"No se encontró ningun cliente con nombre {normalized_name}")
