@@ -24,7 +24,7 @@ def id_resolution(connection):
   results = FreeCC.read_query(connection, sql_strings.get_id, (normalized_name,))
 
   if not results:
-    raise ValueError(f"No se encontró ningun cliente con nombre {normalized_name}")
+    raise ValueError(f"No se encontró ningún cliente con nombre {normalized_name}")
 
   matched_ids = [row[0] for row in results if row]
   if len(matched_ids) > 1:
@@ -40,7 +40,7 @@ def update_offboarding_from_id(client_id, connection):
   Descripción corta de la función.
   """
   if connection is None:
-    raise RuntimeError("No hay conexión a la BD activa.")
+    raise RuntimeError("No hay conexión activa a la BD.")
 
   if not isinstance(client_id, int) or isinstance(client_id, bool) or client_id <= 0:
     raise ValueError("El id de cliente debe ser un entero positivo.")
