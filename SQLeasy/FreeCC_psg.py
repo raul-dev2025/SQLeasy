@@ -127,9 +127,12 @@ def execute_query(connection, query, params=None):
     print("Query successful")
   except Error as err:
     print(handle_pg_error(err, connection=connection, sql=query, rollback=True))
+    raise
   finally:
     if cursor is not None:
       cursor.close()
+
+  return result
 
 ## READING DATA
 def read_query(connection, query, params=None):
