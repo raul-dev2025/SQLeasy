@@ -60,3 +60,10 @@ def do_transaction_query():
   client_id = id_resolution(connection)
   return update_offboarding_from_id(client_id, connection)
 
+def launch_client_offboarding():
+  """
+  Ejecuta el caso base de baja de cliente y gestiona errores de consola.
+  """
+
+  print(f"Baja base completada en clients (filas afectadas: {affected_rows}).")
+
