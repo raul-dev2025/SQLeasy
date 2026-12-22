@@ -11,7 +11,7 @@ def id_resolution(connection):
   Raises ValueError if the name is empty, not found, or ambiguous.
   """
   print("Introduzca el nombre del cliente, para iniciar el proceso de Baja:")
-  name = prompt_user()
+  name = cli_app.prompt_user()
 
   normalized_name = name.strip() if isinstance(name, str) else ""
 
