@@ -118,7 +118,10 @@ def execute_query(connection, query, params=None):
   cursor = None
   try:
     cursor = connection.cursor()
-    cursor.execute(query)
+    if params is None:
+      cursor.execute(query)
+    else:
+      cursor.execute(query, params)
     connection.commit()
     print("Query successful")
   except Error as err:
