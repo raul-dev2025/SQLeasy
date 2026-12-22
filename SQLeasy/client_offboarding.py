@@ -64,6 +64,14 @@ def launch_client_offboarding():
   """
   Ejecuta el caso base de baja de cliente y gestiona errores de consola.
   """
+  try:    
+    affected_rows =  do_transaction_query()
+  except (KeyboardInterrupt, EOFError):
+    print("\nOperación de baja cancelada por el usuario.")
+    return
+  except (ValueError, RuntimeError) as exc:
+    print(f"Error en la baja del cliente {exc}")
+    return
 
   print(f"Baja base completada en clients (filas afectadas: {affected_rows}).")
 
