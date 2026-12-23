@@ -184,6 +184,8 @@ def execute_atomic_queries(connection, operations):
         cursor.execute(current_sql, current_params)
       rowcounts.append(cursor.rowcount)
 
+    connection.commit()
+    print("Atomic transaction successful")
   except Error as err:
   finally:
     if cursor is not None:
