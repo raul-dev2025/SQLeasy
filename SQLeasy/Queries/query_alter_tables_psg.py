@@ -113,3 +113,20 @@ restore_fks = """
   
   COMMIT;
 """
+
+
+restore_alta_cliente_fks = """
+  BEGIN;
+
+  ALTER TABLE public.alta_cliente
+    DROP CONSTRAINT IF EXISTS alta_cliente_client_id_fkey,
+    ADD CONSTRAINT alta_cliente_client_id_fkey
+      FOREIGN KEY (client_id) REFERENCES public.clients (id) ON DELETE CASCADE;
+
+  ALTER TABLE public.intervenciones
+    DROP CONSTRAINT IF EXISTS intervenciones_contrato_cliente_id_fkey,
+    ADD CONSTRAINT intervenciones_contrato_cliente_id_fkey
+      FOREIGN KEY (contrato_cliente_id) REFERENCES public.alta_cliente (id) ON DELETE SET NULL;
+
+  COMMIT;
+"""
