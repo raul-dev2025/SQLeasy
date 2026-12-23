@@ -39,8 +39,8 @@ def update_client_from_id(client_id):
   """
   Descripción corta de la función.
   """
-  if connection is None:
-    raise RuntimeError("No hay conexión activa a la BD.")
+  if not isinstance(client_id, int) or isinstance(client_id, bool) or client_id <= 0:
+    raise ValueError("El id de cliente debe ser un entero positivo.")
 
   if not isinstance(client_id, int) or isinstance(client_id, bool) or client_id <= 0:
     raise ValueError("El id de cliente debe ser un entero positivo.")
