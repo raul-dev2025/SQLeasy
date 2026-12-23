@@ -35,7 +35,7 @@ def id_resolution(connection):
 
   return matched_ids[0]
 
-def update_offboarding_from_id(client_id, connection):
+def update_client_from_id(client_id):
   """
   Descripción corta de la función.
   """
