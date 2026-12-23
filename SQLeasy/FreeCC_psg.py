@@ -134,6 +134,13 @@ def execute_query(connection, query, params=None):
 
   return result
 
+def execute_atomic_queries(connection, operations):
+  """
+  Description in english.
+  """
+
+  return rowcounts
+
 ## READING DATA
 def read_query(connection, query, params=None):
   '''
