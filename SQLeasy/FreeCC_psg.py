@@ -187,6 +187,16 @@ def execute_atomic_queries(connection, operations):
     connection.commit()
     print("Atomic transaction successful")
   except Error as err:
+    print(
+      handle_pg_error(
+        err,
+        connection=connection,
+        sql=current_sql,
+        val=current_params,
+        rollback=True,
+      )
+    )
+    raise
   finally:
     if cursor is not None:
       cursor.close()
