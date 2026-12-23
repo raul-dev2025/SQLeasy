@@ -135,8 +135,24 @@ def execute_query(connection, query, params=None):
   return result
 
 def execute_atomic_queries(connection, operations):
-  """
-  Description in english.
+  """Execute a sequence of SQL operations atomically within a single transaction.
+
+  Each item in `operations` must be a 1-element sequence `(sql,)` or a
+  2-element sequence `(sql, params)`. All statements run sequentially on one
+  cursor, commit together on success, and trigger a rollback through
+  `handle_pg_error` if a database error occurs.
+  
+  Args:
+  connection: Active PostgreSQL database connection.
+  operations: Non-empty sequence of `(sql,)` or `(sql, params)` entries.
+  
+  Returns:
+  list[int]: Per-operation `rowcount` values in execution order.
+  
+  Raises:
+  RuntimeError: If `connection` is `None`.
+  ValueError: If `operations` is empty or contains a malformed entry.
+  Error: Re-raised after rollback and error formatting on database failure.
   """
 
   return rowcounts
