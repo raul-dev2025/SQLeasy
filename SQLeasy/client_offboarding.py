@@ -51,8 +51,7 @@ def update_alta_client_from_id(client_id):
   if not isinstance(client_id, int) or isinstance(client_id, bool) or client_id <= 0:
     raise ValueError("El id de cliente debe ser un entero positivo.")
 
-  updated = FreeCC.execute_query(connection, sql_strings.api_status, (client_id,))
-  return updated
+  return (sql_strings.api_baja, (client_id,))
 
 def do_transaction_query():
   """
