@@ -157,6 +157,9 @@ def execute_atomic_queries(connection, operations):
   if connection is None:
     raise RuntimeError("No hay conexión activa a la BD.")
 
+  if not operations:
+    raise ValueError("La secuencia de operaciones no puede estar vacía.")
+
 
   return rowcounts
 
