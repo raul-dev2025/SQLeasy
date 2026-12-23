@@ -154,6 +154,9 @@ def execute_atomic_queries(connection, operations):
   ValueError: If `operations` is empty or contains a malformed entry.
   Error: Re-raised after rollback and error formatting on database failure.
   """
+  if connection is None:
+    raise RuntimeError("No hay conexión activa a la BD.")
+
 
   return rowcounts
 
