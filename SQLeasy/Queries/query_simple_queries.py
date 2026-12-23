@@ -1,3 +1,8 @@
+dummy = """
+  SELECT *
+  FROM alta_cliente
+"""
+
 # DEFAULT QUERY
 all_registers = """
     SELECT *
