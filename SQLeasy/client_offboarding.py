@@ -82,6 +82,7 @@ def launch_client_offboarding():
   """
   try:    
     affected_rows =  do_transaction_query()
+    print(f"Proceso de Baja completado (filas afectadas: {affected_rows}).")
   except (KeyboardInterrupt, EOFError):
     print("\nOperación de baja cancelada por el usuario.")
     return
