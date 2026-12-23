@@ -16,10 +16,11 @@ api_status = """
     RETURNING id;
 """
 
-# Borra el registro de cliente en la tabla "alta_cliente"
-api_deleteReg = """
-    DELETE FROM alta_cliente
-    WHERE client_id = %s;
+api_baja = """
+    UPDATE alta_cliente
+    SET estado = 'finalizado'
+    WHERE client_id = %s
+    RETURNING client_id, estado;
 """
 
 # DESACTIVA/Anula el contrato IGUALA
