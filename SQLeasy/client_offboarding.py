@@ -70,6 +70,12 @@ def do_transaction_query():
   operations = [cli_updated, alta_updated]
   result = FreeCC.execute_atomic_queries(connection, operations)
 
+  if not result or len(result) != len(operations) or any(count <=0 for count in result):
+    print(f"Impresion del error {result}")
+    raise RuntimeError(f"Actualización incompleta en proceso de baja: {result}")
+
+  return result
+
 def launch_client_offboarding():
   """
   Ejecuta el caso base de baja de cliente y gestiona errores de consola.
