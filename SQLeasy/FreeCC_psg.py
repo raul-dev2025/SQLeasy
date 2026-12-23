@@ -167,7 +167,18 @@ def execute_atomic_queries(connection, operations):
 
   try:
     cursor = connection.cursor()
+    for op in operations:
+      if isinstance(op, (tuple, list)):
+        if len(op) == 2:
+          current_sql, current_params = op
+        elif len(op) == 1:
+          current_sql, current_params = op[0], None
+        else:
+          raise ValueError(f"Operación inválida en el lote: {op!r}")
+      else:
+        raise ValueError(f"Operación inválida en el lote: {op!r}")
       rowcounts.append(cursor.rowcount)
+
   except Error as err:
   finally:
     if cursor is not None:
