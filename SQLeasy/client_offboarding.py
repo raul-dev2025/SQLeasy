@@ -67,6 +67,9 @@ def do_transaction_query():
   cli_updated = update_client_from_id(client_id)
   alta_updated = update_alta_client_from_id(client_id)
 
+  operations = [cli_updated, alta_updated]
+  result = FreeCC.execute_atomic_queries(connection, operations)
+
 def launch_client_offboarding():
   """
   Ejecuta el caso base de baja de cliente y gestiona errores de consola.
