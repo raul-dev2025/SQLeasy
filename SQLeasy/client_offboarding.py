@@ -55,7 +55,7 @@ def update_alta_client_from_id(client_id):
 
 def do_transaction_query():
   """
-  Ejecuta el caso base de baja desactivando el cliente en `clients`.
+  Ejecuta el lote atómico de baja sobre `clients` y `alta_cliente`.
   Delega el manejo de errores al llamador.
   """
   connection = db_session.active_connection
