@@ -58,12 +58,14 @@ def do_transaction_query():
   Ejecuta el lote atómico de baja sobre `clients` y `alta_cliente`.
   Delega el manejo de errores al llamador.
   """
+
   connection = db_session.active_connection
   if connection is None:
     raise RuntimeError("No hay conexión a la BD activa.")
 
   client_id = id_resolution(connection)
-  return update_offboarding_from_id(client_id, connection)
+  cli_updated = update_client_from_id(client_id)
+  alta_updated = update_alta_client_from_id(client_id)
 
 def launch_client_offboarding():
   """
