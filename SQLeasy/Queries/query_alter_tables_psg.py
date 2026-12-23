@@ -30,17 +30,17 @@ counter = """
 # Solution: add first and move later.
 # Add a new column
 add_column = """
-  ALTER TABLE orders
-  ADD COLUMN client INT NULL AFTER order_id;
+  ALTER TABLE alta_cliente
+  ADD COLUMN fecha_baja TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP;
 """
 
-# Move an existing column.
+# Move an existing column. 
 # Move the column col_name to a new column and preserve the column name -that
 # is the name repetition, and place it AFTER other_col_name. The INT argument
 # states the data type. The following NULL points to the default expresion,
 # in this case nothing. The remaining two vars 'DEFAULT NULL' i'm not sure
 # default could means 'default charset' and 'NULL' stands for collation; in
-# case to not be defined, results in NULL.
+# case to not be defined, results in NULL. SOLO mySQL/MariaDB.
 move_column = """
   ALTER TABLE budgets
   CHANGE COLUMN col_name col_name INT NULL DEFAULT NULL AFTER last_column;
