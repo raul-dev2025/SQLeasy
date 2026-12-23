@@ -89,6 +89,6 @@ def launch_client_offboarding():
   except (ValueError, RuntimeError) as exc:
     print(f"Error en la baja del cliente {exc}")
     return
-
-  print(f"Baja base completada en clients (filas afectadas: {affected_rows}).")
-
+  except (psycopg2.Error) as err:
+    print(f"PostgresSQL Error, operación cancelada {err}")
+    return
