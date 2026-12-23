@@ -160,6 +160,11 @@ def execute_atomic_queries(connection, operations):
   if not operations:
     raise ValueError("La secuencia de operaciones no puede estar vacía.")
 
+  rowcounts = []
+  cursor = None
+  current_sql = None
+  current_params = None
+
 
   return rowcounts
 
