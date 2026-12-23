@@ -165,6 +165,13 @@ def execute_atomic_queries(connection, operations):
   current_sql = None
   current_params = None
 
+  try:
+    cursor = connection.cursor()
+      rowcounts.append(cursor.rowcount)
+  except Error as err:
+  finally:
+    if cursor is not None:
+      cursor.close()
 
   return rowcounts
 
