@@ -43,6 +43,11 @@ def update_client_from_id(client_id):
     raise ValueError("El id de cliente debe ser un entero positivo.")
 
   return (sql_strings.api_status, (client_id,))
+
+def update_alta_client_from_id(client_id):
+  """
+  Descripción corta de la función.
+  """
   if not isinstance(client_id, int) or isinstance(client_id, bool) or client_id <= 0:
     raise ValueError("El id de cliente debe ser un entero positivo.")
 
