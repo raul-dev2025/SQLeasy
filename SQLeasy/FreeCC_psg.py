@@ -177,6 +177,11 @@ def execute_atomic_queries(connection, operations):
           raise ValueError(f"Operación inválida en el lote: {op!r}")
       else:
         raise ValueError(f"Operación inválida en el lote: {op!r}")
+
+      if current_params is None:
+        cursor.execute(current_sql)
+      else:
+        cursor.execute(current_sql, current_params)
       rowcounts.append(cursor.rowcount)
 
   except Error as err:
