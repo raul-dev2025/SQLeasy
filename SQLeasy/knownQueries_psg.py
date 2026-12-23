@@ -29,9 +29,11 @@ mem_st = {"library": None, "query": None}
 # Query to get the table's fields
 get_fields = simple_queries.schema_query
 
-# 
+# Proceso interno de baja de cliente
 get_id = drv_query.check_name
 api_status = drv_query.api_status
+api_baja = drv_query.api_baja
+
 
 ################################################
 ############## USER CONFIGURATION ##############
