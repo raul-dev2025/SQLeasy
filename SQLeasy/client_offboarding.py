@@ -111,8 +111,10 @@ def do_transaction_query():
   if connection is None:
     raise RuntimeError("No hay conexión a la BD activa.")
 
-  client_id = id_resolution(connection)
-  cli_updated = update_client_from_id(client_id)
+  client_id, client_name = id_resolution(connection)
+  num_documento, motivo, observaciones = collect_offboarding_data(
+    connection, client_id, client_name
+  )
   alta_updated = update_alta_client_from_id(client_id)
 
   operations = [cli_updated, alta_updated]
