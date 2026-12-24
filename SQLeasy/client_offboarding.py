@@ -117,6 +117,10 @@ def do_transaction_query():
   )
   cli_updated = update_client_from_id(client_id)
   alta_updated = update_alta_client_from_id(client_id)
+  baja_inserted = (
+    sql_strings.api_off, (client_id,
+    num_documento, motivo, observaciones),
+  )
 
   operations = [cli_updated, alta_updated]
   result = FreeCC.execute_atomic_queries(connection, operations)
