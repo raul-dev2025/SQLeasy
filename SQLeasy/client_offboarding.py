@@ -54,6 +54,17 @@ def update_alta_client_from_id(client_id):
 
   return (sql_strings.api_baja, (client_id,))
 
+
+
+def retrieve_onboarding_data(client_id):
+  """
+  Descripción corta de la función.
+  """
+  if not isinstance(client_id, int) or isinstance(client_id, bool) or client_id <= 0:
+    raise ValueError("El id de cliente debe ser un entero positivo.")
+
+  return (sql_strings.api_doc, (client_id,))
+
 def do_transaction_query():
   """
   Ejecuta el lote atómico de baja sobre `clients` y `alta_cliente`.
