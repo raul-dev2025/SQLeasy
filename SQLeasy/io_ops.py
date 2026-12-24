@@ -152,3 +152,12 @@ def write_offboarding_template(filepath, name, buf=None):
   note_msg = "\n#    ".join(note_lines)
   header = f"# {reason_msg}\n# {note_msg}"
 
+  obs_items = []
+  if buf:
+    for item in buf:
+      if item is None:
+        continue
+      text = str(item).strip()
+      if text:
+        obs_items.append(text)
+
