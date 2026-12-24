@@ -172,3 +172,7 @@ def write_offboarding_template(filepath, name, buf=None):
   target_path.write_text(content, encoding="utf-8")
   return target_path
 
+def read_offboarding_template(filepath):
+  """
+  Descripción corta de la función.
+  """
