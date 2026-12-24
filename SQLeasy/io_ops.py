@@ -194,3 +194,6 @@ def read_offboarding_template(filepath):
   except (SyntaxError,  ValueError) as err:
     raise ValueError(f"Estructura 'val' inválida en {target_path}.") from err
 
+  if not found or not isinstance(value, dict):
+    raise ValueError(f"Se esperaba dict en {target_path}.")
+
