@@ -139,3 +139,10 @@ def read_onboarding_dict(filepath):
 
   raise ValueError(f"Assignment to 'val' not found in {target_path}.")
 
+def write_offboarding_template(filepath, name, buf=None):
+  """
+  Escribe la plantilla editable de baja con el encabezado y las observaciones previas.
+  """
+  target_path = Path(filepath)
+  target_path.parent.mkdir(parents=True, exist_ok=True)
+
