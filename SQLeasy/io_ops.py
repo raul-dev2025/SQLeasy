@@ -191,3 +191,6 @@ def read_offboarding_template(filepath):
       if found:
         break
 
+  except (SyntaxError,  ValueError) as err:
+    raise ValueError(f"Estructura 'val' inválida en {target_path}.") from err
+
