@@ -65,6 +65,10 @@ def retrieve_onboarding_data(client_id):
 
   return (sql_strings.api_doc, (client_id,))
 
+def collect_offboarding_data(connection, client_id, client_name):
+  """
+  Obtiene datos de alta, edita la plantilla de baja y devuelve los campos validados.
+  """
 def do_transaction_query():
   """
   Ejecuta el lote atómico de baja sobre `clients` y `alta_cliente`.
