@@ -34,7 +34,7 @@ def id_resolution(connection):
       f"ids={matched_ids}."
     )
 
-  return matched_ids[0]
+  return matched_ids[0], normalized_name
 
 def update_client_from_id(client_id):
   """
