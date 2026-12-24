@@ -200,3 +200,6 @@ def read_offboarding_template(filepath):
   raw_reason = value.get("Motivo", value.get("motivo", ""))
   raw_notes = value.get("Observaciones", value.get("observaciones", ""))
 
+  motivo = "" if raw_reason is None else str(raw_reason).strip()
+  observaciones = "" if raw_notes is None else str(raw_notes).strip()
+
