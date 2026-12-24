@@ -2,13 +2,13 @@
 ############### APPLICATION MESAGES ############
 ################################################
 init_app = """
-=== DB Session initialization ===
+  === DB Session initialization ===
 """
 
 message = """
-Active database: {active_db}
+  Active database: {active_db}
 
-You can do the following actions:
+  You can do the following actions:
       1. Test connection        5. ConnectionDB         9. Insert into Table
       2. Start a new query      6. List Databases       10. Erase from Table
       3. Create DataBase        7. Create Table         11. Python structures
@@ -18,7 +18,7 @@ You can do the following actions:
 """
 
 print_query = """
-Active database: {active_db}
+  Active database: {active_db}
 
                 q. Exit                    p. Print last query
 """
@@ -34,16 +34,16 @@ test_message = """
 """
 
 atention = """
-ATENTION! This action can NOT be UNDONE. \
-Do you want to proceed?
+  ATENTION! This action can NOT be UNDONE.
+  Do you want to proceed?
 """
 
 connection_failed = """
-No se pudo establecer la conexión inicial. Saliendo...
+  No se pudo establecer la conexión inicial. Saliendo...
 """
 
 cancel_action = """
-The process was canceled by the user.
+  The process was canceled by the user.
 """
 
 selectDb = """
@@ -53,19 +53,19 @@ selectDb = """
 """
 
 wrongDb = """
-\tError; The database you typed it does not exist.\n \
-\tCreate one or choose another !
+  Error; The database you typed it does not exist.
+  Create one or choose another !
 """
 
 typeName = """
-\tWrite the DataBase name:
+  Write the DataBase name:
 """
 
 onboarding_template_header = """
-# CP 5 digitos ej. 05020 - Email y notas generales
-# Telefono sin espacios, puntos ni guiones - Tipo ref: pyme (autonomo, gran_empresa, ong o libre)
-# tipo_servicio - factura, pedido, iguala, bolsa horas...
-# num_documento, número del documento
+  # CP 5 digitos ej. 05020 - Email y notas generales
+  # Telefono sin espacios, puntos ni guiones - Tipo ref: pyme (autonomo, gran_empresa, ong o libre)
+  # tipo_servicio - factura, pedido, iguala, bolsa horas...
+  # num_documento, número del documento
 """
 
 # mensajes para el proceso de baja de cliente
