@@ -100,12 +100,13 @@ def collect_offboarding_data(connection, client_id, client_name):
   io_ops.open_in_editor(filepath)
   edited = io_ops.read_offboarding_template(filepath)
 
+  return num_documento, edited["motivo"], edited["observaciones"]
+
 def do_transaction_query():
   """
   Ejecuta el lote atómico de baja sobre `clients` y `alta_cliente`.
   Delega el manejo de errores al llamador.
   """
-
   connection = db_session.active_connection
   if connection is None:
     raise RuntimeError("No hay conexión a la BD activa.")
