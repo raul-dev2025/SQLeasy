@@ -179,3 +179,15 @@ def read_offboarding_template(filepath):
   target_path = Path(filepath)
   content = target_path.read_text(encoding="utf-8")
 
+  try:
+    tree = ast.parse(content, filename=str(target_path))
+    value = None; found = False
+    for node in tree.body:
+      if isinstance(node, ast.Assign):
+        for target in node.targets:
+          if isinstance(target, ast.Name) and target.id == "val":
+            value = ast.literal_eval(node.value)
+            found = True
+      if found:
+        break
+
