@@ -176,3 +176,6 @@ def read_offboarding_template(filepath):
   """
   Descripción corta de la función.
   """
+  target_path = Path(filepath)
+  content = target_path.read_text(encoding="utf-8")
+
