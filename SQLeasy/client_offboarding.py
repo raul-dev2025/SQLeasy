@@ -84,6 +84,10 @@ def collect_offboarding_data(connection, client_id, client_name):
       )
     raw_doc, raw_obs = row[0], row[1]
 
+  num_documento = "" if raw_doc is None else str(raw_doc).strip()
+  if not num_documento:
+    raise ValueError(f"Nº documento vacio par {client_id}.")
+
 def do_transaction_query():
   """
   Ejecuta el lote atómico de baja sobre `clients` y `alta_cliente`.
