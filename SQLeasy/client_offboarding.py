@@ -115,6 +115,7 @@ def do_transaction_query():
   num_documento, motivo, observaciones = collect_offboarding_data(
     connection, client_id, client_name
   )
+  cli_updated = update_client_from_id(client_id)
   alta_updated = update_alta_client_from_id(client_id)
 
   operations = [cli_updated, alta_updated]
