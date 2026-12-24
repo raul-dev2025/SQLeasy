@@ -23,15 +23,14 @@ insert_multiple_dummy = """
 
 # DELETE DATA
 delete_registry = """
-    DELETE FROM alta_cliente
-    WHERE id IN (1)
+    DELETE FROM dummy
+    WHERE id IN (2)
 """
 
 # a similar concept as the repo(repository).
 delete_multiple = """
-    DELETE FROM dummy_table WHERE dummy_id = 1;
-    DELETE FROM dummy_table WHERE dummy_id = 2;
-    DELETE FROM dummy_table WHERE dummy_id = 3;
+    DELETE FROM alta_cliente WHERE client_id = 67;
+    DELETE FROM baja_cliente WHERE client_id = 67;
 """
 
 # TABLE INSERTS 
