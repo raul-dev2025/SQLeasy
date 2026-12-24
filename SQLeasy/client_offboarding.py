@@ -93,8 +93,13 @@ def collect_offboarding_data(connection, client_id, client_name):
     if isinstance(raw_obs, (list, tuple)):
       buf.extend(item for item in raw_obs if item is not None and str(item).strip())
     elif str(raw_obs).strip():
-      buf.append(str(raw_obs).strip())  
-  
+      buf.append(str(raw_obs).strip())
+
+  filepath = 'SQLeasy/Tuplas/pymes.py'
+  io_ops.write_offboarding_template(filepath, client_name, buf)
+  io_ops.open_in_editor(filepath)
+  edited = io_ops.read_offboarding_template(filepath)
+
 def do_transaction_query():
   """
   Ejecuta el lote atómico de baja sobre `clients` y `alta_cliente`.
