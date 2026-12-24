@@ -168,3 +168,7 @@ def write_offboarding_template(filepath, name, buf=None):
     f'   "Observaciones": {repr(initial_obs)}, \n'
     "}"
   )
+  content = f"{header}\n{dict_block}\n"
+  target_path.write_text(content, encoding="utf-8")
+  return target_path
+
