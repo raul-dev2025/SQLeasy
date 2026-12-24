@@ -73,6 +73,17 @@ def collect_offboarding_data(connection, client_id, client_name):
   if not results:
     raise ValueError(f"No se encontraron datos de alta para client_id={client_id}.")
 
+  row = results[0]
+  if isinstance(row, dict):
+    raw_doc = row.get("num_documento")
+    raw_obs = row.get("observaciones")
+  else:
+    if len(row) < 2:
+      raise ValueError(
+        f"Fila inesperada en retrieve_onboarding_data para client_id={client_id}."
+      )
+    raw_doc, raw_obs = row[0], row[1]
+
 def do_transaction_query():
   """
   Ejecuta el lote atómico de baja sobre `clients` y `alta_cliente`.
