@@ -70,6 +70,9 @@ def collect_offboarding_data(connection, client_id, client_name):
   sql, params =  retrieve_onboarding_data(client_id)
   results = FreeCC.read_query(connection, sql, params)
   
+  if not results:
+    raise ValueError(f"No se encontraron datos de alta para client_id={client_id}.")
+
 def do_transaction_query():
   """
   Ejecuta el lote atómico de baja sobre `clients` y `alta_cliente`.
