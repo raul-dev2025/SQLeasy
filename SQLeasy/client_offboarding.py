@@ -122,7 +122,7 @@ def do_transaction_query():
     num_documento, motivo, observaciones),
   )
 
-  operations = [cli_updated, alta_updated]
+  operations = [cli_updated, alta_updated, baja_inserted]
   result = FreeCC.execute_atomic_queries(connection, operations)
 
   if not result or len(result) != len(operations) or any(count <=0 for count in result):
