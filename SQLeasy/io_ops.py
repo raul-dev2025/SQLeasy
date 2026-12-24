@@ -203,3 +203,6 @@ def read_offboarding_template(filepath):
   motivo = "" if raw_reason is None else str(raw_reason).strip()
   observaciones = "" if raw_notes is None else str(raw_notes).strip()
 
+  if not motivo:
+    raise ValueError(f"El campo 'Motivo' no puede estar vacio en {target_path}.")
+
