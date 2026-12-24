@@ -33,7 +33,8 @@ get_fields = simple_queries.schema_query
 get_id = drv_query.check_name
 api_status = drv_query.api_status
 api_baja = drv_query.api_baja
-
+api_doc = drv_query.api_doc
+api_off = drv_query.api_offboarding
 
 ################################################
 ############## USER CONFIGURATION ##############
