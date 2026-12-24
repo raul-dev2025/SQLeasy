@@ -107,7 +107,9 @@ msg_map = {
     'fail_con': messages_queries.connection_failed,
     'typeName': messages_queries.typeName,
     'onboarding': messages_queries.onboarding_template_header,
-    'printing': messages_queries.print_query
+    'printing': messages_queries.print_query,
+    'reason': messages_queries.offboarding_reason,
+    'notes': messages_queries.offboarding_notes
 }
 
 for key, value in msg_map.items():
