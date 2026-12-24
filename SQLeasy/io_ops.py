@@ -197,3 +197,6 @@ def read_offboarding_template(filepath):
   if not found or not isinstance(value, dict):
     raise ValueError(f"Se esperaba dict en {target_path}.")
 
+  raw_reason = value.get("Motivo", value.get("motivo", ""))
+  raw_notes = value.get("Observaciones", value.get("observaciones", ""))
+
