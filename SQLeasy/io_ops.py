@@ -161,3 +161,10 @@ def write_offboarding_template(filepath, name, buf=None):
       if text:
         obs_items.append(text)
 
+  initial_obs = "\n".join(obs_items)
+  dict_block = (
+    "val = {\n"
+    '   "Motivo": "",\n'
+    f'   "Observaciones": {repr(initial_obs)}, \n'
+    "}"
+  )
