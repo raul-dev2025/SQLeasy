@@ -54,8 +54,6 @@ def update_alta_client_from_id(client_id):
 
   return (sql_strings.api_baja, (client_id,))
 
-
-
 def retrieve_onboarding_data(client_id):
   """
   Descripción corta de la función.
@@ -69,6 +67,9 @@ def collect_offboarding_data(connection, client_id, client_name):
   """
   Obtiene datos de alta, edita la plantilla de baja y devuelve los campos validados.
   """
+  sql, params =  retrieve_onboarding_data(client_id)
+  results = FreeCC.read_query(connection, sql, params)
+  
 def do_transaction_query():
   """
   Ejecuta el lote atómico de baja sobre `clients` y `alta_cliente`.
