@@ -146,3 +146,9 @@ def write_offboarding_template(filepath, name, buf=None):
   target_path = Path(filepath)
   target_path.parent.mkdir(parents=True, exist_ok=True)
 
+  client_label = name.strip() if isinstance(name, str) and name.strip() else "cliente"
+  reason_msg = sql_strings.reason.format(client=client_label).strip()
+  note_lines = [line.strip() for line in sql_strings.notes.format(client=client_label).splitlines() if line.strip()]
+  note_msg = "\n#    ".join(note_lines)
+  header = f"# {reason_msg}\n# {note_msg}"
+
