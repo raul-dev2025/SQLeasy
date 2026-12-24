@@ -82,11 +82,11 @@ create_hourly_pool_table = """
 create_client_onboarding = """
     CREATE TABLE alta_cliente (
     id SERIAL PRIMARY KEY,
-    client_id INT NOT NULL,
+    client_id INT NOT NULL UNIQUE,
     num_documento VARCHAR(60) NOT NULL,
     tipo_servicio VARCHAR(30) NOT NULL,
     estado VARCHAR(20) DEFAULT 'activo' CHECK (estado IN ('activo', 'pausado', 'finalizado', 'renovado')),
-    fecha_alta TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    fecha_alta DATE NOT NULL DEFAULT CURRENT_DATE,
     observaciones TEXT,
     FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE CASCADE
     );
@@ -149,9 +149,9 @@ create_emergencies_table = """
 create_client_offboarding = """
     CREATE TABLE baja_cliente (
       id SERIAL PRIMARY KEY,
-      client_id INT NOT NULL,
+      client_id INT NOT NULL UNIQUE,
       num_documento VARCHAR(60) NOT NULL,
-      fecha TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      fecha DATE NOT NULL DEFAULT CURRENT_DATE,
       motivo VARCHAR(120) NOT NULL,
       cuotas_pendiente NUMERIC(10, 2) NOT NULL DEFAULT 0.00,
       observaciones TEXT,
