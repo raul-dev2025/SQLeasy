@@ -34,13 +34,13 @@ api_cancel = """
 
 # Inserta el REGISTRO en la tabla de BAJAS
 api_offboarding = """
-    INSERT INTO baja_cliente (client_id, num_documento, motivo, cuotas_pendiente, observaciones)
-    VALUES (%s, %s, %s, %s, %s)
+    INSERT INTO baja_cliente (client_id, num_documento, motivo, observaciones)
+    VALUES (%s, %s, %s, %s)
     RETURNING id;
 """
 
 api_doc = """
-  select num_documento
+  select num_documento, observaciones
   from alta_cliente
   WHERE client_id = %s
 """
