@@ -11,12 +11,17 @@ from Queries import query_update_tables as update_queries
 from Queries import query_messages as messages_queries
 from Queries import query_fix_psg as fix_and_bugs
 from Queries import query_clientsDB_psg as dbClients
+from Queries import api_queries as drv_query
 from Tuplas import pymes as myTuple
-from Filters import filter_clients_table as names
+from Filters import filter_clients_table as filters
 
 # This File is a map of known queries. To add new ones, just define a new variable
 # and place there your query as a simple string. At the same time, could be
 # used as a configuration file.
+
+################################################
+######### operaciones compuestas ###############
+################################################
 
 # Dictionary for the memory state
 mem_st = {"library": None, "query": None}
@@ -24,14 +29,16 @@ mem_st = {"library": None, "query": None}
 # Query to get the table's fields
 get_fields = simple_queries.schema_query
 
-################################################
-################### DEFAULTS ###################
-################################################
-# DEFAULT DATA BASE
-defaultdB = 'None'
+# Proceso interno de baja de cliente
+get_id = drv_query.check_name
+api_status = drv_query.api_status
+api_baja = drv_query.api_baja
+api_doc = drv_query.api_doc
+api_off = drv_query.api_offboarding
 
-# DEFAULT FILE
-file = 'birdOfFire.txt'
+################################################
+############## USER CONFIGURATION ##############
+################################################
 
 # VAULT
 vault = '.hatch'
@@ -83,7 +90,7 @@ fix_entry = fix_and_bugs.fix_id
 val = myTuple.val
 
 # Filters LIBRARY: Filters
-repeated_names = names.name_matching
+repeated_names = filters.name_matching
 
 ################################################
 ############### APPLICATION MESAGES ############
@@ -100,7 +107,9 @@ msg_map = {
     'fail_con': messages_queries.connection_failed,
     'typeName': messages_queries.typeName,
     'onboarding': messages_queries.onboarding_template_header,
-    'printing': messages_queries.print_query
+    'printing': messages_queries.print_query,
+    'reason': messages_queries.offboarding_reason,
+    'notes': messages_queries.offboarding_notes
 }
 
 for key, value in msg_map.items():

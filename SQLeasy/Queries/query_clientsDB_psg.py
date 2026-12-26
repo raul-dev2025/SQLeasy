@@ -82,11 +82,11 @@ create_hourly_pool_table = """
 create_client_onboarding = """
     CREATE TABLE alta_cliente (
     id SERIAL PRIMARY KEY,
-    client_id INT NOT NULL,
+    client_id INT NOT NULL UNIQUE,
     num_documento VARCHAR(60) NOT NULL,
     tipo_servicio VARCHAR(30) NOT NULL,
     estado VARCHAR(20) DEFAULT 'activo' CHECK (estado IN ('activo', 'pausado', 'finalizado', 'renovado')),
-    fecha_alta TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    fecha_alta DATE NOT NULL DEFAULT CURRENT_DATE,
     observaciones TEXT,
     FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE CASCADE
     );
@@ -145,75 +145,16 @@ create_emergencies_table = """
     );
 """
 
-# Tabla HUB DE CLIENTE central para asociar cualquier tipo de servicio/contrato al cliente
-client_hub_query = """
-    WITH params AS (
-        SELECT 69::int AS client_id
-    ),
-    movimientos AS (
-        SELECT o.client_id, 'ofertas' AS tipo_documento, o.num_documento AS documento, o.offer_last_update AS fecha
-        FROM offers o
-        CROSS JOIN params p
-        WHERE o.client_id = p.client_id AND o.offer_last_update >= CURRENT_TIMESTAMP - INTERVAL '3 months'
-
-        UNION ALL
-
-        SELECT a.client_id, 'alta_cliente' AS tipo_documento, a.num_documento AS documento, a.fecha_alta AS fecha
-        FROM alta_cliente a
-        CROSS JOIN params p
-        WHERE a.client_id = p.client_id AND a.fecha_alta >= CURRENT_TIMESTAMP - INTERVAL '3 months'
-
-        UNION ALL
-
-        SELECT ig.client_id, 'igualas' AS tipo_documento, ig.num_documento AS documento, ig.fecha_inicio AS fecha
-        FROM iguala ig
-        CROSS JOIN params p
-        WHERE ig.client_id = p.client_id AND ig.fecha_inicio >= CURRENT_TIMESTAMP - INTERVAL '3 months'
-
-        UNION ALL
-
-        SELECT b.client_id, 'bolsa_horas' AS tipo_documento, b.num_documento AS documento, b.fecha_actualizacion AS fecha
-        FROM bolsa_horas b
-        CROSS JOIN params p
-        WHERE b.client_id = p.client_id AND b.fecha_actualizacion >= CURRENT_TIMESTAMP - INTERVAL '3 months'
-
-        UNION ALL
-
-        SELECT i.client_id, 'intervenciones' AS tipo_documento, i.num_documento AS documento, i.fecha_intervencion AS fecha
-        FROM intervenciones i
-        CROSS JOIN params p
-        WHERE i.client_id = p.client_id AND i.fecha_intervencion >= CURRENT_TIMESTAMP - INTERVAL '3 months'
-
-        UNION ALL
-
-        SELECT u.client_id, 'urgencias' AS tipo_documento, u.num_documento AS documento, u.fecha_aviso AS fecha
-        FROM urgencias u
-        CROSS JOIN params p
-        WHERE u.client_id = p.client_id AND u.fecha_aviso >= CURRENT_TIMESTAMP - INTERVAL '3 months'
-    ),
-    saldo_bolsas AS (
-        SELECT
-            b.client_id,
-            SUM(b.horas_compradas - COALESCE(b.horas_consumidas, 0)) AS horas_restantes
-        FROM bolsa_horas b
-        CROSS JOIN params p
-        WHERE b.client_id = p.client_id
-        GROUP BY b.client_id
-    )
-    SELECT
-        c.id AS client_id,
-        c.name AS cliente,
-        'ultimos_3_meses' AS trimestre,
-        m.tipo_documento,
-        MAX(m.fecha) AS ultima_fecha,
-        STRING_AGG(DISTINCT m.documento, ', ' ORDER BY m.documento) AS documentos,
-        CASE
-            WHEN m.tipo_documento = 'bolsa_horas' THEN sb.horas_restantes
-            ELSE NULL
-        END AS horas_restantes
-    FROM movimientos m
-    JOIN clients c ON c.id = m.client_id
-    LEFT JOIN saldo_bolsas sb ON sb.client_id = c.id
-    GROUP BY c.id, c.name, m.tipo_documento, sb.horas_restantes
-    ORDER BY m.tipo_documento;
+# BAJA CLIENTE
+create_client_offboarding = """
+    CREATE TABLE baja_cliente (
+      id SERIAL PRIMARY KEY,
+      client_id INT NOT NULL UNIQUE,
+      num_documento VARCHAR(60) NOT NULL,
+      fecha DATE NOT NULL DEFAULT CURRENT_DATE,
+      motivo VARCHAR(120) NOT NULL,
+      cuotas_pendiente NUMERIC(10, 2) NOT NULL DEFAULT 0.00,
+      observaciones TEXT,
+      FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE RESTRICT
+    );
 """

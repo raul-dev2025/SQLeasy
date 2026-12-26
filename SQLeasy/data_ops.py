@@ -170,16 +170,17 @@ def dump_html(user_query=None, p_list=None):
 
   display_initiator.dump_html_styled('dump.html')
 
-def prepare_mailing_tuples():
+def prepare_mailing_tuples(user_query=None):
   """
   Llama a start_query para obtener los registros, da formato de tuplas 
   a los resultados y los guarda directamente en el archivo pymes.py 
   dentro de la carpeta Tuplas.
   """
-  from cli_app import persist_tuples
+  from io_ops import persist_tuples
   
-  filepath = "SQLeasy/Tuplas/pymes.py"
-  results = start_query(sql_strings.simple)
+  filepath = "SQLeasy/Tuplas/out.py"
+  user_query = _resolve_query(user_query)
+  results = start_query(user_query)
 
   if not results:
     print("No se encontraron registros.")
@@ -187,7 +188,7 @@ def prepare_mailing_tuples():
   
   cleaned_tuples = []
   for row in results:
-    name, email = row[0], row[1]
+    name, email = row[1], row[6]
 
     if email is not None:
       cleaned_tuples.append((name, email))

@@ -2,23 +2,23 @@
 ############### APPLICATION MESAGES ############
 ################################################
 init_app = """
-=== DB Session initialization ===
+  === DB Session initialization ===
 """
 
 message = """
-Active database: {active_db}
+  Active database: {active_db}
 
-You can do the following actions:
+  You can do the following actions:
       1. Test connection        5. ConnectionDB         9. Insert into Table
       2. Start a new query      6. List Databases       10. Erase from Table
       3. Create DataBase        7. Create Table         11. Python structures
-      4. Delete DataBase        8. Delete Table         12. Dump Html
-      14. Prepare Mails         15. Client Onboarding
+      4. Delete DataBase        8. Delete Table         12. Prepare Mails
+      42. Client Onboarding                             99. [Alert] Offboarding
                 q. Exit                    0. Check duplicate records
 """
 
 print_query = """
-Active database: {active_db}
+  Active database: {active_db}
 
                 q. Exit                    p. Print last query
 """
@@ -34,16 +34,16 @@ test_message = """
 """
 
 atention = """
-ATENTION! This action can NOT be UNDONE. \
-Do you want to proceed?
+  ATENTION! This action can NOT be UNDONE.
+  Do you want to proceed?
 """
 
 connection_failed = """
-No se pudo establecer la conexión inicial. Saliendo...
+  No se pudo establecer la conexión inicial. Saliendo...
 """
 
 cancel_action = """
-The process was canceled by the user.
+  The process was canceled by the user.
 """
 
 selectDb = """
@@ -53,17 +53,46 @@ selectDb = """
 """
 
 wrongDb = """
-\tError; The database you typed it does not exist.\n \
-\tCreate one or choose another !
+  Error; The database you typed it does not exist.
+  Create one or choose another !
 """
 
 typeName = """
-\tWrite the DataBase name:
+  Write the DataBase name:
 """
 
 onboarding_template_header = """
-# CP 5 digitos ej. 05020 - Email y notas generales
-# Telefono sin espacios, puntos ni guiones - Tipo ref: pyme (autonomo, gran_empresa, ong o libre)
-# tipo_servicio - factura, pedido, iguala, bolsa horas...
-# num_documento, número del documento
+  # CP 5 digitos ej. 05020 - Email y notas generales
+  # Telefono sin espacios, puntos ni guiones - Tipo ref: pyme (autonomo, gran_empresa, ong o libre)
+  # tipo_servicio - factura, pedido, iguala, bolsa horas...
+  # num_documento, número del documento
+"""
+
+# mensajes para el proceso de baja de cliente
+client_not_found = """
+  No se ha encontrado ningún cliente que coincida
+  con {client}.
+"""
+
+generic_unknown = """
+  No se dispone de información o el registro
+  para {client} está vacío o no consta.
+"""
+
+process_completed = """
+  El proceso de baja para {client} se ha
+  completado correctamente.
+"""
+
+unexpected_error = """
+  Ha ocurrido un error inesperado al procesar la baja de {client}.
+"""
+
+offboarding_reason = """
+  Indica el motivo de la baja para {client}:
+"""
+
+offboarding_notes = """
+  Indica las observaciones para la baja de {client}
+    (o déjalo vacío si no aplica):
 """

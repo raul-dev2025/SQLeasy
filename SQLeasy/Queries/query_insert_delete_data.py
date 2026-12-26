@@ -12,7 +12,7 @@ populate_table = """
 
 # The Query:
 insert_multiple_queries = """
-  INSERT INTO clients (name, address, industry, location, postal_code, email, notes, telephone, created, client_type, status)
+  INSERT INTO clients_aux (name, address, industry, location, postal_code, email, notes, telephone, created, client_type, status)
   VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
 """
 
@@ -23,15 +23,14 @@ insert_multiple_dummy = """
 
 # DELETE DATA
 delete_registry = """
-    DELETE FROM clients
-    WHERE id = 68;
+    DELETE FROM dummy
+    WHERE id IN (2)
 """
 
 # a similar concept as the repo(repository).
 delete_multiple = """
-    DELETE FROM dummy_table WHERE dummy_id = 1;
-    DELETE FROM dummy_table WHERE dummy_id = 2;
-    DELETE FROM dummy_table WHERE dummy_id = 3;
+    DELETE FROM alta_cliente WHERE client_id = 67;
+    DELETE FROM baja_cliente WHERE client_id = 67;
 """
 
 # TABLE INSERTS 

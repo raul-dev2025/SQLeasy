@@ -139,3 +139,75 @@ def read_onboarding_dict(filepath):
 
   raise ValueError(f"Assignment to 'val' not found in {target_path}.")
 
+def write_offboarding_template(filepath, name, buf=None):
+  """
+  Escribe la plantilla editable de baja con el encabezado y las observaciones previas.
+  """
+  target_path = Path(filepath)
+  target_path.parent.mkdir(parents=True, exist_ok=True)
+
+  client_label = name.strip() if isinstance(name, str) and name.strip() else "cliente"
+  reason_msg = sql_strings.reason.format(client=client_label).strip()
+  note_lines = [line.strip() for line in sql_strings.notes.format(client=client_label).splitlines() if line.strip()]
+  note_msg = "\n#    ".join(note_lines)
+  header = f"# {reason_msg}\n# {note_msg}"
+
+  obs_items = []
+  if buf:
+    for item in buf:
+      if item is None:
+        continue
+      text = str(item).strip()
+      if text:
+        obs_items.append(text)
+
+  initial_obs = "\n".join(obs_items)
+  dict_block = (
+    "val = {\n"
+    '   "Motivo": "",\n'
+    f'   "Observaciones": {repr(initial_obs)}, \n'
+    "}"
+  )
+  content = f"{header}\n{dict_block}\n"
+  target_path.write_text(content, encoding="utf-8")
+  return target_path
+
+def read_offboarding_template(filepath):
+  """
+  Descripción corta de la función.
+  """
+  target_path = Path(filepath)
+  content = target_path.read_text(encoding="utf-8")
+
+  try:
+    tree = ast.parse(content, filename=str(target_path))
+    value = None; found = False
+    for node in tree.body:
+      if isinstance(node, ast.Assign):
+        for target in node.targets:
+          if isinstance(target, ast.Name) and target.id == "val":
+            value = ast.literal_eval(node.value)
+            found = True
+      if found:
+        break
+
+  except (SyntaxError,  ValueError) as err:
+    raise ValueError(f"Estructura 'val' inválida en {target_path}.") from err
+
+  if not found or not isinstance(value, dict):
+    raise ValueError(f"Se esperaba dict en {target_path}.")
+
+  raw_reason = value.get("Motivo", value.get("motivo", ""))
+  raw_notes = value.get("Observaciones", value.get("observaciones", ""))
+
+  motivo = "" if raw_reason is None else str(raw_reason).strip()
+  observaciones = "" if raw_notes is None else str(raw_notes).strip()
+
+  if not motivo:
+    raise ValueError(f"El campo 'Motivo' no puede estar vacio en {target_path}.")
+
+  return {
+    "motivo": motivo,
+    "observaciones": observaciones,
+  }
+

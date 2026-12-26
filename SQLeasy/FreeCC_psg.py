@@ -96,7 +96,7 @@ def create_db_connection(host_name, user_name, user_pwd, dbName):
   return connection
 
 ####### SECTION define query execution function #######
-def execute_query(connection, query):
+def execute_query(connection, query, params=None):
   '''
   Function library; method cursor(). As usual, it is passed the connection
   method to the cursor() function libraryin python style, where everything
@@ -113,23 +113,98 @@ def execute_query(connection, query):
   to do things, and requires another function by their own.
   '''
   if connection is None:
-    print("Error: No active database connection.")
-    return
+    raise RuntimeError("No hay conexión activa a la BD.")
 
   cursor = None
   try:
     cursor = connection.cursor()
-    cursor.execute(query)
+    if params is None:
+      cursor.execute(query)
+    else:
+      cursor.execute(query, params)
     connection.commit()
+    result = cursor.rowcount
     print("Query successful")
   except Error as err:
     print(handle_pg_error(err, connection=connection, sql=query, rollback=True))
+    raise
   finally:
     if cursor is not None:
       cursor.close()
 
+  return result
+
+def execute_atomic_queries(connection, operations):
+  """Execute a sequence of SQL operations atomically within a single transaction.
+
+  Each item in `operations` must be a 1-element sequence `(sql,)` or a
+  2-element sequence `(sql, params)`. All statements run sequentially on one
+  cursor, commit together on success, and trigger a rollback through
+  `handle_pg_error` if a database error occurs.
+  
+  Args:
+  connection: Active PostgreSQL database connection.
+  operations: Non-empty sequence of `(sql,)` or `(sql, params)` entries.
+  
+  Returns:
+  list[int]: Per-operation `rowcount` values in execution order.
+  
+  Raises:
+  RuntimeError: If `connection` is `None`.
+  ValueError: If `operations` is empty or contains a malformed entry.
+  Error: Re-raised after rollback and error formatting on database failure.
+  """
+  if connection is None:
+    raise RuntimeError("No hay conexión activa a la BD.")
+
+  if not operations:
+    raise ValueError("La secuencia de operaciones no puede estar vacía.")
+
+  rowcounts = []
+  cursor = None
+  current_sql = None
+  current_params = None
+
+  try:
+    cursor = connection.cursor()
+    for op in operations:
+      if isinstance(op, (tuple, list)):
+        if len(op) == 2:
+          current_sql, current_params = op
+        elif len(op) == 1:
+          current_sql, current_params = op[0], None
+        else:
+          raise ValueError(f"Operación inválida en el lote: {op!r}")
+      else:
+        raise ValueError(f"Operación inválida en el lote: {op!r}")
+
+      if current_params is None:
+        cursor.execute(current_sql)
+      else:
+        cursor.execute(current_sql, current_params)
+      rowcounts.append(cursor.rowcount)
+
+    connection.commit()
+    print("Atomic transaction successful")
+  except Error as err:
+    print(
+      handle_pg_error(
+        err,
+        connection=connection,
+        sql=current_sql,
+        val=current_params,
+        rollback=True,
+      )
+    )
+    raise
+  finally:
+    if cursor is not None:
+      cursor.close()
+
+  return rowcounts
+
 ## READING DATA
-def read_query(connection, query):
+def read_query(connection, query, params=None):
   '''
   Read only function, to interface the database. It differs slightly from
   execute_query() function, with the fetchall() method.
@@ -146,7 +221,10 @@ def read_query(connection, query):
   result = None
   try:
     cursor = connection.cursor()
-    cursor.execute(query)
+    if params is None:
+      cursor.execute(query)
+    else:
+      cursor.execute(query, params)
     result = cursor.fetchall()    
   except Error as err:
     print(handle_pg_error(err, connection=connection, sql=query, rollback=True))

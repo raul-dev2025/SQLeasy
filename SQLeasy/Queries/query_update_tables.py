@@ -14,9 +14,9 @@
 # TO UPDATE DATA
 # This is BAD PRACTICE.
 update_id = """
-    UPDATE dummy_table
-    SET dummy_id = 1
-    WHERE dummy_id = 2;
+    UPDATE alta_cliente
+    SET id = 1
+    WHERE id = 2;
 """
 
 # ok with that.
@@ -24,4 +24,10 @@ update_addr = """
     UPDATE dummy_table
     SET address = 'the new value for address field, 42'
     WHERE dummy_id = 101;
+"""
+
+update_status = """
+    UPDATE clients
+    SET status = FALSE
+    WHERE id = %s;
 """
