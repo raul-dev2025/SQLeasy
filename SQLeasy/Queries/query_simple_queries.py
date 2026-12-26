@@ -1,6 +1,6 @@
 dummy = """
-  SELECT *
-  FROM alta_cliente
+  SELECT count(*)
+  FROM iguala
 """
 
 # DEFAULT QUERY
@@ -231,4 +231,9 @@ client_hub_query = """
     LEFT JOIN saldo_bolsas sb ON sb.client_id = c.id
     GROUP BY c.id, c.name, m.tipo_documento, sb.horas_restantes
     ORDER BY m.tipo_documento;
+"""
+
+row_counter = """
+  SELECT count(*)
+  FROM clients
 """

@@ -10,7 +10,7 @@ create_clients_table = """
       email VARCHAR(100),
       notes VARCHAR(500),
       telephone VARCHAR(20),
-      created TIMESTAMP NOT NULL,
+      created DATE NOT NULL DEFAULT CURRENT_DATE,
       client_type VARCHAR(30),
       status BOOLEAN NOT NULL DEFAULT FALSE
     );
@@ -27,7 +27,7 @@ create_products_table = """
       product_discount INT,
       product_tax INT,
       product_pvp decimal,
-      product_last_update TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      product_last_update DATE NOT NULL DEFAULT CURRENT_DATE,
       status BOOLEAN NOT NULL DEFAULT FALSE
     );
 """
@@ -43,7 +43,7 @@ create_services_table = """
       service_discount INT,
       service_tax INT,
       service_pvp decimal,
-      service_last_update TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      service_last_update DATE NOT NULL DEFAULT CURRENT_DATE,
       status BOOLEAN NOT NULL DEFAULT FALSE
     );
 """
@@ -56,7 +56,7 @@ create_offers_table = """
       num_documento VARCHAR(30) NOT NULL,
       resumen VARCHAR(120) NOT NULL,
       importe_total DECIMAL(10,2),
-      offer_last_update TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      offer_last_update DATE NOT NULL DEFAULT CURRENT_DATE,
       status VARCHAR(20) NOT NULL DEFAULT 'pendiente' CHECK (status IN ('pendiente', 'entregada', 'aceptada', 'rechazada')),
       FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE SET NULL
     );
@@ -73,7 +73,7 @@ create_hourly_pool_table = """
       horas_consumidas NUMERIC(6,2) DEFAULT 0.00,
       fecha_caducidad DATE NOT NULL,
       status BOOLEAN DEFAULT FALSE,
-      fecha_actualizacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      fecha_actualizacion DATE DEFAULT CURRENT_DATE,
       FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE CASCADE
     );
 """
@@ -96,17 +96,17 @@ create_client_onboarding = """
 create_interventions_table = """
     CREATE TABLE intervenciones (
       id SERIAL PRIMARY KEY,
-      client_id INT NOT NULL,
+      client_id INT DEFAULT NULL,
       contrato_cliente_id INT DEFAULT NULL,
       num_documento VARCHAR(30) NOT NULL,
       tipo_actuacion VARCHAR(30) CHECK (tipo_actuacion IN ('presencial', 'remota')),
-      fecha_intervencion TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      fecha_intervencion DATE NOT NULL DEFAULT CURRENT_DATE,
       descripcion TEXT NOT NULL,
       horas_reales_invertidas NUMERIC(5,2) NOT NULL,
       horas_descontadas_o_facturadas NUMERIC(5,2) NOT NULL,
       es_exceso BOOLEAN DEFAULT FALSE,
       status BOOLEAN NOT NULL DEFAULT FALSE,
-      FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE CASCADE,
+      FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE SET NULL,
       FOREIGN KEY (contrato_cliente_id) REFERENCES alta_cliente(id) ON DELETE SET NULL
     );
 """
@@ -123,7 +123,7 @@ create_retainer_table = """
       horas_incluidas NUMERIC(6,2) NOT NULL,
       horas_consumidas_periodo NUMERIC(6,2) DEFAULT 0.00,
       status BOOLEAN DEFAULT TRUE,
-      fecha_actualizacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      fecha_actualizacion DATE DEFAULT CURRENT_DATE,
       FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE CASCADE
     );
 """
@@ -132,15 +132,15 @@ create_retainer_table = """
 create_emergencies_table = """
     CREATE TABLE urgencias (
       id SERIAL PRIMARY KEY,
-      client_id INT NOT NULL,
+      client_id INT DEFAULT NULL,
       num_documento VARCHAR(30) NOT NULL,
       intervencion_id INT DEFAULT NULL,
-      fecha_aviso TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      fecha_aviso DATE DEFAULT CURRENT_DATE,
       nivel_prioridad VARCHAR(20) CHECK (nivel_prioridad IN ('Alta', 'Critica', 'Urgente')),
       descripcion_incidencia TEXT NOT NULL,
       tiempo_respuesta_minutos INT,
       resuelta BOOLEAN DEFAULT FALSE,
-      FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE CASCADE,
+      FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE SET NULL,
       FOREIGN KEY (intervencion_id) REFERENCES intervenciones(id) ON DELETE SET NULL
     );
 """

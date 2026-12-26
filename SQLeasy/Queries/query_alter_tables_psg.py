@@ -71,7 +71,7 @@ inter = """
 """
 
 rename_table = """
-ALTER TABLE public.clients_aux RENAME TO clients;
+  ALTER TABLE public.clients_temp RENAME TO clients;
 """
 
 # FK; Foreign Key
@@ -82,46 +82,43 @@ restore_fks = """
   ALTER TABLE public.offers
     DROP CONSTRAINT offers_client_id_fkey,
     ADD CONSTRAINT offers_client_id_fkey
-      FOREIGN KEY (client_id) REFERENCES public.clients (id);
-  
-  ALTER TABLE public.alta_cliente
-    DROP CONSTRAINT alta_cliente_client_id_fkey,
-    ADD CONSTRAINT alta_cliente_client_id_fkey
-      FOREIGN KEY (client_id) REFERENCES public.clients (id);
+      FOREIGN KEY (client_id) REFERENCES public.clients (id) ON DELETE SET NULL;
   
   ALTER TABLE public.intervenciones
     DROP CONSTRAINT intervenciones_client_id_fkey,
     ADD CONSTRAINT intervenciones_client_id_fkey
-      FOREIGN KEY (client_id) REFERENCES public.clients (id);
+      FOREIGN KEY (client_id) REFERENCES public.clients (id) ON DELETE SET NULL;
   
   ALTER TABLE public.iguala
     DROP CONSTRAINT iguala_client_id_fkey,
     ADD CONSTRAINT iguala_client_id_fkey
-      FOREIGN KEY (client_id) REFERENCES public.clients (id);
+      FOREIGN KEY (client_id) REFERENCES public.clients (id) ON DELETE CASCADE;
   
   ALTER TABLE public.urgencias
     DROP CONSTRAINT urgencias_client_id_fkey,
     ADD CONSTRAINT urgencias_client_id_fkey
-      FOREIGN KEY (client_id) REFERENCES public.clients (id);
+      FOREIGN KEY (client_id) REFERENCES public.clients (id) ON DELETE SET NULL;
   
   ALTER TABLE public.bolsa_horas
     DROP CONSTRAINT bolsa_horas_client_id_fkey,
     ADD CONSTRAINT bolsa_horas_client_id_fkey
-      FOREIGN KEY (client_id) REFERENCES public.clients (id);
-  
-  DROP TABLE public.borrar;
+      FOREIGN KEY (client_id) REFERENCES public.clients (id) ON DELETE CASCADE;
   
   COMMIT;
 """
 
-
-restore_alta_cliente_fks = """
+restore_lifecycle_fks = """
   BEGIN;
 
   ALTER TABLE public.alta_cliente
     DROP CONSTRAINT IF EXISTS alta_cliente_client_id_fkey,
     ADD CONSTRAINT alta_cliente_client_id_fkey
       FOREIGN KEY (client_id) REFERENCES public.clients (id) ON DELETE CASCADE;
+
+  ALTER TABLE public.baja_cliente
+    DROP CONSTRAINT IF EXISTS baja_cliente_client_id_fkey,
+    ADD CONSTRAINT baja_cliente_client_id_fkey
+      FOREIGN KEY (client_id) REFERENCES public.clients (id) ON DELETE RESTRICT;
 
   ALTER TABLE public.intervenciones
     DROP CONSTRAINT IF EXISTS intervenciones_contrato_cliente_id_fkey,
