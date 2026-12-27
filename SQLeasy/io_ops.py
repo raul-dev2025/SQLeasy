@@ -174,7 +174,7 @@ def write_offboarding_template(filepath, name, buf=None):
 
 def read_offboarding_template(filepath):
   """
-  Descripción corta de la función.
+  Read a UTF-8 template file, extract the literal dictionary assigned to `val` via AST, and return normalized `{"motivo": ..., "observaciones": ...}` entries. Raises ValueError if `val` has invalid syntax or structure, is not a dict, or leaves `motivo` empty.
   """
   target_path = Path(filepath)
   content = target_path.read_text(encoding="utf-8")

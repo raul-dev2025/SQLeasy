@@ -134,3 +134,9 @@ def handle_pg_error(err, connection=None, sql=None, val=None, rollback=True):
     return f"PostgreSQL Error: {detail}"
 
   return f"Unexpected Error ({type(err).__name__}): {detail}"
+
+
+# TODO: desacoplar psycopg2 y extraer helpers por motor (clasificación de errores, rollback y detección de longitud máxima / soporte MySQL).
+
+# TODO: revisar en client_offboarding launch_client_offboarding()
+  class DatabaseError(Exception): pass

@@ -7,6 +7,8 @@ import db_session, db_ops
 import knownQueries as sql_strings
 
 
+# TODO: verificar que no queden referencias de motor 'postgres' tras mover el foco a db_session
+
 def get_db(query=sql_strings.show):
 
   temp_connection = None

@@ -27,29 +27,11 @@ def clear_screen():
   """
   os.system('cls' if os.name == 'nt' else 'clear')
 
+# TODO: revisar desajuste de firma frente a client_offboarding / run_client_offboarding().
 def launch_client_onboarding():
   onboarding_filepath = filepath = "SQLeasy/Tuplas/pymes.py"
   db_conn = db_session.active_connection
   return run_client_onboarding(onboarding_filepath, db_conn)
-
-
-
-def launch_client_offboarding():
-  offboarding_filepath = filepath = "SQLeasy/Tuplas/pymes.py"
-  db_conn = db_session.active_connection
-  return run_client_offboarding(db_conn)
-
-def run_client_offboarding(args, db_conn=None):
-  """
-  por implementar
-  """
-
-
-
-
-
-
-
 
 def run_client_onboarding(filepath, db_conn=None):
   """
@@ -81,6 +63,7 @@ def run_client_onboarding(filepath, db_conn=None):
         print("Alta cancelada.")
         return False
 
+# TODO: adaptar importlib.import_module al futuro árbol de Queries/
 def select_query_from_library(target_attr=None):
   """
   Prompt the user to select a query library and query variable
@@ -105,7 +88,7 @@ def select_query_from_library(target_attr=None):
     module = getattr(sql_strings, lib_name, None)
     if module is None:
       try:
-        module = importlib.import_module(f"Queries.{lib_name}")
+        module = importlib.import_module(f"Queries.postgres.{lib_name}")
       except ModuleNotFoundError:
         print(f"No se encontró la librería '{lib_name}' en knownQueries ni en Queries.")
         continue

@@ -117,7 +117,7 @@ def check_dummy_duplicates(file_name="duplicates.log"):
   """
   Consulta registros existentes con start_query, detecta duplicados y vuelca el resultado al log.
   """
-  
+  # TODO: mover a cabecera tras comprobar que no hay ciclo con data_ops
   from data_ops import start_query
   
   existing_rows = start_query(sql_strings.repeated_names)

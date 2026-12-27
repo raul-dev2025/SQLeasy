@@ -29,6 +29,9 @@ ONBOARDING_TEMPLATE_KEYS = (
     "observaciones",
 )
 
+
+# TODO: auditar acoplamientos a Queries.api_queries / onboarding_query y knownQueries; definir contrato de RETURNING/ID en INSERT y UPDATE.
+
 def build_onboarding_template():
   """
   Builds and returns the onboarding template string with empty fields
@@ -261,3 +264,4 @@ def register_client_onboarding(connection, record):
 
     finally:
         cursor.close()
+

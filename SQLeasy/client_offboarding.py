@@ -2,8 +2,7 @@
 # Copyright (c) 2026 Raúl Vílchez Ruiz <raulmicrosistemas@gmail.com>
 # Distributed under the terms of the MIT License.
 # See LICENSE file in the project root for full license information.
-import psycopg2
-import db_session, cli_app, io_ops, db_ops
+import db_session, cli_app, io_ops, db_ops, error_handlers
 import knownQueries as sql_strings
 
 def id_resolution(connection):
@@ -68,7 +67,7 @@ def collect_offboarding_data(connection, client_id, client_name):
   Obtiene datos de alta, edita la plantilla de baja y devuelve los campos validados.
   """
   sql, params =  retrieve_onboarding_data(client_id)
-  results = FreeCC.read_query(connection, sql, params)
+  results = db_ops.read_query(connection, sql, params)
   
   if not results:
     raise ValueError(f"No se encontraron datos de alta para client_id={client_id}.")
@@ -131,6 +130,7 @@ def do_transaction_query():
 
   return result
 
+# TODO: desacoplar psycopg2 hacia una capa neutra y revisar acoplamiento a FreeCC / knownQueries y contrato de filas/transacciones
 def launch_client_offboarding():
   """
   Ejecuta el caso base de baja de cliente y gestiona errores de consola.
@@ -144,6 +144,6 @@ def launch_client_offboarding():
   except (ValueError, RuntimeError) as exc:
     print(f"Error en la baja del cliente {exc}")
     return
-  except (psycopg2.Error) as err:
-    print(f"PostgresSQL Error, operación cancelada {err}")
+  except (error_handlers.DatabaseError) as err:
+    print(f"Dababase Error, operación cancelada {err}")
     return

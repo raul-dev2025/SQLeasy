@@ -31,6 +31,7 @@ def get_vault_config():
 
   return config
 
+# TODO: parametrizar motor (actualmente 'postgres') y revisar PROTECTED_DBS / _get_active_db_name para multi-motor.
 def open_connection(db_name, server_level=False):
   """
   Open a connection to the target database using vault credentials.

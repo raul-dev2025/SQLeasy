@@ -24,6 +24,7 @@ from Filters import filter_clients_table as filters
 ################################################
 
 # Dictionary for the memory state
+# TODO: unificar claves de mem_st (library, query, last_query) o extraer el estado compartido fuera del mapa de consultas.
 mem_st = {"library": None, "query": None}
 
 # Query to get the table's fields
