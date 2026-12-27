@@ -3,8 +3,9 @@
 # Distributed under the terms of the MIT License.
 # See LICENSE file in the project root for full license information.
 import re
-import FreeCC_psg as FreeCC, knownQueries_psg as sql_strings
-import db_session
+import db_session, db_ops
+import knownQueries as sql_strings
+
 
 def _extract_table_name(query):
   """Extract the table name from a simple SELECT * query on a single table."""

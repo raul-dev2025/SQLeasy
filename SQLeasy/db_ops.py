@@ -1,6 +1,11 @@
+# -*- coding: utf-8 -*-
+# Copyright (c) 2026 Raúl Vílchez Ruiz <raulmicrosistemas@gmail.com>
+# Distributed under the terms of the MIT License.
+# See LICENSE file in the project root for full license information.
+
 import psycopg2
 from psycopg2 import Error
-from pg_errors import handle_pg_error
+from error_handlers import handle_pg_error
 
 
 #################################################

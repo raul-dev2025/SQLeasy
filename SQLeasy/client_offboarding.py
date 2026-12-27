@@ -3,8 +3,8 @@
 # Distributed under the terms of the MIT License.
 # See LICENSE file in the project root for full license information.
 import psycopg2
-import db_session, cli_app, io_ops
-import knownQueries_psg as sql_strings, FreeCC_psg as FreeCC
+import db_session, cli_app, io_ops, db_ops
+import knownQueries as sql_strings
 
 def id_resolution(connection):
   """

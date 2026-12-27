@@ -3,9 +3,9 @@
 # Distributed under the terms of the MIT License.
 # See LICENSE file in the project root for full license information.
 import re
-from pg_errors import handle_pg_error
+from error_handlers import handle_pg_error
 from Queries import api_queries as onboarding_query
-import knownQueries_psg as sql_strings
+import knownQueries as sql_strings
 
 ONBOARDING_TUPLE_LENGTH = 14
 ONBOARDING_SPLIT_INDEX = 10

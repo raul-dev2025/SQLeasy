@@ -1,3 +1,8 @@
+# -*- coding: utf-8 -*-
+# Copyright (c) 2026 Raúl Vílchez Ruiz <raulmicrosistemas@gmail.com>
+# Distributed under the terms of the MIT License.
+# See LICENSE file in the project root for full license information.
+
 import re, psycopg2
 
 
@@ -31,7 +36,6 @@ def _extract_max_length(err):
     return int(match.group(1))
 
   return None
-
 
 def _find_length_overflow(sql, val, max_length):
   if not sql or val is None or max_length is None:
@@ -87,9 +91,6 @@ def _format_data_error(err, sql=None, val=None):
       f"length {first['length']} > max {first['max_length']}"
   )
   return f"DataError length overflow:\n{detail}\nOriginal error: {base_msg}"
-
-
-
 
 def handle_pg_error(err, connection=None, sql=None, val=None, rollback=True):
   """Handle psycopg2 exceptions centrally and return a clear diagnostic message.

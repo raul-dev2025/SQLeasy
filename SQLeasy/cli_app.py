@@ -3,9 +3,9 @@
 # Distributed under the terms of the MIT License.
 # See LICENSE file in the project root for full license information.
 import os, importlib
-import display_initiator_psg as display_initiator, knownQueries_psg as sql_strings
-import client_onboarding as singup
-import db_session, io_ops, data_ops, export_ops, data_filters, client_offboarding
+import knownQueries as sql_strings, client_onboarding as singup
+import db_session, io_ops, data_ops, display_initiator
+import export_ops, data_filters, client_offboarding
 
 
 def prompt_user():

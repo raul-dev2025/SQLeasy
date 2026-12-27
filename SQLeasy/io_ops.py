@@ -4,7 +4,7 @@
 # See LICENSE file in the project root for full license information.
 import os, ast, re, subprocess
 from pathlib import Path
-import knownQueries_psg as sql_strings
+import knownQueries as sql_strings
 import client_onboarding as singup
 
 def persist_tuples(tuples_data, filepath):

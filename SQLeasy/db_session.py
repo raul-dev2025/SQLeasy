@@ -1,5 +1,6 @@
 import os
-import FreeCC_psg as FreeCC, knownQueries_psg as sql_strings
+import db_ops
+import knownQueries as sql_strings
 
 active_connection = None
 
@@ -15,7 +16,7 @@ def get_dbName(dbName=None):
 def get_vault_config():
   """
   A function to read configuration variables from the vault path/file
-  defined in knownQueries_psg. Parses KEY=VALUE lines into a dictionary.
+  defined in knownQueries. Parses KEY=VALUE lines into a dictionary.
   """
   base_path = os.path.dirname(os.path.abspath(__file__))
   target_file = getattr(sql_strings, "vault", ".hatch")

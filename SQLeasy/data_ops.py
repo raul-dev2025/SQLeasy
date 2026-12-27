@@ -1,7 +1,11 @@
+# -*- coding: utf-8 -*-
+# Copyright (c) 2026 Raúl Vílchez Ruiz <raulmicrosistemas@gmail.com>
+# Distributed under the terms of the MIT License.
+# See LICENSE file in the project root for full license information.
+import os
 import pandas as pd
-import FreeCC_psg as FreeCC, display_initiator_psg as display_initiator
-import knownQueries_psg as sql_strings
-import db_session, os
+import knownQueries as sql_strings
+import db_session, display_initiator, db_ops
 
 
 def _resolve_query(user_query=None):

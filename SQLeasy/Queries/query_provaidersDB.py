@@ -16,6 +16,7 @@ create_provaiders_table = """
       provaider_status BOOLEAN NOT NULL DEFAULT '1'
     );
 """
+
 # one to one: one product from one provaider!
 create_products_table = """
     CREATE TABLE products(
