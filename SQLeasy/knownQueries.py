@@ -2,16 +2,16 @@
 # Copyright (c) 2026 Raúl Vílchez Ruiz <raulmicrosistemas@gmail.com>
 # Distributed under the terms of the MIT License.
 # See LICENSE file in the project root for full license information.
-from Queries import query_create_delete_db as db_queries
-from Queries import query_create_delete_table as table_queries
-from Queries import query_alter_tables_psg as alter_queries
-from Queries import query_insert_delete_data as insert_queries
-from Queries import query_simple_queries as simple_queries
-from Queries import query_update_tables as update_queries
-from Queries import query_messages as messages_queries
-from Queries import query_fix_psg as fix_and_bugs
-from Queries import query_clientsDB_psg as dbClients
-from Queries import api_queries as drv_query
+from Queries.postgres import query_create_delete_db as db_queries
+from Queries.postgres import query_create_delete_table as table_queries
+from Queries.postgres import query_alter_tables as alter_queries
+from Queries.postgres import query_insert_delete_data as insert_queries
+from Queries.postgres import query_simple_queries as simple_queries
+from Queries.postgres import query_update_tables as update_queries
+from Queries.postgres import query_messages as messages_queries
+from Queries.postgres import query_fix as fix_and_bugs
+from Queries.postgres import query_clientsDB as dbClients
+from Queries.postgres import api_queries as drv_query
 from Tuplas import pymes as myTuple
 from Filters import filter_clients_table as filters
 

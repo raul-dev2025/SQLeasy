@@ -22,7 +22,7 @@ def id_resolution(connection):
   if connection is None:
     raise RuntimeError("No hay conexión a la BD activa.")
 
-  results = FreeCC.read_query(connection, sql_strings.get_id, (normalized_name,))
+  results = db_ops.read_query(connection, sql_strings.get_id, (normalized_name,))
 
   if not results:
     raise ValueError(f"No se encontró ningún cliente con nombre {normalized_name}")
@@ -123,7 +123,7 @@ def do_transaction_query():
   )
 
   operations = [cli_updated, alta_updated, baja_inserted]
-  result = FreeCC.execute_atomic_queries(connection, operations)
+  result = db_ops.execute_atomic_queries(connection, operations)
 
   if not result or len(result) != len(operations) or any(count <=0 for count in result):
     print(f"Impresion del error {result}")

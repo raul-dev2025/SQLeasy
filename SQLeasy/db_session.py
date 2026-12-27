@@ -37,9 +37,9 @@ def open_connection(db_name, server_level=False):
   """
   config = get_vault_config()
   connector = (
-      FreeCC.create_server_connection
+      db_ops.create_server_connection
       if server_level
-      else FreeCC.create_db_connection
+      else db_ops.create_db_connection
   )
   return connector(
       config.get("DB_HOST"),
@@ -54,7 +54,7 @@ def test_connection():
   Be sure the server is up an running before to try a connection.
   """
   config = get_vault_config()
-  connection = FreeCC.create_server_connection(
+  connection = db_ops.create_server_connection(
       config.get("DB_HOST"),
       config.get("DB_USER"),
       config.get("DB_PASS"),

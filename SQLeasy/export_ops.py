@@ -37,7 +37,7 @@ def _fetch_table_column_name(table_name):
     return None
 
   try:
-    rows = FreeCC.read_query(db_session.active_connection, (table_name,))
+    rows = db_ops.read_query(db_session.active_connection, (table_name,))
   except Exception:
     return None
 
@@ -62,7 +62,7 @@ def _expand_wildcard_columns(connection, table_name):
   schema_query = sql_strings.get_fields.replace("%s", f"'{safe_literal}'", 1)
 
   try:
-    results = FreeCC.read_query(connection, schema_query)
+    results = db_ops.read_query(connection, schema_query)
   except Exception:
     return None
 

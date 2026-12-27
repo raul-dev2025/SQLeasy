@@ -19,7 +19,7 @@ def get_db(query=sql_strings.show):
     conn = temp_connection
 
   try:
-    rows = FreeCC.read_query(conn, query)
+    rows = db_ops.read_query(conn, query)
   finally:
     if temp_connection is not None:
       temp_connection.close()
@@ -106,7 +106,7 @@ def create_DB(db_name=None):
     return
 
   try:
-    FreeCC.create_database(connection, sql_cmd)
+    db_ops.create_database(connection, sql_cmd)
     print('[Out]: ', sql_cmd)
   finally:
     connection.close()
@@ -164,7 +164,7 @@ def delete_DB(db_name=None):
     return
 
   try:
-    FreeCC.execute_query(connection, sql_cmd)
+    db_ops.execute_query(connection, sql_cmd)
     print("[Out]:", sql_cmd)
   finally:
     connection.close()

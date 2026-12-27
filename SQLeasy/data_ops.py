@@ -34,7 +34,7 @@ def createTable(user_query=None):
   if user_query is None:
     return
 
-  db_session.run_with_connection(FreeCC.execute_query, user_query)
+  db_session.run_with_connection(db_ops.execute_query, user_query)
 
 def deleteTable(user_query=None):
   """
@@ -48,7 +48,7 @@ def deleteTable(user_query=None):
   if user_query is None:
     return
 
-  db_session.run_with_connection(FreeCC.execute_query, user_query)
+  db_session.run_with_connection(db_ops.execute_query, user_query)
 
 def start_query(user_query=None):
   """
@@ -63,7 +63,7 @@ def start_query(user_query=None):
     print(sql_strings.fail_con)
     return
   
-  results = FreeCC.read_query(db_session.active_connection, user_query)
+  results = db_ops.read_query(db_session.active_connection, user_query)
   
   if results is None:
     return
@@ -92,7 +92,7 @@ def insert_into_table(user_query=None):
   if user_query is None:
     return
 
-  db_session.run_with_connection(FreeCC.execute_query, user_query)
+  db_session.run_with_connection(db_ops.execute_query, user_query)
 
 def delete_from_table(user_query=None):
   """
@@ -106,7 +106,7 @@ def delete_from_table(user_query=None):
   if user_query is None:
     return
 
-  db_session.run_with_connection(FreeCC.execute_query, user_query)
+  db_session.run_with_connection(db_ops.execute_query, user_query)
 
 def modify_table(user_query=None):
   """
@@ -121,7 +121,7 @@ def modify_table(user_query=None):
   if user_query is None:
     return
 
-  db_session.run_with_connection(FreeCC.execute_query, user_query)
+  db_session.run_with_connection(db_ops.execute_query, user_query)
 
 def modify_many_table(user_query=None):
   """
@@ -138,7 +138,7 @@ def modify_many_table(user_query=None):
     return
 
   print(f"Serán insertados los datos de la consulta: {user_query}")
-  db_session.run_with_connection(FreeCC.execute_list_query,
+  db_session.run_with_connection(db_ops.execute_list_query,
             user_query, sql_strings.val)
 
 def dump_html(user_query=None, p_list=None):
@@ -159,7 +159,7 @@ def dump_html(user_query=None, p_list=None):
     print(sql_strings.fail_con)
     return
 
-  results = FreeCC.read_query(db_session.active_connection, user_query)
+  results = db_ops.read_query(db_session.active_connection, user_query)
   a_list = []
   for result in results:
     result = list(result)

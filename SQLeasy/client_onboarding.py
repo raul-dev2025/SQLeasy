@@ -4,7 +4,7 @@
 # See LICENSE file in the project root for full license information.
 import re
 from error_handlers import handle_pg_error
-from Queries import api_queries as onboarding_query
+from Queries.postgres import api_queries as onboarding_query
 import knownQueries as sql_strings
 
 ONBOARDING_TUPLE_LENGTH = 14
