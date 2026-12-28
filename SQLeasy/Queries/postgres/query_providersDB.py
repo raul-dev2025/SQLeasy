@@ -1,8 +1,8 @@
 # provaider_id, provaider_name, provaider_address, provaider_industry, provaider_location,
 # provaider_postal_code, provaider_email, provaider_notes, provaider_telephone,
 # provaider_created, provaider_status
-create_provaiders_table = """
-    CREATE TABLE provaiders(
+create_providers_table = """
+    CREATE TABLE providers(
       provaider_id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
       provaider_name VARCHAR(40) NOT NULL,
       provaider_address VARCHAR(60) NOT NULL,
@@ -17,11 +17,11 @@ create_provaiders_table = """
     );
 """
 
-# one to one: one product from one provaider!
+# one to one: one product from one provider!
 create_products_table = """
     CREATE TABLE products(
       product_id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
-      provaider INT DEFAULT NULL,
+      provider INT DEFAULT NULL,
       product_name VARCHAR(40) NOT NULL,
       product_sku_num VARCHAR(20) NOT NULL,
       product_description VARCHAR(60) NOT NULL,
@@ -127,34 +127,34 @@ create_delivery_notes_table = """
 ################################################
 ############### TABLE INSERTS ##################
 ################################################
-insert_provaider = """
-( NULL, 'name', 'addr', 'indust', 'loc', 08000, 'mail@str', 'notes', 6006060, now(), 1);
+insert_provider = """
+  ( NULL, 'name', 'addr', 'indust', 'loc', 08000, 'mail@str', 'notes', 6006060, now(), 1);
 """
 
 insert_products = """
-( NULL, 'name', '123AA89-99z', 'description', 1.99, 20, 16, 200.42, NULL, 1)
+  ( NULL, 'name', '123AA89-99z', 'description', 1.99, 20, 16, 200.42, NULL, 1)
 """
 
 insert_services = """
-(NULL, 'name', 12345AA-ff3R, 'description', 17.42, 20, 16, 200.42, 0)
+  (NULL, 'name', 12345AA-ff3R, 'description', 17.42, 20, 16, 200.42, 0)
 """
 
 insert_offers = """
-(NULL, 10, 'name', 'description', 17.42, 25, 16, 200.17, 1)
+  (NULL, 10, 'name', 'description', 17.42, 25, 16, 200.17, 1)
 """
 
 insert_budgets = """
-(NULL, 10, 'name', 'description', 17.42, 20, 16, 200.42, 0)
+  (NULL, 10, 'name', 'description', 17.42, 20, 16, 200.42, 0)
 """
 
 insert_bills = """
-(NULL, 10, 'name', 'description', 17.42, 20, 16, 200.42, 1)
+  (NULL, 10, 'name', 'description', 17.42, 20, 16, 200.42, 1)
 """
 
 insert_orders = """
-(NULL, 10, 'name', 'description', 17.42, 20, 16, 200.42, 1)
+  (NULL, 10, 'name', 'description', 17.42, 20, 16, 200.42, 1)
 """
 
 insert_dn = """
-(NULL, 10, 'name', 'description', 17.42, 20, 16, 200.42, 1)
+  (NULL, 10, 'name', 'description', 17.42, 20, 16, 200.42, 1)
 """
