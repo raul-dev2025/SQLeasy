@@ -123,6 +123,9 @@ def _resolve_query_attribute(module, lib_name, prev_query=None):
     query_prompt = f"Consulta [{prev_query}] (o 'q' para cancelar): " if prev_query else "Consulta (o 'q' para cancelar): "
     query_input = input(query_prompt).strip()
 
+    if query_input.lower() in ("q", "cancel"):
+      return None
+
 
 
 
