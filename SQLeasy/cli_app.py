@@ -106,9 +106,7 @@ def _resolve_query_library():
         print(f"No se encontró la librería '{lib_name}' en knownQueries ni en Queries.")
         continue
 
-    while True:
-      query_prompt = f"Consulta [{prev_query}] (o 'q' para cancelar): " if prev_query else "Consulta (o 'q' para cancelar): "
-      query_input = input(query_prompt).strip()
+    module = _reload_query_module(module)
 
       if query_input.lower() in ("q", "cancel"):
         return None
