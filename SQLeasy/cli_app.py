@@ -80,9 +80,11 @@ def _reload_query_module(module):
     print(f"Error {exc}")
     return module
 
+def _resolve_query_library():
+  """
+  Prompt the user to select a query library or alias, reload the resolved module, and return (lib_name, module) or None if cancelled.
   """
   prev_lib = sql_strings.mem_st.get("library")
-  prev_query = sql_strings.mem_st.get("query")
 
   while True:
     lib_prompt = f"Librería [{prev_lib}] (o 'q' para cancelar): " if prev_lib else "Librería (o 'q' para cancelar): "
