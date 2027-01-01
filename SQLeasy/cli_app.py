@@ -117,6 +117,8 @@ def _resolve_query_attribute(module, lib_name, prev_query=None):
   available, and return (query_name, query_value) or 
   None if cancelled.
   """
+  prev_query = prev_query or sql_strings.mem_st.get("query")
+
 
 
 
