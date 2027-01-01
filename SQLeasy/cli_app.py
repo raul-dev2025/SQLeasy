@@ -138,6 +138,12 @@ def _resolve_query_attribute(module, lib_name, prev_query=None):
 
     return query_name, query_value
 
+def _resolve_table_placeholder(context):
+  """
+  Resolve the {table_name} placeholder in context["query_value"],
+  reusing any previous table selection, and return (resolved_query,
+  table_name) or None if cancelled.
+  """
 
 
 
