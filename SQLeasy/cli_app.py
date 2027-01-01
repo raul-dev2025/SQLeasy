@@ -217,6 +217,10 @@ def select_query_from_library(target_attr=None):
     "target_attr": target_attr,
   }
 
+  table_selection = _resolve_table_placeholder(context)
+  if table_selection is None:
+    return None
+
 
 
 
