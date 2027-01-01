@@ -69,9 +69,12 @@ def run_client_onboarding(filepath, db_conn=None):
 
 def _reload_query_module(module):
   """
-  Prompt the user to select a query library and query variable
-  dynamically, reusing previous session selections when available
-  and updating in-memory state.
+  Reload a query module using importlib.reload, logging import
+  or syntax errors and returning the original module as a fallback.
+  """
+  try:
+    loaded = importlib.reload(module)
+    return loaded
   """
   prev_lib = sql_strings.mem_st.get("library")
   prev_query = sql_strings.mem_st.get("query")
