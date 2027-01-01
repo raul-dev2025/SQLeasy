@@ -180,6 +180,13 @@ def _persist_query_selection(context):
   target_attr = context.get("target_attr")
 
 
+  if lib_name is not None:
+    sql_strings.mem_st["library"] = lib_name
+  if query_name is not None:
+    sql_strings.mem_st["query"] = query_name
+  if table_name is not None:
+    sql_strings.mem_st["table"] = table_name
+
 
 
 
