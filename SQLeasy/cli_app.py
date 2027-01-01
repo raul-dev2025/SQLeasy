@@ -190,6 +190,13 @@ def _persist_query_selection(context):
   if target_attr and query_value is not None:
     setattr(sql_strings, target_attr, query_value)
 
+# TODO: adaptar importlib.import_module al futuro árbol de Queries/
+def select_query_from_library(target_attr=None):
+  """
+  Prompt the user to select a query library and query variable
+  dynamically, resolve optional table placeholders, and persist
+  the selection state via a shared context dictionary.
+  """
 
 
 
