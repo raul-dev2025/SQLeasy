@@ -204,6 +204,10 @@ def select_query_from_library(target_attr=None):
   lib_name, module = lib_selection
   prev_query = sql_strings.mem_st.get("query")
 
+  query_selection = _resolve_query_attribute(module, lib_name, prev_query=prev_query)
+  if query_selection is None:
+    return None
+
 
 
 
