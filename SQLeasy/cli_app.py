@@ -119,6 +119,10 @@ def _resolve_query_attribute(module, lib_name, prev_query=None):
   """
   prev_query = prev_query or sql_strings.mem_st.get("query")
 
+  while True:
+    query_prompt = f"Consulta [{prev_query}] (o 'q' para cancelar): " if prev_query else "Consulta (o 'q' para cancelar): "
+    query_input = input(query_prompt).strip()
+
 
 
 
