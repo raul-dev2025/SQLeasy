@@ -111,23 +111,10 @@ def _resolve_query_library():
     return (lib_name, module)
 
 
-      query_name = query_input or prev_query
-      if not query_name:
-        print("Debes indicar el nombre de la variable de consulta.")
-        continue
 
-      query_value = getattr(module, query_name, None)
-      if query_value is None:
-        print(f"No existe la consulta '{query_name}' en '{lib_name}'.")
-        continue
 
-      sql_strings.mem_st["library"] = lib_name
-      sql_strings.mem_st["query"] = query_name
 
-      if target_attr:
-        setattr(sql_strings, target_attr, query_value)
 
-      return query_value
 
 def init_app():
   """
