@@ -126,6 +126,11 @@ def _resolve_query_attribute(module, lib_name, prev_query=None):
     if query_input.lower() in ("q", "cancel"):
       return None
 
+    query_name = query_input or prev_query
+    if not query_name:
+      print("Debes indicar el nombre de la variable de consulta.")
+      continue
+
 
 
 
