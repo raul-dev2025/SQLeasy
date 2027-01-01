@@ -210,6 +210,13 @@ def select_query_from_library(target_attr=None):
 
   query_name, query_value = query_selection
 
+  context = {
+    "library": lib_name,
+    "query": query_name,
+    "query_value": query_value,
+    "target_attr": target_attr,
+  }
+
 
 
 
