@@ -164,6 +164,9 @@ def _resolve_table_placeholder(context):
       print("Debe indicar el nombre de la tabla.")
       continue
 
+    resolved_query = query_value.replace("{table_name}", table_name)
+    return (resolved_query, table_name)
+
 
 
 
