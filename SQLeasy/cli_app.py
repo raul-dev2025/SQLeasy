@@ -208,6 +208,8 @@ def select_query_from_library(target_attr=None):
   if query_selection is None:
     return None
 
+  query_name, query_value = query_selection
+
 
 
 
