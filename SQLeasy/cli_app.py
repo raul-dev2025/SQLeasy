@@ -197,6 +197,10 @@ def select_query_from_library(target_attr=None):
   dynamically, resolve optional table placeholders, and persist
   the selection state via a shared context dictionary.
   """
+  lib_selection = _resolve_query_library()
+  if lib_selection is None:
+    return None
+
 
 
 
