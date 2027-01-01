@@ -187,6 +187,9 @@ def _persist_query_selection(context):
   if table_name is not None:
     sql_strings.mem_st["table"] = table_name
 
+  if target_attr and query_value is not None:
+    setattr(sql_strings, target_attr, query_value)
+
 
 
 
