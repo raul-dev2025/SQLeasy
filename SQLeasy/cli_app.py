@@ -136,6 +136,8 @@ def _resolve_query_attribute(module, lib_name, prev_query=None):
       print(f"No existe la consulta '{query_name}' en '{lib_name}'.")
       continue
 
+    return query_name, query_value
+
 
 
 
