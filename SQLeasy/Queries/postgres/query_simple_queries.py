@@ -114,7 +114,7 @@ pendientes = """
         CASE WHEN LOWER(TRIM(telephone)) = 'pendiente' THEN 'telephone' END,
         CASE WHEN LOWER(TRIM(client_type)) = 'pendiente' THEN 'client_type' END
       ) AS campos_pendientes
-    FROM clients
+    FROM {table_name}
     WHERE
       LOWER(TRIM(name)) = 'pendiente'
       OR LOWER(TRIM(address)) = 'pendiente'
@@ -129,7 +129,7 @@ pendientes = """
 # Qualified wildcard on a single table with alias
 qualified_clients = """
     SELECT c.*
-    FROM clients c
+    FROM {table_name} c
     ORDER BY c.email
 """
 
@@ -237,5 +237,5 @@ client_hub_query = """
 
 row_counter = """
   SELECT count(*)
-  FROM clients
+  FROM {table_name}
 """
