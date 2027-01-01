@@ -131,6 +131,11 @@ def _resolve_query_attribute(module, lib_name, prev_query=None):
       print("Debes indicar el nombre de la variable de consulta.")
       continue
 
+    query_value = getattr(module, query_name, None)
+    if query_value is None:
+      print(f"No existe la consulta '{query_name}' en '{lib_name}'.")
+      continue
+
 
 
 
