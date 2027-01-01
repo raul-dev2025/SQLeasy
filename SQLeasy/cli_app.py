@@ -152,6 +152,10 @@ def _resolve_table_placeholder(context):
   if not isinstance(query_value, str) or "{table_name}" not in query_value:
     return (query_value, None)
 
+  while True:
+    table_prompt = f"Tabla [{prev_table}] (o 'q' para cancelar): " if prev_table else "Tabla (o 'q' para cancelar): "
+    table_input = input(table_prompt).strip()
+
 
 
 
