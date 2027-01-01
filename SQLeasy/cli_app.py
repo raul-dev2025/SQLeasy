@@ -75,6 +75,11 @@ def _reload_query_module(module):
   try:
     loaded = importlib.reload(module)
     return loaded
+
+  except (SyntaxError, ValueError, TypeError, ImportError) as exc:
+    print(f"Error {exc}")
+    return module
+
   """
   prev_lib = sql_strings.mem_st.get("library")
   prev_query = sql_strings.mem_st.get("query")
