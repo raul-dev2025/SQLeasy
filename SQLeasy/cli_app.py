@@ -159,6 +159,11 @@ def _resolve_table_placeholder(context):
     if table_input.lower() in ("q", "cancel"):
       return None
 
+    table_name = table_input or prev_table
+    if not table_name:
+      print("Debe indicar el nombre de la tabla.")
+      continue
+
 
 
 
