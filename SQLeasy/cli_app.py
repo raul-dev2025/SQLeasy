@@ -221,6 +221,11 @@ def select_query_from_library(target_attr=None):
   if table_selection is None:
     return None
 
+  resolved_query, table_name = table_selection
+  context["query_value"] = resolved_query
+  if table_name is not None:
+    context["table"] = table_name
+
 
 
 
