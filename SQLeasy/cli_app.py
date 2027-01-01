@@ -167,6 +167,12 @@ def _resolve_table_placeholder(context):
     resolved_query = query_value.replace("{table_name}", table_name)
     return (resolved_query, table_name)
 
+def _persist_query_selection(context):
+  """
+  Persist the selected library, query name, optional table
+  name, and optional target attribute on knownQueries using
+  the provided context dictionary.
+  """
 
 
 
