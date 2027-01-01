@@ -110,6 +110,13 @@ def _resolve_query_library():
 
     return (lib_name, module)
 
+def _resolve_query_attribute(module, lib_name, prev_query=None):
+  """
+  Prompt the user for a query attribute name within the 
+  resolved module, reusing the previous selection when 
+  available, and return (query_name, query_value) or 
+  None if cancelled.
+  """
 
 
 
