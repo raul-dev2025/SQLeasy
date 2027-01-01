@@ -63,8 +63,11 @@ def run_client_onboarding(filepath, db_conn=None):
         print("Alta cancelada.")
         return False
 
-# TODO: adaptar importlib.import_module al futuro árbol de Queries/
-def select_query_from_library(target_attr=None):
+
+
+
+
+def _reload_query_module(module):
   """
   Prompt the user to select a query library and query variable
   dynamically, reusing previous session selections when available
