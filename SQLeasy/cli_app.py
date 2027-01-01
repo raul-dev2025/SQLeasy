@@ -149,6 +149,8 @@ def _resolve_table_placeholder(context):
   query_value = context.get("query_value")
   prev_table = context.get("prev_table") or sql_strings.mem_st.get("table")
 
+  if not isinstance(query_value, str) or "{table_name}" not in query_value:
+    return (query_value, None)
 
 
 
