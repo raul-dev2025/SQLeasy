@@ -201,6 +201,9 @@ def select_query_from_library(target_attr=None):
   if lib_selection is None:
     return None
 
+  lib_name, module = lib_selection
+  prev_query = sql_strings.mem_st.get("query")
+
 
 
 
