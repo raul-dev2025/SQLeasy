@@ -226,6 +226,10 @@ def select_query_from_library(target_attr=None):
   if table_name is not None:
     context["table"] = table_name
 
+  _persist_query_selection(context)
+  return resolved_query
+
+
 
 
 
