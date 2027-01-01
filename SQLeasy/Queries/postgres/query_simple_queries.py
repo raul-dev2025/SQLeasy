@@ -77,6 +77,13 @@ show_tables = """
 """
 
 show_table = """
+  SELECT column_name, data_type
+  FROM information_schema.columns
+  WHERE table_schema = 'public' AND table_name = '{table_name}'
+  ORDER BY ordinal_position;
+"""
+
+show_table_scheme = """
     SELECT column_name, data_type
     FROM information_schema.columns
     WHERE table_name = 'iguala';
