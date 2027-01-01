@@ -1,32 +1,27 @@
-dummy = """
-  SELECT count(*)
-  FROM iguala
-"""
-
-# DEFAULT QUERY
+# All registers
 all_registers = """
     SELECT *
-    FROM clients
+    FROM {table_name}
 """
 
 # Consulta un único registro
 single_client = """
     SELECT *
-    FROM clients
+    FROM {table_name}
     WHERE name = 'Tal Mengano DeFulanito'
 """
 
 # Single mail
 single_mail = """
     SELECT name, email
-    FROM clients
+    FROM {table_name}
     WHERE name = 'Tal Mengano DeFulanito'
 """
 
 # Mailing list
 mailing_list = """
     SELECT name, email
-    FROM clients
+    FROM {table_name}
 """
 
 databases = """
