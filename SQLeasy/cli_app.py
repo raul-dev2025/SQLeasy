@@ -108,8 +108,8 @@ def _resolve_query_library():
 
     module = _reload_query_module(module)
 
-      if query_input.lower() in ("q", "cancel"):
-        return None
+    return (lib_name, module)
+
 
       query_name = query_input or prev_query
       if not query_name:
