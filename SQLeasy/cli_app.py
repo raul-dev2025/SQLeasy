@@ -144,6 +144,10 @@ def _resolve_table_placeholder(context):
   reusing any previous table selection, and return (resolved_query,
   table_name) or None if cancelled.
   """
+  # TODO: validación avanzada
+
+  query_value = context.get("query_value")
+  prev_table = context.get("prev_table") or sql_strings.mem_st.get("table")
 
 
 
