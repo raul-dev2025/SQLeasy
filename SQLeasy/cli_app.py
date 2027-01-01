@@ -173,6 +173,13 @@ def _persist_query_selection(context):
   name, and optional target attribute on knownQueries using
   the provided context dictionary.
   """
+  lib_name = context.get("library")
+  query_name = context.get("query")
+  table_name = context.get("table")
+  query_value = context.get("query_value")
+  target_attr = context.get("target_attr")
+
+
 
 
 
