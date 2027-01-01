@@ -156,6 +156,9 @@ def _resolve_table_placeholder(context):
     table_prompt = f"Tabla [{prev_table}] (o 'q' para cancelar): " if prev_table else "Tabla (o 'q' para cancelar): "
     table_input = input(table_prompt).strip()
 
+    if table_input.lower() in ("q", "cancel"):
+      return None
+
 
 
 
